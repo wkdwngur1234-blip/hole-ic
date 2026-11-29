@@ -1093,17 +1093,17 @@ const Icons = (()=>{
 /* ================= DATA: weapons / passives / evolutions / meta / shop ================= */
 const WEAPONS = {
   gun: { name:'기관총', icon:'🔫', maxLv:5, pair:'atk', pairName:'공격력', evo:'gatling',
-    desc:lv=>`가장 가까운 적을 자동 사격 · 데미지 ${[0,12,16,21,27,34][lv]||12}`, },
+    desc:lv=>`가장 가까운 적을 자동 사격 · 데미지 ${[0,20,27,35,45,58][lv]||20}`, },
   drone:{ name:'회전 드론', icon:'🛸', maxLv:5, pair:'aspd', pairName:'공격속도', evo:'laser',
     desc:lv=>`주변을 도는 드론이 추가 사격 · 드론 ${[0,1,1,2,2,3][lv]||1}기` },
   molotov:{ name:'화염병', icon:'🔥', maxLv:5, pair:'mag', pairName:'자석', evo:'inferno',
-    desc:lv=>`적에게 투척해 화염 장판 · 지속 피해 ${[0,8,11,14,18,23][lv]||8}/초` },
+    desc:lv=>`적에게 투척해 화염 장판 · 지속 피해 ${[0,11,14,18,23,29][lv]||11}/초` },
   field:{ name:'전기장', icon:'⚡', maxLv:5, pair:'hp', pairName:'최대 HP', evo:'plasma',
-    desc:lv=>`주변 감전 링 · 범위 ${[0,78,86,96,106,118][lv]||78} · ${[0,10,13,16,20,25][lv]||10} 피해` },
+    desc:lv=>`주변 감전 링 · 범위 ${[0,78,86,96,106,118][lv]||78} · ${[0,12,16,20,25,31][lv]||12} 피해` },
   saw:{ name:'회전 톱날', icon:'🪃', maxLv:5, pair:'spd', pairName:'이동속도', evo:'infinity',
-    desc:lv=>`관통하는 톱날이 왕복 · 데미지 ${[0,14,19,25,32,40][lv]||14}` },
+    desc:lv=>`관통하는 톱날이 왕복 · 데미지 ${[0,17,23,30,38,48][lv]||17}` },
   chain:{ name:'연쇄 번개', icon:'🌩', maxLv:5, pair:'xp', pairName:'경험치 획득', evo:'storm',
-    desc:lv=>`번개가 ${[0,3,4,5,6,7][lv]||3}명에게 연쇄 · 데미지 ${[0,18,25,33,42,54][lv]||18}` },
+    desc:lv=>`번개가 ${[0,3,4,5,6,7][lv]||3}명에게 연쇄 · 데미지 ${[0,21,29,38,48,60][lv]||21}` },
 };
 const EVOS = {
   gatling: { name:'개틀링 폭풍', icon:'🌀', from:'gun', desc:'3연발 난사 · 관통 탄환 · 공격속도 2배' },
@@ -1149,7 +1149,7 @@ const GACHA_DIA  = ['arctic','crimson','neon','ghost','gold','shadow'];
 /* ---------- in-game tuning ---------- */
 const TUNE = {
   baseHp: 100, baseSpeed: 118, baseAtk: 1, baseAspd: 1,
-  spawnStart: 0.46, spawnMin: 0.11, maxEnemies: 160,
+  spawnStart: 0.6, spawnMin: 0.15, maxEnemies: 130,
   eliteFirst: 35, eliteEvery: 38,
   bossFirst: 110, bossEvery: 95,
   stageLen: 180, // seconds per stage -> difficulty ramp
@@ -1290,7 +1290,7 @@ function update(dt){
 
   // difficulty
   const diff = 1 + G.t/72;
-  const hpMul = 1 + G.t/26;
+  const hpMul = 1 + G.t/72;
   G.diff = diff;
 
   // input
@@ -1378,7 +1378,7 @@ function updateSpawning(dt, hpMul){
     if(G.spawnT <= 0){
       const rate = Math.max(TUNE.spawnMin, TUNE.spawnStart - G.t*0.0078);
       G.spawnT = rate * rnd(0.75,1.25);
-      const n = 1 + (Math.random() < Math.min(.7, G.t/120) ? 1 : 0) + (G.t>70 && Math.random()<.35?1:0);
+      const n = 1 + (Math.random() < Math.min(.55, G.t/150) ? 1 : 0) + (G.t>95 && Math.random()<.28?1:0);
       for(let i=0;i<n;i++) spawnEnemy(pickType(), hpMul);
     }
   }
@@ -1386,7 +1386,7 @@ function updateSpawning(dt, hpMul){
   G.waveT += dt;
   if(G.waveT > 13){
     G.waveT = 0; G.waveIndex++;
-    const count = Math.min(34, 12 + Math.floor(G.t/12));
+    const count = Math.min(30, 9 + Math.floor(G.t/14));
     const side = rndi(0,3);
     for(let i=0;i<count;i++){
       if(G.enemies.length>=TUNE.maxEnemies) break;
@@ -1422,7 +1422,7 @@ function spawnEnemyAt(type, x, y, hpMul, opt){
     flash:0, hitT:0, phase:rnd(0,TAU), bob:rnd(.9,1.3), atkT:rnd(1,2.4), elite:false, boss:false,
     knock:{x:0,y:0}, slow:0, dead:false, flip:false, hitSet:null, born:0,
   };
-  if(opt&&opt.elite){ e.elite=true; e.hp*=9; e.maxHp*=9; e.r*=1.35; e.h*=1.35; e.dmg*=1.5; e.xp*=6; e.gold*=8; e.spd*=0.86; }
+  if(opt&&opt.elite){ e.elite=true; e.hp*=4; e.maxHp*=4; e.r*=1.35; e.h*=1.35; e.dmg*=1.5; e.xp*=6; e.gold*=8; e.spd*=0.86; }
   G.enemies.push(e);
   for(let i=0;i<4;i++) addPart(x+rnd(-8,8), y+rnd(-8,4), rnd(-30,30), rnd(-40,-5), .35, '#d8d2b8', 2.6);
   return e;
@@ -1440,7 +1440,7 @@ function spawnBoss(){
   const pt = spawnPoint();
   const b = spawnEnemyAt('boss', pt.x, pt.y, 1+G.t/30, {});
   b.boss=true; b.r=40; b.h=150; b.name = '좀비 대장';
-  b.hp = b.maxHp = (900 + G.t*14);
+  b.hp = b.maxHp = (760 + G.t*11);
   G.boss = b;
   G.bossWarnT = 2.2;
   banner('⚠️ 보스 경고', '좀비 대장이 나타났다!', '#ff6b6b');
@@ -1581,9 +1581,9 @@ function updateWeapon(k, dt){
   if(k==='gun'){
     if(G.wt[k]<=0){
       const evo=isEvo('gun');
-      G.wt[k] = (evo? 0.16 : 0.42)/aspd;
+      G.wt[k] = (evo? 0.15 : 0.34)/aspd;
       const tgt = nearestEnemy(p.x,p.y, 420);
-      const baseDmg = evo? 30 : [0,12,16,21,27,34][lv]*p.atkMul;
+      const baseDmg = evo? 44 : [0,20,27,35,45,58][lv]*p.atkMul;
       const shots = evo? 3 : 1;
       const aim = tgt? Math.atan2(tgt.y-p.y, tgt.x-p.x) : (p.facing>0?0:Math.PI);
       for(let s=0;s<shots;s++){
@@ -1615,7 +1615,7 @@ function updateWeapon(k, dt){
             Sound.play('bolt');
           } else if(tgt){
             const aim=Math.atan2(tgt.y-dy2,tgt.x-dx2);
-            G.bullets.push({ x:dx2,y:dy2,vx:Math.cos(aim)*430,vy:Math.sin(aim)*430,dmg:[0,9,12,15,19,24][lv]*p.atkMul,r:4,life:1,pierce:0,hit:[],kind:'drone',ang:aim });
+            G.bullets.push({ x:dx2,y:dy2,vx:Math.cos(aim)*430,vy:Math.sin(aim)*430,dmg:[0,11,15,19,24,30][lv]*p.atkMul,r:4,life:1,pierce:0,hit:[],kind:'drone',ang:aim });
             Sound.play('shoot');
           }
         }
@@ -1626,7 +1626,7 @@ function updateWeapon(k, dt){
     if(G.wt[k]<=0){
       G.wt[k] = (evo? 2.2 : 2.9)/aspd;
       const tgt = nearestEnemy(p.x,p.y,360) || {x:p.x+rnd(-80,80),y:p.y+rnd(-80,80)};
-      G.bullets.push({ x:p.x, y:p.y-14, vx:(tgt.x-p.x)/0.55, vy:(tgt.y-p.y)/0.55-90, dmg:[0,10,13,17,21,26][lv]*p.atkMul,
+      G.bullets.push({ x:p.x, y:p.y-14, vx:(tgt.x-p.x)/0.55, vy:(tgt.y-p.y)/0.55-90, dmg:[0,11,14,18,23,29][lv]*p.atkMul,
         r:7, life:0.6, kind:'molotov', pierce:0, hit:[], evo, grav:250 });
       Sound.play('shoot');
     }
@@ -1635,7 +1635,7 @@ function updateWeapon(k, dt){
     if(G.wt[k]<=0){
       G.wt[k] = 0.62;
       const R = ([0,78,86,96,106,118][lv]||78) * (evo?1.6:1);
-      const dmg = ([0,10,13,16,20,25][lv]||10) * (evo?1.8:1) * p.atkMul;
+      const dmg = ([0,12,16,20,25,31][lv]||12) * (evo?1.8:1) * p.atkMul;
       G.rings.push({ type:'field', x:p.x, y:p.y, r:R, t:0, dur:0.42, dmg });
       let hitAny=false;
       G.enemies.forEach(e=>{ if(e.dead) return; if(Math.hypot(e.x-p.x,e.y-p.y) < R+e.r){ hurtEnemy(e,dmg,{noCrit:true}); if(evo) e.slow=1.4; hitAny=true; } });
@@ -1646,7 +1646,7 @@ function updateWeapon(k, dt){
     const count = ([0,1,1,2,2,3][lv]||1) + (evo?3:0);
     if(G.saws.length < count){
       const i=G.saws.length;
-      const baseDmg = ([0,14,19,25,32,40][lv]||14)*p.atkMul*(evo?1.5:1);
+      const baseDmg = ([0,17,23,30,38,48][lv]||17)*p.atkMul*(evo?1.5:1);
       G.saws.push({ ang: i*TAU/count, phase:0, t:0, dmg:baseDmg, r: evo?16:12, speed: evo? 2.4:2.0, hits:new Map(), evo });
     }
   } else if(k==='chain'){
@@ -1655,7 +1655,7 @@ function updateWeapon(k, dt){
       G.wt[k] = (evo?1.5:2.5)/aspd;
       const strikes = evo? 3 : 1;
       const chains = ([0,3,4,5,6,6][lv]||3) * (evo?2:1);
-      const dmg = ([0,18,25,33,42,54][lv]||18) * p.atkMul * (evo?1.4:1);
+      const dmg = ([0,21,29,38,48,60][lv]||21) * p.atkMul * (evo?1.4:1);
       for(let s=0;s<strikes;s++){
         setTimeout(()=>{ if(G.state!=='play'&&G.state!=='levelup') return; chainLightning(dmg, chains); }, s*90);
       }
@@ -1807,9 +1807,9 @@ function updateGems(dt){
       g.x += g.vx*dt; g.y += g.vy*dt; g.vx*=0.92; g.vy*=0.92;
       const d=Math.hypot(p.x-g.x,p.y-g.y);
       if(d < p.magR) g.mag=true;
-      else if(d < p.magR*2.7){
-        // gentle drift so drops flow toward the player
-        const pull = 46*(1-d/(p.magR*2.7))+18;
+      else if(d < p.magR*3.4){
+        // drops flow toward the player like a magnet field
+        const pull = 150*(1-d/(p.magR*3.4))+55;
         g.x += (p.x-g.x)/d*pull*dt; g.y += (p.y-g.y)/d*pull*dt;
       }
     } else {
@@ -1835,7 +1835,7 @@ function collectGem(g){
   while(G.xp >= G.xpNext){
     G.xp -= G.xpNext;
     G.level++; G.player.level=G.level;
-    G.xpNext = Math.round(6 + G.level*3.6 + Math.pow(G.level,1.35));
+    G.xpNext = Math.round(5 + G.level*2.6 + Math.pow(G.level,1.15));
     G.pendingLevels++;
     Sound.play('levelup'); buzz(20);
     G.rings.push({ type:'levelup', x:G.player.x, y:G.player.y, r:10, t:0, dur:0.6, dmg:0 });
@@ -3118,7 +3118,7 @@ window.addEventListener('load', ()=>{
     reset(){ localStorage.removeItem(SAVE_KEY); location.reload(); },
     godMode(){ G.player.invul=99999; },
     spawnWave(n){ for(let i=0;i<(n||30);i++) spawnEnemy(pickType(), 1+G.t/26); },
-    grantXP(n){ G.xp+=n; while(G.xp>=G.xpNext){ G.xp-=G.xpNext; G.level++; G.xpNext=Math.round(6+G.level*3.6+Math.pow(G.level,1.35)); G.pendingLevels++; } if(G.pendingLevels>0&&G.state==='play') openLevelUp(); },
+    grantXP(n){ G.xp+=n; while(G.xp>=G.xpNext){ G.xp-=G.xpNext; G.level++; G.xpNext=Math.round(5+G.level*2.6+Math.pow(G.level,1.15)); G.pendingLevels++; } if(G.pendingLevels>0&&G.state==='play') openLevelUp(); },
     setWeapons(o){ Object.assign(G.weapons, o); updateWeaponIcons(); },
     evolveAll(){ Object.keys(G.weapons).forEach(k=>{ G.weapons[k]=5; G.evo[k]=true; }); G.passives.atk=3; updateWeaponIcons(); },
     spawnBoss(){ spawnBoss(); },

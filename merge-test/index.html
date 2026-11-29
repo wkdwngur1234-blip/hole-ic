@@ -431,12 +431,12 @@ const SCRIPT = (function(){
   const pat = ['slime','skeleton','skeleton','slime'];
   let t = 0.85, i = 0;
   while (t < 14.3){
-    list.push({t:+t.toFixed(2), lane: i % 2 ? 'top' : 'bot', kind: pat[i % 4], x:1.04});
-    t += 0.50 + (i % 3) * 0.11;
+    list.push({t:+t.toFixed(2), lane: i % 2 ? 'top' : 'bot', kind: pat[i % 4], x:0.99});
+    t += 0.74 + (i % 3) * 0.10;
     i++;
   }
-  list.push({t:5.0,  lane:'bot', kind:'demon', x:1.12});
-  list.push({t:10.0, lane:'top', kind:'golem', x:1.12});
+  list.push({t:5.0,  lane:'bot', kind:'demon', x:1.06});
+  list.push({t:10.0, lane:'top', kind:'golem', x:1.06});
   list.sort((p,q) => p.t - q.t);
   return list;
 })();
@@ -673,10 +673,11 @@ function killMob(m){
 }
 
 /* ================= fx helpers ================= */
-function addNumber(x, y, val, color, crit, tint){
+function addNumber(x, y, val, color, crit, tint, textOverride){
   effects.numbers.push({
     x: x + (Math.random() - 0.5) * 10, y, vy: -46 - Math.random() * 16,
-    life: 0, max: crit ? 0.95 : 0.72, text: (crit ? '' : '') + Math.round(val),
+    life: 0, max: crit ? 0.95 : 0.72,
+    text: textOverride != null ? textOverride : String(Math.round(val)),
     color: crit ? '#ffd23f' : color, crit, tint: tint || '255,255,255'
   });
   if (effects.numbers.length > 60) effects.numbers.shift();
@@ -760,7 +761,7 @@ function mergeSlots(a, b){
   addRing(B.cx, B.cy, 74, TYPES[type].glow);
   burst(B.cx, B.cy, 24, '255,235,150', 240);
   const word = rank >= 3 ? '★★ 합체!' : '★ 합체!';
-  addNumber(B.cx, B.cy - 26, word, '#ffe27a', true, TYPES[type].glow);
+  addNumber(B.cx, B.cy - 26, 0, '#ffe27a', true, TYPES[type].glow, word);
   stage.classList.add('shake');
   setTimeout(() => stage.classList.remove('shake'), 300);
 

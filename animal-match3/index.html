@@ -1816,10 +1816,10 @@ function afterMove() {
 
 /* ------------------------------------------------ themes (every 25 stages) */
 const THEMES = [
-  { id: 0, name: '봄 동물 광장', emoji: '🌸', sky: ['#5fc4ff', '#9bdcff', '#cdf0ff', '#ffeec9'], frame: ['#4d6390', '#3a4d75', '#2d3d5e'], accent: '#ff9db8', filter: 'none', petal: '#ffb7d0' },
-  { id: 1, name: '여름 해변 리조트', emoji: '🏖️', sky: ['#22aee8', '#63d6ff', '#bff2ff', '#ffe7b0'], frame: ['#26788f', '#1d5f74', '#124454'], accent: '#4fc3ff', filter: 'hue-rotate(-14deg) saturate(1.18) brightness(1.04)', petal: '#9fe8ff' },
-  { id: 2, name: '가을 단풍 카페', emoji: '🍁', sky: ['#f2a34d', '#ffcf8a', '#ffe6c0', '#fff1d6'], frame: ['#7a4a2a', '#5f381d', '#452712'], accent: '#ff8a3c', filter: 'sepia(.38) hue-rotate(-18deg) saturate(1.35) brightness(.97)', petal: '#ff9a5c' },
-  { id: 3, name: '겨울 눈꽃 마을', emoji: '❄️', sky: ['#7fb8e8', '#b9dcf7', '#e6f4ff', '#ffffff'], frame: ['#3c5f7a', '#2b4a63', '#1d3648'], accent: '#8fd8ff', filter: 'hue-rotate(172deg) saturate(.5) brightness(1.14)', petal: '#ffffff' }
+  { id: 0, name: '봄 동물 광장', emoji: '🌸', board: ['#d6d5f4', '#c2c4ec', '#a9adde'], sky: ['#5fc4ff', '#9bdcff', '#cdf0ff', '#ffeec9'], frame: ['#4d6390', '#3a4d75', '#2d3d5e'], accent: '#ff9db8', filter: 'none', petal: '#ffb7d0' },
+  { id: 1, name: '여름 해변 리조트', emoji: '🏖️', board: ['#c6eef4', '#a9e2ea', '#8fcede'], sky: ['#22aee8', '#63d6ff', '#bff2ff', '#ffe7b0'], frame: ['#26788f', '#1d5f74', '#124454'], accent: '#4fc3ff', filter: 'hue-rotate(-14deg) saturate(1.18) brightness(1.04)', petal: '#9fe8ff' },
+  { id: 2, name: '가을 단풍 카페', emoji: '🍁', board: ['#f4dcc6', '#e8c6a8', '#d5aa88'], sky: ['#f2a34d', '#ffcf8a', '#ffe6c0', '#fff1d6'], frame: ['#7a4a2a', '#5f381d', '#452712'], accent: '#ff8a3c', filter: 'sepia(.38) hue-rotate(-18deg) saturate(1.35) brightness(.97)', petal: '#ff9a5c' },
+  { id: 3, name: '겨울 눈꽃 마을', emoji: '❄️', board: ['#dfeefa', '#c7ddf1', '#aecae6'], sky: ['#7fb8e8', '#b9dcf7', '#e6f4ff', '#ffffff'], frame: ['#3c5f7a', '#2b4a63', '#1d3648'], accent: '#8fd8ff', filter: 'hue-rotate(172deg) saturate(.5) brightness(1.14)', petal: '#ffffff' }
 ];
 function themeOf(level) { return THEMES[Math.floor((Math.max(1, level) - 1) / 25) % 4]; }
 let previewTheme = null;
@@ -2394,7 +2394,8 @@ function render(now) {
   rr(3.5, 3.5, BW - 7, BW - 7, BW * .05); ctx.stroke(); ctx.restore();
   rr(9, 9, BW - 18, BW - 18, BW * .04);
   const g = ctx.createLinearGradient(0, 0, BW * .3, BW);
-  g.addColorStop(0, '#cfd0f2'); g.addColorStop(.45, '#bcbfe7'); g.addColorStop(1, '#a3a8d8');
+  const bd = th.board || ['#d6d5f4', '#c2c4ec', '#a9adde'];
+  g.addColorStop(0, bd[0]); g.addColorStop(.45, bd[1]); g.addColorStop(1, bd[2]);
   ctx.fillStyle = g; ctx.fill();
   ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(104,88,160,.45)'; ctx.stroke();
   ctx.save(); ctx.globalAlpha = .55; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;

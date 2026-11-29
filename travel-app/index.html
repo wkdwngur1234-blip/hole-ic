@@ -382,21 +382,18 @@
   .dfield em{position:absolute;right:10px;bottom:8px;font-style:normal;font-size:10px;font-weight:750;color:var(--muted-2)}
   .dash{text-align:center;font-size:12px;color:#B6C1D0;font-weight:800}
   #periodBadge{font-size:11px;font-weight:800;color:var(--coral);background:var(--coral-soft);border-radius:999px;padding:4px 9px;letter-spacing:-.01em}
-  .slotrow{margin-top:11px}
-  .slab{display:block;font-size:10.5px;font-weight:750;color:var(--muted-2);letter-spacing:-.01em;margin:0 0 6px 2px}
-  .slchips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .slchips button{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:9px 2px;font-size:10.5px;font-weight:700;color:#6B7A90;letter-spacing:-.04em;font-family:inherit;transition:.16s;line-height:1.3}
-  .slchips button.on{background:linear-gradient(150deg,#F5F9FF,#FFF2EE);border-color:var(--navy);color:var(--navy);box-shadow:0 4px 12px rgba(14,27,46,.07)}
 
-  .party-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .party-grid button{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:11px 11px 10px;text-align:left;display:grid;grid-template-columns:24px 1fr;grid-template-rows:auto auto;column-gap:7px;align-items:center;transition:.18s ease;box-shadow:0 1px 2px rgba(14,27,46,.03)}
-  .party-grid .pi{grid-row:span 2;font-size:19px;line-height:1;filter:saturate(.85)}
+  .party-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .party-grid button{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 6px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.18s ease;box-shadow:0 1px 2px rgba(14,27,46,.03)}
+  .party-grid .pi{font-size:22px;line-height:1;filter:saturate(.85)}
   .party-grid b{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
-  .party-grid small{font-size:10px;color:var(--muted-2);font-weight:650;letter-spacing:-.01em}
+  .party-grid small{font-size:9.5px;color:var(--muted-2);font-weight:650;letter-spacing:-.01em}
   .party-grid button.on{border-color:var(--navy);background:linear-gradient(150deg,#F7FAFF,#FFF3F0);box-shadow:0 6px 18px rgba(14,27,46,.09)}
   .party-grid button.on .pi{filter:none;transform:scale(1.06)}
   .party-grid button.on:after{content:'✓';position:absolute;top:8px;right:9px;font-size:9px;font-weight:900;color:#fff;background:var(--coral);width:15px;height:15px;border-radius:50%;display:grid;place-items:center}
-  .party-grid button[data-val="family"]{grid-column:span 2;grid-template-columns:24px 1fr auto}
+  .party-grid button[data-val="family"]{grid-column:1/-1;display:grid;grid-template-columns:26px 1fr auto;grid-template-rows:auto;align-items:center;column-gap:8px;row-gap:0;text-align:left;padding:11px 12px 10px}
+  .party-grid button[data-val="family"] .pi{justify-self:center}
+  .party-grid button[data-val="family"] b{justify-self:start}
 
   .people{margin-top:9px;display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:8px 10px}
   .people .pl{display:flex;flex-direction:column;gap:2px}
@@ -420,24 +417,6 @@
   .pace-btns button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(14,27,46,.1)}
   .pace-btns button small{display:block;font-size:9px;font-weight:650;color:var(--muted-2);margin-top:2px}
   .pace-btns button.on small{color:var(--coral)}
-
-  .condgrp{margin-top:12px}
-  .condgrp-h{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:#93A0B2;letter-spacing:.05em;margin:0 0 6px 2px}
-  .condgrp-h i{width:5px;height:5px;border-radius:50%;background:var(--coral);display:block}
-  .taggrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .tg{--tg:#FF6A55;--tgsoft:#FFF1EE;position:relative;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:9px 9px 9px 10px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:750;color:#5A6B81;letter-spacing:-.035em;text-align:left;transition:.16s;line-height:1.25;font-family:inherit}
-  .tg .ti{font-size:14px;line-height:1;flex:none}
-  .tg .tx{flex:1}
-  .tg .ck{width:15px;height:15px;border-radius:50%;border:1.5px solid #DCE4EF;flex:none;display:grid;place-items:center;font-size:9px;color:transparent;transition:.16s}
-  .tg[data-tag="spicy"]{--tg:#E4472B;--tgsoft:#FFEDE8}
-  .tg[data-tag="bakery"]{--tg:#D08A21;--tgsoft:#FFF7E6}
-  .tg[data-tag="local"]{--tg:#A46B2F;--tgsoft:#FBF2E8}
-  .tg[data-tag="baby"]{--tg:#3D8BFD;--tgsoft:#EFF6FF}
-  .tg[data-tag="indoor"]{--tg:#4C6BD6;--tgsoft:#EFF2FF}
-  .tg[data-tag="nowait"]{--tg:#12BE9D;--tgsoft:#EDFBF7}
-  .tg[data-tag="photo"]{--tg:#9B5DE5;--tgsoft:#F7F1FF}
-  .tg.on{border-color:var(--tg);background:var(--tgsoft);color:var(--tg)}
-  .tg.on .ck{background:var(--tg);border-color:var(--tg);color:#fff}
 
   /* ================= v3: 시작 로그인 ================= */
   .login{position:fixed;inset:0;z-index:260;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 78% at 84% -8%,rgba(255,106,85,.34),transparent 58%),radial-gradient(110% 76% at -12% 106%,rgba(18,190,157,.26),transparent 62%),linear-gradient(166deg,#0E1B2E 0%,#162B4A 52%,#0A1526 100%);padding:calc(26px + env(safe-area-inset-top)) 26px calc(18px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .34s ease,visibility .34s;overflow-y:auto}
@@ -521,9 +500,6 @@
   .wtitle em{font-style:normal;color:var(--coral)}
   .wsub{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
   .wiz-foot{position:sticky;bottom:0;z-index:20;margin-top:auto;padding:10px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 34%);backdrop-filter:blur(2px)}
-  .wsum-strip{display:flex;flex-direction:column;gap:2px;padding:0 4px 9px;border-top:1px solid #F1F4F9;padding-top:9px}
-  .wsum-strip b{font-size:12px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
-  .wsum-strip span{font-size:10.5px;color:var(--muted-2);font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wiz-btns{display:flex;gap:8px}
   .wz-next{flex:1;height:56px;border:0;border-radius:16px;background:var(--navy);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.02em;font-family:inherit;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(14,27,46,.22);transition:transform .14s}
   .wz-next:active{transform:scale(.98)}
@@ -532,7 +508,6 @@
   .wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
   .wchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:700;color:#5A6B81;letter-spacing:-.02em;font-family:inherit;transition:.16s}
   .wchip.on{background:#F2F7FF;border-color:#BFD6FF;color:#2F62C4}
-  .wsum{margin-top:14px;background:#F6F9FE;border:1px dashed #D8E3F3;border-radius:13px;padding:11px 12px;font-size:11.5px;font-weight:750;color:#3E5570;letter-spacing:-.02em}
   .wishbox{margin-top:16px;background:linear-gradient(160deg,#F8FAFF,#FFF8F5);border:1.5px solid #EDF1F8;border-radius:18px;padding:14px 14px 12px}
   .wish-h{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
   .wishbox textarea{width:100%;margin-top:9px;border:1.5px solid var(--line);border-radius:13px;background:#fff;padding:11px 12px;font-family:inherit;font-size:12px;line-height:1.6;color:var(--ink);resize:none;outline:none;letter-spacing:-.01em}
@@ -570,6 +545,16 @@
   .autobanner.on{display:block;animation:fade .4s ease both}
 
   /* fixes */
+  .wiz-top .avatar{border:1px solid var(--line);background:var(--soft);color:var(--navy-2);font-weight:700}
+  .wstep.on[data-step="2"],.wstep.on[data-step="3"],.wstep.on[data-step="4"]{min-height:calc(100vh - 300px);display:flex;flex-direction:column;justify-content:center}
+  .wstep.on[data-step="3"] .whead{margin-bottom:26px}
+  .daterow.big{grid-template-columns:1fr 20px 1fr;gap:9px;margin-top:2px}
+  .daterow.big .dfield{padding:15px 13px 13px;border-radius:17px;background:#F7F9FD;border-color:#EEF2F8}
+  .daterow.big .dfield span{font-size:10px}
+  .daterow.big .dfield input{font-size:14px;min-width:0}
+  .daterow.big .dfield em{bottom:13px;right:12px;font-size:10.5px}
+  .fadd{width:100%;margin-top:11px;border:1.5px dashed #D7E0EC;background:#FAFCFF;border-radius:12px;padding:10px 12px;font-family:inherit;font-size:12px;font-weight:800;color:#2F62C4;letter-spacing:-.02em;transition:.16s;display:flex;align-items:center;justify-content:center;gap:5px}
+  .fadd:active{transform:scale(.985);background:#F1F7FF;border-color:#BFD6FF}
   .brand .avatar,.wiz-top .avatar{width:auto;min-width:34px;height:30px;padding:0 11px;border-radius:999px;font-size:11px;letter-spacing:-.02em;white-space:nowrap;line-height:1}
   .wiz-body{padding-bottom:140px}
   .toast{bottom:96px}
@@ -667,7 +652,7 @@
             <button type="button" data-val="solo"><span class="pi">🧍</span><b>혼자</b><small>1인</small></button>
             <button type="button" data-val="couple" class="on"><span class="pi">💑</span><b>커플</b><small>2인</small></button>
             <button type="button" data-val="friends"><span class="pi">👯</span><b>친구</b><small>3인부터</small></button>
-            <button type="button" data-val="family"><span class="pi">👨‍👩‍👧</span><b>가족</b><small>4인부터</small></button>
+            <button type="button" data-val="family"><span class="pi">👨‍👩‍👧</span><b>가족</b><small>3인 이상 · 아이/부모님</small></button>
           </div>
           <div class="people">
             <div class="pl"><b>인원수</b><span id="peopleHint">차량 1대 · 숙소 1실 기준</span></div>
@@ -677,21 +662,17 @@
               <button type="button" id="pPlus" aria-label="인원 늘리기">+</button>
             </div>
           </div>
-          <div class="wchips" id="quickChips">
-            <button type="button" class="wchip" data-quick="baby">👶 아기·유모차 있어요</button>
-            <button type="button" class="wchip" data-quick="elder">🦯 부모님·어르신 동반</button>
-          </div>
-          <p class="footnote">동행 특이사항은 취향 설정에 자동 반영돼요. 최소 1명 ~ 최대 20명.</p>
+          <p class="footnote">인원은 − / + 로 자유롭게 조절할 수 있어요. 최소 1명 ~ 최대 20명.</p>
         </section>
 
         <section class="wstep" data-step="3">
           <div class="whead">
             <span class="wno">STEP 3 · 일정</span>
-            <h1 class="wtitle">언제, 몇 시쯤<br>출발하시나요?</h1>
-            <p class="wsub">도착·귀가 시간까지 맞추면 Day 1과 마지막 날 동선이 실제로 달라져요.</p>
+            <h1 class="wtitle">언제, <em>며칠</em><br>다녀오시나요?</h1>
+            <p class="wsub">날짜만 고르면 기간에 맞춰 Day별 동선을 짜드려요.</p>
           </div>
           <div class="optlab"><b>출발일 → 도착일</b><span id="periodBadge">1박 2일</span></div>
-          <div class="daterow">
+          <div class="daterow big">
             <label class="dfield"><span>출발일</span>
               <input id="dateInput" type="date" aria-label="출발일">
               <em id="dateWk">토</em>
@@ -702,30 +683,14 @@
               <em id="endWk">일</em>
             </label>
           </div>
-          <div class="slotrow">
-            <span class="slab">첫날 도착 시간</span>
-            <div class="slchips" id="arriveSlots">
-              <button type="button" data-arrive="am">☀️ 오전</button>
-              <button type="button" data-arrive="noon">🌤️ 점심</button>
-              <button type="button" data-arrive="pm">🌆 오후</button>
-            </div>
-          </div>
-          <div class="slotrow">
-            <span class="slab">마지막 날 귀가</span>
-            <div class="slchips" id="departSlots">
-              <button type="button" data-depart="noon">🌤️ 점심 전</button>
-              <button type="button" data-depart="pm">🌆 오후</button>
-              <button type="button" data-depart="night">🌙 저녁</button>
-            </div>
-          </div>
-          <div class="wsum" id="dateSum">토요일 10시 도착 → 일요일 17시 귀가</div>
+          <p class="footnote">도착·귀가 시간은 오전 10시 ~ 오후 5시로 기본 설정돼요. 코스가 나온 뒤 <b>조건 바꾸기</b>에서 조절할 수 있어요.</p>
         </section>
 
         <section class="wstep" data-step="4">
           <div class="whead">
             <span class="wno">STEP 4 · 취향</span>
             <h1 class="wtitle">어떤 여행을<br>원하시나요?</h1>
-            <p class="wsub">페이스와 취향을 고르면 하루 동선 밀도가 실제로 바뀌어요.</p>
+            <p class="wsub">페이스에 맞춰 하루 동선 밀도가 실제로 바뀌어요.</p>
           </div>
           <div class="pace" id="paceBar">
             <div class="pace-track">
@@ -739,28 +704,12 @@
             </div>
           </div>
 
-          <div class="condgrp">
-            <div class="condgrp-h"><i></i>먹거리 · 분위기 취향</div>
-            <div class="taggrid" id="tagChips">
-              <button type="button" class="tg" data-tag="seafood"><span class="ti">🐟</span><span class="tx">해산물 패스</span><span class="ck">✓</span></button>
-              <button type="button" class="tg" data-tag="spicy"><span class="ti">🌶️</span><span class="tx">매운맛 패스</span><span class="ck">✓</span></button>
-              <button type="button" class="tg" data-tag="bakery"><span class="ti">🥖</span><span class="tx">카페·빵지순례</span><span class="ck">✓</span></button>
-              <button type="button" class="tg" data-tag="local"><span class="ti">🍻</span><span class="tx">노포·로컬</span><span class="ck">✓</span></button>
-              <button type="button" class="tg" data-tag="indoor"><span class="ti">☔</span><span class="tx">실내 위주</span><span class="ck">✓</span></button>
-              <button type="button" class="tg" data-tag="nowait"><span class="ti">🤫</span><span class="tx">웨이팅 최소</span><span class="ck">✓</span></button>
-              <button type="button" class="tg" data-tag="photo"><span class="ti">📸</span><span class="tx">인생샷</span><span class="ck">✓</span></button>
-              <button type="button" class="tg" data-tag="baby"><span class="ti">👶</span><span class="tx">아기·유모차</span><span class="ck">✓</span></button>
-            </div>
-          </div>
-
           <div class="wishbox">
             <div class="wish-h">혹시 따로 챙겨야 할 게 있나요?</div>
             <textarea id="wishInput" rows="2" placeholder="예) 회를 못 먹어요, 할아버지랑 가요, 이성당 꼭 넣고 싶어요" aria-label="자유 요청"></textarea>
             <div class="wchips" id="wishChips">
               <button type="button" class="wchip" data-wish="회를 못 먹어요">"회를 못 먹어요"</button>
               <button type="button" class="wchip" data-wish="할아버지·할머니랑 가요">"할아버지·할머니랑 가요"</button>
-              <button type="button" class="wchip" data-wish="유모차 끌고 가요">"유모차 끌고 가요"</button>
-              <button type="button" class="wchip" data-wish="걷는 건 적게 해주세요">"걷는 건 적게 해주세요"</button>
               <button type="button" class="wchip" data-wish="이성당 꼭 가고 싶어요">"이성당 꼭 가고 싶어요"</button>
             </div>
             <p class="footnote">적어 주신 문장에서 취향과 꼭 갈 곳을 자동으로 읽어 코스에 반영해요.</p>
@@ -769,7 +718,6 @@
       </div>
 
       <div class="wiz-foot">
-        <div class="wsum-strip"><b id="sumMain">군산 · 1박 2일 · 커플 2명</b><span id="sumSub">이동 약 2시간 20분 · 맞춤 장소 11곳</span></div>
         <div class="wiz-btns">
           <button class="wz-next" id="wizNext" type="button">다음</button>
           <button class="wz-go" id="ctaPlan" type="button">✨ 10초 만에 내 코스 엮기</button>
@@ -1456,13 +1404,15 @@ function updateSummary(){
   const v = VIEW();
   const cnt = dayList().reduce((s,d)=> s + ((v.days[d]||[]).length), 0);
   const n = partyN();
-  $('#sumMain').textContent = `${c.name} · ${tripLabel()} · ${MODE[state.mode]} · ${PARTY[state.party]} ${n}명`;
+  const _sm = $('#sumMain');
+  if(_sm) _sm.textContent = `${c.name} · ${tripLabel()} · ${MODE[state.mode]} · ${PARTY[state.party]} ${n}명`;
   const bits = [move, `맞춤 장소 ${cnt}곳`];
   const mn = mustNames().length; if(mn) bits.push(`필수 ${mn}곳`);
   const tl = tagList().length; if(tl) bits.push(`조건 ${tl}개`);
   bits.push(paceOf().label);
   bits.push(`1인당 약 ${won(budget().per)}원`);
-  $('#sumSub').textContent = bits.join(' · ');
+  const _ss = $('#sumSub');
+  if(_ss) _ss.textContent = bits.join(' · ');
   const pn = $('#peopleNote'); if(pn) pn.textContent = `${n}명 · ${PARTY[state.party]}`;
 }
 
@@ -2370,7 +2320,7 @@ function renderFood(){
     </div>
     ${notes.length?`<p class="disclaimer" style="margin:8px 0 0;color:#C0562F">${esc(notes.join(' '))}</p>`:''}
     <div class="filters" id="foodFilters">${cats.map(x=>`<button type="button" class="${state.food===x?'on':''}" data-cat="${x}">${x}</button>`).join('')}</div>
-    <div class="food" id="foodList">${list.length? list.map(f=>{
+    <div class="food" id="foodList">${list.length? list.map((f, fi)=>{
       const t = [f.n, f.c, f.d].join(' ');
       const bd = [
         state.party==='solo' ? (/카페|베이커리|디저트/.test(t) ? '<span class="bd ok">☕ 1인 카페 OK</span>' : '<span class="bd ok">🍚 혼밥 OK · 1인 메뉴</span>') : '',
@@ -2386,11 +2336,29 @@ function renderFood(){
         <div class="ds">${esc(f.d)}</div>
         <div class="badges">${bd}${f.warn?`<span class="bd warn">${I.clock} ${esc(f.w)}</span>`:`<span class="bd ok">${I.check} 대기 적음</span>`}</div>
         <div class="tip ${f.warn?'warn':''}"><b>웨이팅 팁</b> · ${esc(f.tip)}</div>
+        <button class="fadd" type="button" data-fadd-n="${esc(f.n)}" data-fadd-p="${Number(f.p)||0}">＋ 내 일정에 담기</button>
       </article>`; }).join('') : `<p class="disclaimer">해당 카테고리는 아직 없어요. 다른 필터를 눌러 보세요.</p>`}</div>`;
   $('#foodFilters').addEventListener('click', e=>{
     const b = e.target.closest('button'); if(!b) return;
     state.food = b.dataset.cat; renderFood();
   });
+}
+
+/* 맛집 → 타임라인 바로 담기 */
+function addFoodToRoute(n, p){
+  const name = String(n || '').trim();
+  if(!name) return;
+  const day = dayList().includes(state.day) ? state.day : 1;
+  if(!state.add[state.city]) state.add[state.city] = {};
+  if(!state.add[state.city][day]) state.add[state.city][day] = [];
+  const arr = state.add[state.city][day];
+  if(arr.some(a=> a.n === name)){
+    toast(`‘${name}’은 이미 Day ${day}에 담겨 있어요`, '일정 보기', ()=> switchTab('route'));
+    return;
+  }
+  arr.push({ n: name, t:'', p: Number(p) || 0 });
+  invalidateView();
+  toast(`‘${name}’을 Day ${day} 타임라인에 담았어요`, '일정 보기', ()=> switchTab('route'));
 }
 
 /* ---------- DEALS ---------- */
@@ -2821,6 +2789,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
   segInit('optParty','party');
   syncHomeInputs();
 
+  document.addEventListener('click', e=>{
+    const b = e.target.closest('[data-fadd-n]'); if(!b) return;
+    addFoodToRoute(b.dataset.faddN, b.dataset.faddP);
+  });
   const lg = $('#login');
   if(lg){
     lg.addEventListener('click', e=>{
@@ -2870,7 +2842,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
     toast(`마지막 날 ${DEPART[state.depart].label} 귀가로 맞췄어요`);
   });
 
-  $('#tagChips').addEventListener('click', e=>{
+  const tc = $('#tagChips');
+  if(tc) tc.addEventListener('click', e=>{
     const b = e.target.closest('[data-tag]'); if(!b) return;
     const k = b.dataset.tag;
     state.tags[k] = !state.tags[k];

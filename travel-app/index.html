@@ -373,6 +373,207 @@
   .splash .tap{position:absolute;bottom:calc(38px + env(safe-area-inset-bottom));font-size:10px;color:rgba(255,255,255,.32);letter-spacing:.02em}
   html.no-splash .splash{display:none}
 
+  /* ================= v3: 일정·동행·조건 UI ================= */
+  .daterow{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:6px}
+  .dfield{position:relative;display:flex;flex-direction:column;gap:3px;background:var(--soft);border:1.5px solid transparent;border-radius:14px;padding:9px 11px 8px;transition:.18s}
+  .dfield:focus-within{background:#fff;border-color:var(--navy);box-shadow:0 6px 18px rgba(14,27,46,.08)}
+  .dfield span{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--muted-2)}
+  .dfield input{border:0;background:transparent;outline:none;font-family:inherit;font-size:13px;font-weight:750;color:var(--navy);letter-spacing:-.02em;padding:0;width:100%}
+  .dfield em{position:absolute;right:10px;bottom:8px;font-style:normal;font-size:10px;font-weight:750;color:var(--muted-2)}
+  .dash{text-align:center;font-size:12px;color:#B6C1D0;font-weight:800}
+  #periodBadge{font-size:11px;font-weight:800;color:var(--coral);background:var(--coral-soft);border-radius:999px;padding:4px 9px;letter-spacing:-.01em}
+  .slotrow{margin-top:11px}
+  .slab{display:block;font-size:10.5px;font-weight:750;color:var(--muted-2);letter-spacing:-.01em;margin:0 0 6px 2px}
+  .slchips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .slchips button{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:9px 2px;font-size:10.5px;font-weight:700;color:#6B7A90;letter-spacing:-.04em;font-family:inherit;transition:.16s;line-height:1.3}
+  .slchips button.on{background:linear-gradient(150deg,#F5F9FF,#FFF2EE);border-color:var(--navy);color:var(--navy);box-shadow:0 4px 12px rgba(14,27,46,.07)}
+
+  .party-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .party-grid button{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:11px 11px 10px;text-align:left;display:grid;grid-template-columns:24px 1fr;grid-template-rows:auto auto;column-gap:7px;align-items:center;transition:.18s ease;box-shadow:0 1px 2px rgba(14,27,46,.03)}
+  .party-grid .pi{grid-row:span 2;font-size:19px;line-height:1;filter:saturate(.85)}
+  .party-grid b{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+  .party-grid small{font-size:10px;color:var(--muted-2);font-weight:650;letter-spacing:-.01em}
+  .party-grid button.on{border-color:var(--navy);background:linear-gradient(150deg,#F7FAFF,#FFF3F0);box-shadow:0 6px 18px rgba(14,27,46,.09)}
+  .party-grid button.on .pi{filter:none;transform:scale(1.06)}
+  .party-grid button.on:after{content:'✓';position:absolute;top:8px;right:9px;font-size:9px;font-weight:900;color:#fff;background:var(--coral);width:15px;height:15px;border-radius:50%;display:grid;place-items:center}
+  .party-grid button[data-val="family"]{grid-column:span 2;grid-template-columns:24px 1fr auto}
+
+  .people{margin-top:9px;display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:14px;padding:8px 10px}
+  .people .pl{display:flex;flex-direction:column;gap:2px}
+  .people .pl b{font-size:11.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .people .pl span{font-size:10px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em}
+  .stepper{display:flex;align-items:center;gap:3px;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(14,27,46,.07)}
+  .stepper button{width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);color:var(--navy);font-size:16px;font-weight:800;line-height:1;display:grid;place-items:center;transition:.14s;font-family:inherit}
+  .stepper button:active{transform:scale(.92)}
+  .stepper button:disabled{opacity:.35}
+  .stepper output{min-width:52px;text-align:center;font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stepper output em{font-style:normal;font-size:10px;font-weight:700;color:var(--muted)}
+
+  .pace{background:var(--soft);border-radius:16px;padding:13px 11px 10px}
+  .pace-track{position:relative;height:6px;border-radius:99px;background:#E1E7F0;margin:2px 8px 0}
+  .pace-fill{position:absolute;left:0;top:0;height:6px;border-radius:99px;background:linear-gradient(90deg,#6EC5A8,#F3B04B,#FF6A55);width:66%;transition:width .34s cubic-bezier(.22,1,.36,1)}
+  .pace-dots{position:absolute;inset:-5px 0 auto 0;height:16px;display:flex;justify-content:space-between;padding:0 1px;pointer-events:none}
+  .pace-dots i{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #D8E1EC;display:block;transition:.22s}
+  .pace-dots i.on{border-color:var(--coral);background:var(--coral);box-shadow:0 0 0 3px rgba(255,106,85,.16)}
+  .pace-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:11px}
+  .pace-btns button{border:0;background:transparent;border-radius:11px;padding:7px 2px;font-size:11px;font-weight:750;color:var(--muted);letter-spacing:-.04em;line-height:1.35;font-family:inherit;transition:.16s}
+  .pace-btns button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(14,27,46,.1)}
+  .pace-btns button small{display:block;font-size:9px;font-weight:650;color:var(--muted-2);margin-top:2px}
+  .pace-btns button.on small{color:var(--coral)}
+
+  .condgrp{margin-top:12px}
+  .condgrp-h{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:#93A0B2;letter-spacing:.05em;margin:0 0 6px 2px}
+  .condgrp-h i{width:5px;height:5px;border-radius:50%;background:var(--coral);display:block}
+  .taggrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .tg{--tg:#FF6A55;--tgsoft:#FFF1EE;position:relative;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:9px 9px 9px 10px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:750;color:#5A6B81;letter-spacing:-.035em;text-align:left;transition:.16s;line-height:1.25;font-family:inherit}
+  .tg .ti{font-size:14px;line-height:1;flex:none}
+  .tg .tx{flex:1}
+  .tg .ck{width:15px;height:15px;border-radius:50%;border:1.5px solid #DCE4EF;flex:none;display:grid;place-items:center;font-size:9px;color:transparent;transition:.16s}
+  .tg[data-tag="spicy"]{--tg:#E4472B;--tgsoft:#FFEDE8}
+  .tg[data-tag="bakery"]{--tg:#D08A21;--tgsoft:#FFF7E6}
+  .tg[data-tag="local"]{--tg:#A46B2F;--tgsoft:#FBF2E8}
+  .tg[data-tag="baby"]{--tg:#3D8BFD;--tgsoft:#EFF6FF}
+  .tg[data-tag="indoor"]{--tg:#4C6BD6;--tgsoft:#EFF2FF}
+  .tg[data-tag="nowait"]{--tg:#12BE9D;--tgsoft:#EDFBF7}
+  .tg[data-tag="photo"]{--tg:#9B5DE5;--tgsoft:#F7F1FF}
+  .tg.on{border-color:var(--tg);background:var(--tgsoft);color:var(--tg)}
+  .tg.on .ck{background:var(--tg);border-color:var(--tg);color:#fff}
+
+  /* ================= v3: 시작 로그인 ================= */
+  .login{position:fixed;inset:0;z-index:260;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 78% at 84% -8%,rgba(255,106,85,.34),transparent 58%),radial-gradient(110% 76% at -12% 106%,rgba(18,190,157,.26),transparent 62%),linear-gradient(166deg,#0E1B2E 0%,#162B4A 52%,#0A1526 100%);padding:calc(26px + env(safe-area-inset-top)) 26px calc(18px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .34s ease,visibility .34s;overflow-y:auto}
+  .login.on{opacity:1;visibility:visible}
+  .login-in{width:100%;max-width:340px;margin:0 auto;padding-top:7vh}
+  .login-logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(140deg,#FF6A55,#FF9778);display:grid;place-items:center;box-shadow:0 16px 36px rgba(255,106,85,.34)}
+  .login-logo i{width:22px;height:22px;border-radius:8px;background:#fff;position:relative;display:block}
+  .login-logo i:after{content:'';position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#FF6A55}
+  .login-brand{margin-top:15px;font-size:25px;font-weight:800;letter-spacing:-.05em;color:#fff;display:flex;align-items:baseline;gap:8px}
+  .login-brand small{font-size:8.5px;font-weight:800;letter-spacing:.34em;color:#FF9C86}
+  .login-title{margin:13px 0 28px;font-size:14.5px;line-height:1.64;font-weight:600;color:rgba(255,255,255,.64);letter-spacing:-.02em;word-break:keep-all}
+  .login-title b{color:#fff;font-weight:800}
+  .lg-btn{width:100%;height:54px;border:0;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:800;letter-spacing:-.02em;transition:transform .14s ease,filter .16s ease;font-family:inherit}
+  .lg-btn:active{transform:scale(.976);filter:brightness(.96)}
+  .lg-btn.kakao{background:#FEE500;color:#191600;box-shadow:0 14px 30px rgba(254,229,0,.16)}
+  .lg-btn.naver{background:#03C75A;color:#fff}
+  .lg-btn.google{background:rgba(255,255,255,.05);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  .lg-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+  .lg-row .lg-btn{padding:0 6px;font-size:12.5px;height:50px;gap:6px}
+  .lg-ic{font-size:15px;line-height:1;font-weight:900}
+  .lg-ic.lg-n{font-size:17px;font-family:'Pretendard Variable',sans-serif}
+  .lg-ic.lg-g{font-size:17px;font-family:Arial,sans-serif;color:#fff}
+  .lg-skip{display:block;width:100%;margin-top:16px;border:0;background:none;color:rgba(255,255,255,.7);font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:10px;font-family:inherit;letter-spacing:-.02em}
+  .login-note{margin:20px 0 0;font-size:10.5px;line-height:1.7;color:rgba(255,255,255,.36);letter-spacing:-.01em}
+  .login-foot{margin:14px auto 0;font-size:9.5px;letter-spacing:.28em;color:rgba(255,255,255,.2);font-weight:700}
+  #screen-home.loginReveal{animation:lgReveal .46s cubic-bezier(.22,1,.36,1) both}
+  @keyframes lgReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .brand .avatar{border:0;font-family:inherit;padding:0;transition:.16s}
+  .brand .avatar:active{transform:scale(.94)}
+  .brand .avatar.guest{color:#8C9AAD;background:#F1F4F8;border:1px dashed #D7DEE9}
+  .prof{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+  .prof .pf{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;background:linear-gradient(140deg,#FFEFEA,#F3F7FF);color:var(--navy);border:1px solid var(--line)}
+  .prof .pn{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+  .prof .pm{font-size:11px;color:var(--muted);margin-top:3px;font-weight:600}
+  .login-badge{position:absolute;top:16px;left:50%;transform:translateX(-50%);height:30px;border:0;border-radius:999px;background:rgba(8,15,26,.52);backdrop-filter:blur(8px);color:#fff;font-size:10.5px;font-weight:750;padding:0 12px;display:flex;align-items:center;gap:5px;letter-spacing:-.01em;z-index:3}
+
+  /* ================= v3: 화면 전환 ================= */
+  #screen-home{transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .32s}
+  #screen-home.active{display:block;animation:none}
+  #screen-home.push{transform:translate3d(-16%,0,0);opacity:.5}
+  #screen-result{position:fixed;top:0;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:#fff;z-index:60;display:block;visibility:hidden;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translate3d(100%,0,0);transition:transform .32s cubic-bezier(.22,1,.36,1),visibility .32s;box-shadow:-10px 0 34px rgba(14,27,46,.14)}
+  #screen-result.active{transform:translate3d(0,0,0);visibility:visible}
+  body.app-locked{overflow:hidden}
+  @media (min-width:600px){
+    #screen-result{top:28px;bottom:40px;border-radius:30px}
+  }
+
+  .tabs{position:relative}
+  .tab-ind{position:absolute;bottom:0;left:0;height:2.5px;border-radius:3px 3px 0 0;background:var(--coral);width:22%;transform:translateX(0);transition:transform .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1);pointer-events:none}
+  .tab:after{display:none}
+  .pane.active{display:block;animation:none}
+  .pane.anim-r{animation:paneR .18s ease both}
+  .pane.anim-l{animation:paneL .18s ease both}
+  @keyframes paneR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+  @keyframes paneL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+  .sheet{transition:transform .46s cubic-bezier(.18,1.26,.4,1)}
+  .sheet:not(.on){transition:transform .26s cubic-bezier(.4,0,.75,.2)}
+  .sheet-bg{animation:fade .26s ease both}
+  .days{overflow-x:auto;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+
+  /* ================= v3: 4단계 스텝 위저드 ================= */
+  .wiz{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#FBFCFE 0%,#fff 42%)}
+  .wiz-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:9px;padding:14px 18px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
+  .wz-back{width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:19px;line-height:1;color:var(--navy);display:grid;place-items:center;padding-bottom:3px;font-family:inherit;flex:none;visibility:hidden}
+  .wiz-prog{flex:1;height:6px;border-radius:99px;background:#EAEFF6;overflow:hidden}
+  .wiz-prog i{display:block;height:100%;width:25%;border-radius:99px;background:linear-gradient(90deg,#FF8E77,#FF6A55);transition:width .34s cubic-bezier(.22,1,.36,1)}
+  .wiz-num{font-size:10.5px;font-weight:800;color:var(--muted-2);letter-spacing:.02em;font-variant-numeric:tabular-nums;flex:none;min-width:24px;text-align:right}
+  .wiz-top .avatar{width:32px;height:32px;font-size:11.5px;flex:none}
+  .wiz-body{flex:1;padding:6px 22px 16px;overflow:hidden}
+  .wstep{display:none}
+  .wstep.on{display:block}
+  .wstep.s-r{animation:stepR .3s cubic-bezier(.22,1,.36,1) both}
+  .wstep.s-l{animation:stepL .3s cubic-bezier(.22,1,.36,1) both}
+  @keyframes stepR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+  @keyframes stepL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+  .whead{margin:10px 0 18px}
+  .wno{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--coral);background:var(--coral-soft);border-radius:999px;padding:4px 9px}
+  .wtitle{margin:10px 0 0;font-size:25px;line-height:1.3;letter-spacing:-.05em;font-weight:800;color:var(--navy);word-break:keep-all}
+  .wtitle em{font-style:normal;color:var(--coral)}
+  .wsub{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);letter-spacing:-.01em;word-break:keep-all}
+  .wiz-foot{position:sticky;bottom:0;z-index:20;margin-top:auto;padding:10px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 34%);backdrop-filter:blur(2px)}
+  .wsum-strip{display:flex;flex-direction:column;gap:2px;padding:0 4px 9px;border-top:1px solid #F1F4F9;padding-top:9px}
+  .wsum-strip b{font-size:12px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+  .wsum-strip span{font-size:10.5px;color:var(--muted-2);font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wiz-btns{display:flex;gap:8px}
+  .wz-next{flex:1;height:56px;border:0;border-radius:16px;background:var(--navy);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.02em;font-family:inherit;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(14,27,46,.22);transition:transform .14s}
+  .wz-next:active{transform:scale(.98)}
+  .wz-go{flex:1;height:56px;border:0;border-radius:16px;background:linear-gradient(120deg,#FF6A55,#FF8C67);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.03em;font-family:inherit;display:none;align-items:center;justify-content:center;gap:6px;box-shadow:0 14px 30px rgba(255,106,85,.32);transition:transform .14s}
+  .wz-go:active{transform:scale(.98)}
+  .wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .wchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:700;color:#5A6B81;letter-spacing:-.02em;font-family:inherit;transition:.16s}
+  .wchip.on{background:#F2F7FF;border-color:#BFD6FF;color:#2F62C4}
+  .wsum{margin-top:14px;background:#F6F9FE;border:1px dashed #D8E3F3;border-radius:13px;padding:11px 12px;font-size:11.5px;font-weight:750;color:#3E5570;letter-spacing:-.02em}
+  .wishbox{margin-top:16px;background:linear-gradient(160deg,#F8FAFF,#FFF8F5);border:1.5px solid #EDF1F8;border-radius:18px;padding:14px 14px 12px}
+  .wish-h{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .wishbox textarea{width:100%;margin-top:9px;border:1.5px solid var(--line);border-radius:13px;background:#fff;padding:11px 12px;font-family:inherit;font-size:12px;line-height:1.6;color:var(--ink);resize:none;outline:none;letter-spacing:-.01em}
+  .wishbox textarea:focus{border-color:var(--navy);box-shadow:0 6px 18px rgba(14,27,46,.07)}
+  .wishbox .footnote{margin:10px 0 0}
+  .footnote{margin:14px 0 0;font-size:10.5px;line-height:1.65;color:#96A3B4;letter-spacing:-.01em}
+
+  /* 결과 빠른 수정 */
+  .tweak-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+  .tweak-grid.wide{grid-template-columns:1fr}
+  .tw-f{display:flex;flex-direction:column;gap:4px;background:var(--soft);border-radius:12px;padding:9px 10px}
+  .tw-f label{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--muted-2)}
+  .tw-f select,.tw-f input{border:0;background:transparent;outline:none;font-family:inherit;font-size:12.5px;font-weight:750;color:var(--navy);padding:0;letter-spacing:-.02em;width:100%}
+  .tw-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .tw-chip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700;color:#5A6B81;font-family:inherit;letter-spacing:-.03em;transition:.14s}
+  .tw-chip.on{background:#F2F7FF;border-color:#BFD6FF;color:#2F62C4}
+  .tw-stepper{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+  .tw-stepper button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:15px;font-weight:800;line-height:1;font-family:inherit}
+  .tw-stepper output{font-size:13px;font-weight:800;color:var(--navy);min-width:38px;text-align:center}
+  .hero-edit{position:absolute;right:16px;top:58px;height:32px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;font-size:11px;font-weight:800;padding:0 12px;letter-spacing:-.01em;font-family:inherit}
+
+  /* ================= v3: 탐색 홈 + 위저드 연결 ================= */
+  .explore{padding:0 22px 132px}
+  .explore .brand{display:flex;align-items:center;justify-content:space-between;padding:18px 0 0}
+  .explore .headline{margin:20px 0 0;font-size:25px;line-height:1.32;letter-spacing:-.05em;font-weight:800;color:var(--navy)}
+  .explore .search{margin-top:16px}
+  .explore-cta{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;padding:12px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 38%);z-index:25}
+  .explore-cta button{width:100%;height:56px;border:0;border-radius:16px;background:linear-gradient(120deg,#FF6A55,#FF8C67);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.03em;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 14px 30px rgba(255,106,85,.32);transition:transform .14s}
+  .explore-cta button:active{transform:scale(.98)}
+  .city .chint{position:absolute;left:9px;right:9px;bottom:8px;font-size:8.5px;font-weight:700;color:rgba(255,255,255,.78);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
+  .city .nm{bottom:22px}
+  .surprise{width:100%;margin-top:12px;height:50px;border:1.5px dashed #D7E0EC;border-radius:14px;background:#FAFCFF;color:#41566F;font-size:13px;font-weight:800;letter-spacing:-.02em;font-family:inherit;transition:.16s}
+  .surprise:active{transform:scale(.985);background:#F1F7FF;border-color:#BFD6FF;color:#2F62C4}
+  .autobanner{display:none;margin:0;padding:10px 20px;background:linear-gradient(90deg,#FFF3F0,#FFF9F4);border-bottom:1px solid #FBE4DC;font-size:11.5px;font-weight:800;color:#C0562F;letter-spacing:-.02em}
+  .autobanner.on{display:block;animation:fade .4s ease both}
+
+  /* fixes */
+  .brand .avatar,.wiz-top .avatar{width:auto;min-width:34px;height:30px;padding:0 11px;border-radius:999px;font-size:11px;letter-spacing:-.02em;white-space:nowrap;line-height:1}
+  .wiz-body{padding-bottom:140px}
+  .toast{bottom:96px}
+
 </style>
 </head>
 <body>
@@ -389,102 +590,191 @@
   <script>if(/[#&](r|share)=/.test(location.hash))document.documentElement.classList.add('no-splash');</script>
 
 
+  <div class="login" id="login" aria-hidden="true" role="dialog" aria-modal="true" aria-label="위브 시작하기">
+    <div class="login-in">
+      <div class="login-logo"><i></i></div>
+      <div class="login-brand">위브<small>WEAVE</small></div>
+      <p class="login-title">동선부터 할인·친구 공유까지,<br><b>10초 만에 여행 준비 끝</b></p>
+      <div class="login-btns">
+        <button type="button" class="lg-btn kakao" data-prov="kakao"><span class="lg-ic">💬</span>카카오로 3초 만에 시작하기</button>
+        <div class="lg-row">
+          <button type="button" class="lg-btn naver" data-prov="naver"><span class="lg-ic lg-n">N</span>네이버로 시작하기</button>
+          <button type="button" class="lg-btn google" data-prov="google"><span class="lg-ic lg-g">G</span>Google로 계속하기</button>
+        </div>
+        <button type="button" class="lg-skip" id="loginSkip">로그인 없이 먼저 둘러보기</button>
+      </div>
+      <p class="login-note">정적 프로토타입이에요. 실제 카카오·네이버·구글 인증이 아니라 이 기기에만 저장되는 데모 세션이며, 어떤 계정 정보도 전송되지 않아요.</p>
+    </div>
+    <p class="login-foot">WEAVE · TRAVEL, WOVEN</p>
+  </div>
+
   <!-- ================= HOME ================= -->
-  <section class="screen active" id="screen-home">
-    <div class="home">
+    <section class="screen active" id="screen-home">
+    <!-- ===== 탐색 홈 ===== -->
+    <div class="explore" id="exploreView">
       <div class="brand">
         <div class="logo"><i></i>위브<small>Weave</small></div>
-        <div class="avatar">주혁</div>
+        <button class="avatar" id="profileBtn" type="button" aria-label="로그인">로그인</button>
       </div>
-      <h1 class="headline">어디로 <em>떠나고</em><br>싶으세요?</h1>
-      <p class="subline">도시만 고르면 동선·맛집·할인·숙소까지 한 번에.</p>
-
+      <h1 class="headline">어디로 <em>떠나볼까요?</em></h1>
+      <p class="subline">동선·맛집·할인·숙소까지, 10초면 충분해요.</p>
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="citySearch" type="text" placeholder="어디로 떠나고 싶으세요?" autocomplete="off" aria-label="여행지 검색">
+        <input id="citySearchHome" type="text" placeholder="도시·지역 검색 (예: 부산)" autocomplete="off" aria-label="여행지 검색">
         <span class="kbd">검색</span>
       </div>
-
-      <div class="sec"><h2>인기 여행지</h2><span id="cityCount">4개 도시</span></div>
-      <div class="cities" id="cityGrid"></div>
-
-      <div class="sec" style="margin-bottom:10px"><h2>조건 선택</h2><span>취향에 맞게 조정</span></div>
-
-      <div class="optrow">
-        <div class="optlab"><b>일정</b><span>숙박 여부</span></div>
-        <div class="seg c2" id="optNights">
-          <button type="button" data-val="1" class="on">1박 2일</button>
-          <button type="button" data-val="day">당일치기</button>
-        </div>
+      <div class="sec"><h2>🔥 요즘 인기 여행지</h2><span id="cityCount">6개 도시</span></div>
+      <div class="cities" id="cityGridHome"></div>
+      <p class="footnote">카드를 누르면 그 도시로 바로 2단계부터 시작해요. 목록에 없는 도시도 검색하면 카카오맵 연동 골격 위브 만들어 드려요.</p>
+      <div class="explore-cta">
+        <button id="startWizard" type="button">✨ 새 여행 코스 만들기</button>
       </div>
-
-      <div class="optrow">
-        <div class="optlab"><b>이동 수단</b><span>이동 시간 계산 기준</span></div>
-        <div class="seg c2" id="optMode">
-          <button type="button" data-val="car" class="on">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 16v-3l1.7-4.3A2 2 0 0 1 7.6 7h8.8a2 2 0 0 1 1.9 1.7L20 13v3"/><path d="M3 16h18v3H3z"/><circle cx="7" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg>
-            자차
-          </button>
-          <button type="button" data-val="train">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l2-4M15 20l-2-4"/><circle cx="9.5" cy="13" r=".8" fill="currentColor"/><circle cx="14.5" cy="13" r=".8" fill="currentColor"/></svg>
-            기차
-          </button>
-        </div>
-      </div>
-
-      <div class="optrow" style="margin-bottom:0">
-        <div class="optlab"><b>동행</b><span>누구와 함께</span></div>
-        <div class="seg" id="optParty">
-          <button type="button" data-val="couple" class="on">커플</button>
-          <button type="button" data-val="baby">아기 동반</button>
-          <button type="button" data-val="family">가족</button>
-        </div>
-      </div>
-
-            <div class="optrow" style="margin-top:14px;margin-bottom:12px">
-        <div class="optlab"><b>출발 날짜</b><span>오늘~14일 이내</span></div>
-        <div class="want">
-          <div class="field">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5" width="17.6" height="15.8" rx="3"/><path d="M8 3v3.4M16 3v3.4M3.4 10h17.2"/></svg>
-            <input id="dateInput" type="date" aria-label="출발 날짜">
-            <span class="wk" id="dateWk">토요일</span>
-          </div>
-          <p class="hint">선택한 날짜의 실제 예보를 불러와 코스·경비와 함께 보여드려요.</p>
-        </div>
-      </div>
-
-      <div class="optrow" style="margin-top:14px;margin-bottom:12px">
-        <div class="optlab"><b>꼭 가고 싶은 곳</b><span>선택 입력</span></div>
-        <div class="want">
-          <div class="field">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-4.6 7-10.2A4.1 4.1 0 0 0 12 7.6a4.1 4.1 0 0 0-7 3.2C5 16.4 12 21 12 21z"/></svg>
-            <input id="mustInput" type="text" placeholder="예: 이성당, 경암동 철길마을" autocomplete="off" aria-label="꼭 가고 싶은 곳">
-          </div>
-          <p class="hint">쉼표로 여러 곳 입력. Day 1 루트에 [필수 방문]으로 고정되고, 데이터에 없으면 카카오맵 경유지로 편성해요.</p>
-        </div>
-      </div>
-
-      <div class="optrow" style="margin-bottom:0">
-        <div class="optlab"><b>특수 조건</b><span>복수 선택</span></div>
-        <div class="tags" id="tagChips">
-          <button type="button" class="tagchip" data-tag="seafood"><b>✕</b>해산물·회 제외</button>
-          <button type="button" class="tagchip" data-tag="baby"><b>✕</b>아기의자·유모차</button>
-          <button type="button" class="tagchip" data-tag="indoor"><b>✕</b>실내 위주(우천)</button>
-          <button type="button" class="tagchip" data-tag="nowait"><b>✕</b>웨이팅 최소</button>
-        </div>
-      </div>
-
-      <div class="summary">
-        <span class="dotm"></span>
-        <p><strong id="sumMain">군산 · 1박 2일 · 자차 · 커플</strong><br><span id="sumSub">이동 약 2시간 20분 · 맞춤 장소 11곳</span></p>
-      </div>
-      <p class="footnote">프로토타입 데모예요. 실제 영업시간·가격은 방문 전에 꼭 확인해 주세요.</p>
     </div>
-    <div class="cta-wrap">
-      <button class="btn-primary" id="ctaPlan" type="button">
-        <svg class="sp" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4L12 2z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/></svg>
-        10초 만에 맞춤 코스 받기
-      </button>
+
+    <!-- ===== 4단계 위저드 ===== -->
+    <div class="wiz" id="wizView" hidden>
+      <header class="wiz-top">
+        <button class="wz-back" id="wizBack" type="button" aria-label="이전 단계">‹</button>
+        <div class="wiz-prog"><i id="wizBar"></i></div>
+        <span class="wiz-num" id="wizNum">1/4</span>
+        <button class="avatar" id="profileBtnW" type="button" aria-label="프로필">로그인</button>
+      </header>
+
+      <div class="wiz-body">
+        <section class="wstep on" data-step="1">
+          <div class="whead">
+            <span class="wno">STEP 1 · 여행지</span>
+            <h1 class="wtitle">어디로 <em>떠나고</em><br>싶으세요?</h1>
+            <p class="wsub">도시만 고르면 동선·맛집·할인·숙소까지 한 번에 엮어드려요.</p>
+          </div>
+          <div class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <input id="citySearch" type="text" placeholder="어디로 떠나고 싶으세요?" autocomplete="off" aria-label="여행지 검색">
+            <span class="kbd">검색</span>
+          </div>
+          <div class="sec"><h2>인기 여행지</h2><span>도시를 고르면 다음으로</span></div>
+          <div class="cities" id="cityGrid"></div>
+          <button type="button" class="surprise" id="surpriseBtn">🎲 아직 못 정했어요 · 위브가 골라줘요</button>
+        </section>
+
+        <section class="wstep" data-step="2">
+          <div class="whead">
+            <span class="wno">STEP 2 · 동행</span>
+            <h1 class="wtitle">누구랑 <em>몇 명</em>이서<br>가시나요?</h1>
+            <p class="wsub">인원에 맞춰 경비·숙소 객실·차량 수를 계산해요.</p>
+          </div>
+          <div class="party-grid" id="optParty">
+            <button type="button" data-val="solo"><span class="pi">🧍</span><b>혼자</b><small>1인</small></button>
+            <button type="button" data-val="couple" class="on"><span class="pi">💑</span><b>커플</b><small>2인</small></button>
+            <button type="button" data-val="friends"><span class="pi">👯</span><b>친구</b><small>3인부터</small></button>
+            <button type="button" data-val="family"><span class="pi">👨‍👩‍👧</span><b>가족</b><small>4인부터</small></button>
+          </div>
+          <div class="people">
+            <div class="pl"><b>인원수</b><span id="peopleHint">차량 1대 · 숙소 1실 기준</span></div>
+            <div class="stepper">
+              <button type="button" id="pMinus" aria-label="인원 줄이기">−</button>
+              <output id="pCount">2<em>명</em></output>
+              <button type="button" id="pPlus" aria-label="인원 늘리기">+</button>
+            </div>
+          </div>
+          <div class="wchips" id="quickChips">
+            <button type="button" class="wchip" data-quick="baby">👶 아기·유모차 있어요</button>
+            <button type="button" class="wchip" data-quick="elder">🦯 부모님·어르신 동반</button>
+          </div>
+          <p class="footnote">동행 특이사항은 취향 설정에 자동 반영돼요. 최소 1명 ~ 최대 20명.</p>
+        </section>
+
+        <section class="wstep" data-step="3">
+          <div class="whead">
+            <span class="wno">STEP 3 · 일정</span>
+            <h1 class="wtitle">언제, 몇 시쯤<br>출발하시나요?</h1>
+            <p class="wsub">도착·귀가 시간까지 맞추면 Day 1과 마지막 날 동선이 실제로 달라져요.</p>
+          </div>
+          <div class="optlab"><b>출발일 → 도착일</b><span id="periodBadge">1박 2일</span></div>
+          <div class="daterow">
+            <label class="dfield"><span>출발일</span>
+              <input id="dateInput" type="date" aria-label="출발일">
+              <em id="dateWk">토</em>
+            </label>
+            <span class="dash">→</span>
+            <label class="dfield"><span>도착일</span>
+              <input id="endDateInput" type="date" aria-label="도착일">
+              <em id="endWk">일</em>
+            </label>
+          </div>
+          <div class="slotrow">
+            <span class="slab">첫날 도착 시간</span>
+            <div class="slchips" id="arriveSlots">
+              <button type="button" data-arrive="am">☀️ 오전</button>
+              <button type="button" data-arrive="noon">🌤️ 점심</button>
+              <button type="button" data-arrive="pm">🌆 오후</button>
+            </div>
+          </div>
+          <div class="slotrow">
+            <span class="slab">마지막 날 귀가</span>
+            <div class="slchips" id="departSlots">
+              <button type="button" data-depart="noon">🌤️ 점심 전</button>
+              <button type="button" data-depart="pm">🌆 오후</button>
+              <button type="button" data-depart="night">🌙 저녁</button>
+            </div>
+          </div>
+          <div class="wsum" id="dateSum">토요일 10시 도착 → 일요일 17시 귀가</div>
+        </section>
+
+        <section class="wstep" data-step="4">
+          <div class="whead">
+            <span class="wno">STEP 4 · 취향</span>
+            <h1 class="wtitle">어떤 여행을<br>원하시나요?</h1>
+            <p class="wsub">페이스와 취향을 고르면 하루 동선 밀도가 실제로 바뀌어요.</p>
+          </div>
+          <div class="pace" id="paceBar">
+            <div class="pace-track">
+              <i class="pace-fill" id="paceFill"></i>
+              <div class="pace-dots" id="paceDots"><i></i><i></i><i></i></div>
+            </div>
+            <div class="pace-btns">
+              <button type="button" data-pace="slow">🐢 여유롭게<small>3~4곳</small></button>
+              <button type="button" data-pace="normal" class="on">⚖️ 딱 적당히<small>4~5곳</small></button>
+              <button type="button" data-pace="fast">🔥 빡세게<small>6곳+</small></button>
+            </div>
+          </div>
+
+          <div class="condgrp">
+            <div class="condgrp-h"><i></i>먹거리 · 분위기 취향</div>
+            <div class="taggrid" id="tagChips">
+              <button type="button" class="tg" data-tag="seafood"><span class="ti">🐟</span><span class="tx">해산물 패스</span><span class="ck">✓</span></button>
+              <button type="button" class="tg" data-tag="spicy"><span class="ti">🌶️</span><span class="tx">매운맛 패스</span><span class="ck">✓</span></button>
+              <button type="button" class="tg" data-tag="bakery"><span class="ti">🥖</span><span class="tx">카페·빵지순례</span><span class="ck">✓</span></button>
+              <button type="button" class="tg" data-tag="local"><span class="ti">🍻</span><span class="tx">노포·로컬</span><span class="ck">✓</span></button>
+              <button type="button" class="tg" data-tag="indoor"><span class="ti">☔</span><span class="tx">실내 위주</span><span class="ck">✓</span></button>
+              <button type="button" class="tg" data-tag="nowait"><span class="ti">🤫</span><span class="tx">웨이팅 최소</span><span class="ck">✓</span></button>
+              <button type="button" class="tg" data-tag="photo"><span class="ti">📸</span><span class="tx">인생샷</span><span class="ck">✓</span></button>
+              <button type="button" class="tg" data-tag="baby"><span class="ti">👶</span><span class="tx">아기·유모차</span><span class="ck">✓</span></button>
+            </div>
+          </div>
+
+          <div class="wishbox">
+            <div class="wish-h">혹시 따로 챙겨야 할 게 있나요?</div>
+            <textarea id="wishInput" rows="2" placeholder="예) 회를 못 먹어요, 할아버지랑 가요, 이성당 꼭 넣고 싶어요" aria-label="자유 요청"></textarea>
+            <div class="wchips" id="wishChips">
+              <button type="button" class="wchip" data-wish="회를 못 먹어요">"회를 못 먹어요"</button>
+              <button type="button" class="wchip" data-wish="할아버지·할머니랑 가요">"할아버지·할머니랑 가요"</button>
+              <button type="button" class="wchip" data-wish="유모차 끌고 가요">"유모차 끌고 가요"</button>
+              <button type="button" class="wchip" data-wish="걷는 건 적게 해주세요">"걷는 건 적게 해주세요"</button>
+              <button type="button" class="wchip" data-wish="이성당 꼭 가고 싶어요">"이성당 꼭 가고 싶어요"</button>
+            </div>
+            <p class="footnote">적어 주신 문장에서 취향과 꼭 갈 곳을 자동으로 읽어 코스에 반영해요.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="wiz-foot">
+        <div class="wsum-strip"><b id="sumMain">군산 · 1박 2일 · 커플 2명</b><span id="sumSub">이동 약 2시간 20분 · 맞춤 장소 11곳</span></div>
+        <div class="wiz-btns">
+          <button class="wz-next" id="wizNext" type="button">다음</button>
+          <button class="wz-go" id="ctaPlan" type="button">✨ 10초 만에 내 코스 엮기</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -910,13 +1200,13 @@ const CITIES = {
 
 };
 
-const PARTY = { couple:'커플', baby:'아기 동반', family:'가족' };
+const PARTY = { solo:'혼자', couple:'커플', friends:'친구', baby:'아기 동반', family:'가족' };
 const MODE  = { car:'자차', train:'기차' };
-const NIGHTS = { '1':'1박 2일', day:'당일치기' };
+const NIGHTS = { '1':'1박 2일', '2':'2박 3일', '3':'3박 4일', day:'당일치기' };
 
-const state = { city:'gunsan', nights:'1', mode:'car', party:'couple', day:1, tab:'route',
-  must:'', tags:{}, swap:{}, deals:{}, pick:{}, rm:{}, add:{}, votes:{}, who:'주혁',
-  date:'', wf:null,
+const state = { city:'gunsan', mode:'car', party:'couple', people:2, day:1, tab:'route',
+  date:'', endDate:'', arrive:'am', depart:'pm', pace:'normal',
+  must:'', tags:{}, swap:{}, deals:{}, pick:{}, rm:{}, add:{}, votes:{}, who:'주혁', wf:null,
   food:'전체', openSheet:null };
 
 const $  = (s, r=document) => r.querySelector(s);
@@ -940,13 +1230,39 @@ const I = {
 };
 
 /* ---------- Weave v2 helpers ---------- */
+/* V3_TRIP: 날짜 범위·인원·페이스 모델 */
 const TAGS = [
-  {k:'seafood', label:'해산물·회 제외'},
-  {k:'baby',    label:'아기의자·유모차'},
-  {k:'indoor',  label:'실내 위주(우천)'},
-  {k:'nowait',  label:'웨이팅 최소'}
+  {k:'seafood', label:'회·해산물 패스', ic:'🐟', g:'food'},
+  {k:'spicy',   label:'매운맛 패스', ic:'🌶️', g:'food'},
+  {k:'bakery',  label:'카페·빵지순례', ic:'🥖', g:'food'},
+  {k:'local',   label:'노포·로컬', ic:'🍻', g:'food'},
+  {k:'baby',    label:'아기의자·유모차', ic:'👶', g:'easy'},
+  {k:'indoor',  label:'비와도 실내', ic:'☔', g:'easy'},
+  {k:'nowait',  label:'웨이팅 최소', ic:'🤫', g:'easy'},
+  {k:'photo',   label:'인생샷 위주', ic:'📸', g:'easy'}
 ];
-const PARTY_N = { couple:2, baby:3, family:4 };
+const PARTY_N = { solo:1, couple:2, friends:3, baby:3, family:4 };
+const PACE_DEF = {
+  slow:  { k:'slow',   label:'여유롭게',      sub:'3~4곳', dwell:1.34, keep:4,  bar:33 },
+  normal:{ k:'normal', label:'딱 적당히',     sub:'4~5곳', dwell:1,    keep:99, bar:66 },
+  fast:  { k:'fast',   label:'빡세게 알차게',  sub:'6곳+',  dwell:.72,  keep:99, bar:100, extra:2 }
+};
+const ARRIVE = { am:{ t:'10:00', label:'오전' }, noon:{ t:'12:00', label:'점심' }, pm:{ t:'15:00', label:'오후' } };
+const DEPART = { noon:{ t:'13:00', label:'점심 전' }, pm:{ t:'17:00', label:'오후' }, night:{ t:'20:00', label:'저녁' } };
+const SPICY_RE = /(매운|매콤|마라|떡볶이|불닭|찜닭|닭발|짬뽕)/;
+const PHOTO_RE = /(포토|야경|전망|해변|마을|일출|해돋이|오름|스카이|뷰)/;
+const LOCAL_RE = /(노포|시장|국밥|분식|로컬|골목|오래된|원조)/;
+function paceOf(){ return PACE_DEF[state.pace] || PACE_DEF.normal; }
+function nightN(){
+  const a = parseISO(state.date), b = parseISO(state.endDate || state.date);
+  const n = Math.round((b - a) / 86400000);
+  return Math.max(0, Math.min(10, isFinite(n) ? n : 1));
+}
+function dayList(){ return Array.from({ length: nightN() + 1 }, (_, i) => i + 1); }
+function tripLabel(n){
+  if(n == null) n = nightN();
+  return n <= 0 ? '당일치기' : `${n}박 ${n+1}일`;
+}
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- DATE & WEATHER (Open-Meteo) ---------- */
@@ -976,11 +1292,12 @@ const WK=['일','월','화','수','목','금','토'];
 function prettyDate(s){ const d=parseISO(s); return `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}(${WK[d.getDay()]})`; }
 function daysAhead(s){ const t=new Date(); t.setHours(0,0,0,0); return Math.round((parseISO(s)-t)/86400000); }
 function isWetCode(code){ return (code>=51&&code<=67)||(code>=71&&code<=77)||(code>=80&&code<=86)||(code>=95); }
-function wkey(){ return [state.city, state.date||defaultDate(), state.nights].join('|'); }
+function wkey(){ return [state.city, state.date || defaultDate(), state.endDate || '', nightN()].join('|'); }
 
 async function loadWeather(){
   const c = baseCity(); if(!c) return;
   const date = state.date || defaultDate();
+  const end = state.endDate || addDays(date, 1);
   const key = wkey();
   if(state.wf && state.wf.key===key){ renderWeatherBar(); return; }
   state.wf = { key, loading:true };
@@ -995,10 +1312,10 @@ async function loadWeather(){
     state.wf = { key, fallback:'예보 범위(16일 이내) 밖 · 계절 평균 날씨' };
     renderWeatherBar(); return;
   }
-  const end = addDays(date, state.nights==='day' ? 0 : 1);
+  const fetchEnd = addDays(date, Math.min(15, Math.max(0, daysAheadInRange(date, end))));
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords[0]}&longitude=${coords[1]}` +
     `&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
-    `&timezone=Asia%2FSeoul&start_date=${date}&end_date=${end}`;
+    `&timezone=Asia%2FSeoul&start_date=${date}&end_date=${fetchEnd}`;
   try{
     const ctl = new AbortController();
     const timer = setTimeout(()=> ctl.abort(), 7000);
@@ -1007,18 +1324,20 @@ async function loadWeather(){
     if(!res.ok) throw new Error('http '+res.status);
     const j = await res.json();
     const d = j.daily || {};
-    const i = (d.time||[]).indexOf(date);
-    if(i < 0 || !d.weathercode || d.weathercode[i]==null) throw new Error('no data');
-    const pack = k => ({ code:d.weathercode[k], tmax:d.temperature_2m_max?d.temperature_2m_max[k]:null,
+    const pack = k => ({ date:(d.time||[])[k], code:d.weathercode[k], tmax:d.temperature_2m_max?d.temperature_2m_max[k]:null,
       tmin:d.temperature_2m_min?d.temperature_2m_min[k]:null,
       pop:d.precipitation_probability_max?d.precipitation_probability_max[k]:null });
-    const d1 = pack(i);
-    const j2 = (d.time||[]).indexOf(end);
-    state.wf = { key, date, ...d1, day2: (state.nights!=='day' && j2>=0) ? pack(j2) : null };
+    const list = (d.time||[]).map((t,k)=> pack(k)).filter(x=> x.date >= date && x.date <= end && x.code != null);
+    if(!list.length) throw new Error('no data');
+    state.wf = { key, date, days:list, code:list[0].code, tmax:list[0].tmax, tmin:list[0].tmin, pop:list[0].pop, day2:list[1]||null };
   }catch(e){
     state.wf = { key, fallback:'예보 범위(16일 이내) 밖 또는 조회 실패 · 계절 평균 날씨로 표시' };
   }
   renderWeatherBar();
+}
+function daysAheadInRange(a, b){
+  const d = Math.round((parseISO(b) - parseISO(a)) / 86400000);
+  return isFinite(d) ? Math.max(0, d) : 0;
 }
 
 function renderWeatherBar(){
@@ -1040,10 +1359,14 @@ function renderWeatherBar(){
   const t = (w.tmin!=null && w.tmax!=null) ? `${Math.round(w.tmin)}°~${Math.round(w.tmax)}°` : '';
   const pop = w.pop!=null ? ` · 강수 ${w.pop}%` : '';
   let html = `<span class="wico">${ico}</span><b>${prettyDate(w.date)} ${esc(c.name)} ${txt}</b><span>${t}${pop}</span>`;
-  if(w.day2){
+  (w.days||[]).slice(1, 5).forEach((d, i)=>{
+    const [i2, t2] = WCODE[d.code] || ['🌡️',''];
+    const p2 = d.pop!=null ? ` ${d.pop}%` : '';
+    html += `<span class="wsub">+${i+1}일 ${i2} ${t2}${p2}</span>`;
+  });
+  if((w.days||[]).length === 0 && w.day2){
     const [i2,t2] = WCODE[w.day2.code] || ['🌡️',''];
-    const p2 = w.day2.pop!=null ? ` · 강수 ${w.day2.pop}%` : '';
-    html += `<span class="wsub">+1일 ${i2} ${t2}${p2}</span>`;
+    html += `<span class="wsub">+1일 ${i2} ${t2}</span>`;
   }
   el.innerHTML = html;
   renderRainBanner();
@@ -1057,9 +1380,8 @@ function renderRainBanner(){
 function weatherWet(){
   const w = state.wf;
   if(!w || w.key !== wkey() || w.fallback) return false;
-  const wet1 = isWetCode(w.code) || (w.pop!=null && w.pop>=40);
-  const wet2 = w.day2 ? (isWetCode(w.day2.code) || (w.day2.pop!=null && w.day2.pop>=40)) : false;
-  return wet1 || (state.nights!=='day' && wet2);
+  const list = w.days || (w.code != null ? [{code:w.code, pop:w.pop}] : []);
+  return list.some(d=> isWetCode(d.code) || (d.pop!=null && d.pop>=40));
 }
 
 const FALLBACK_COVER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
@@ -1088,26 +1410,42 @@ function isCustomCity(){ const c = baseCity(); return !!(c && c.custom); }
 function tagOn(k){ return !!state.tags[k]; }
 function tagList(){ return TAGS.filter(t=>state.tags[t.k]); }
 function mustNames(){ return String(state.must||'').split(/[,，、\/•·\n]/).map(s=>s.trim()).filter(Boolean); }
-function partyN(){ return PARTY_N[state.party] || 2; }
+function partyN(){
+  const raw = Number(state.people);
+  const n = (isFinite(raw) && raw > 0) ? raw : (PARTY_N[state.party] || 2);
+  return Math.max(1, Math.min(20, Math.round(n)));
+}
+function roomsN(){ return Math.ceil(partyN() / 2); }
+function carsN(){ return Math.ceil(partyN() / 4); }
 function rmKey(day, name){ return `${state.city}#${day}#${name}`; }
 
 /* ---------- HOME ---------- */
-function renderCities(q=''){
-  q = (q||'').trim();
-  const grid = $('#cityGrid');
-  const entries = Object.entries(CITIES).filter(([id,c])=> !c.custom || id===state.city);
-  grid.innerHTML = entries.map(([id,c])=>{
-    const hit = !q || c.name.includes(q) || c.region.includes(q) || c.tag.includes(q) || c.intro.includes(q);
-    return `<button type="button" class="city ${state.city===id?'sel':''} ${hit?'':'dim'}" data-city="${id}" aria-label="${esc(c.name)} 선택">
+function cityHint(c){
+  const st = (c.stays || [])[0];
+  const cost = costOf(Object.keys(CITIES).find(k=> CITIES[k] === c) || 'gunsan');
+  const est = Math.round(((st ? st.price : 120000) + cost.car + (cost.toll||0) + 140000) / 10000);
+  return `1박 2일 추천 · 평균 ${est}만 원대`;
+}
+function cityCard(id, c, q){
+  const hit = !q || c.name.includes(q) || c.region.includes(q) || c.tag.includes(q) || c.intro.includes(q);
+  return `<button type="button" class="city ${state.city===id?'sel':''} ${hit?'':'dim'}" data-city="${id}" aria-label="${esc(c.name)} 선택">
       <img src="${c.cover}" alt="${esc(c.name)} 전경">
       <span class="veil"></span>
       <span class="tick">${I.check}</span>
       <span class="nm">${esc(c.name)}<small>${esc(c.custom?'동적 커스텀 코스':c.region)}</small></span>
+      <span class="chint">${esc(c.custom ? '카카오맵 연동 코스' : cityHint(c))}</span>
     </button>`;
-  }).join('');
+}
+function renderCities(q=''){
+  q = (q||'').trim();
+  const entries = Object.entries(CITIES).filter(([id,c])=> !c.custom || id===state.city);
+  const html = entries.map(([id,c])=> cityCard(id, c, q)).join('');
+  ['#cityGrid', '#cityGridHome'].forEach(sel=>{
+    const grid = $(sel); if(grid) grid.innerHTML = html;
+  });
   const known = Object.values(CITIES).filter(c=>!c.custom).length;
-  const n = $$('.city', grid).filter(el=>!el.classList.contains('dim')).length;
-  $('#cityCount').textContent = q ? `${n}개 도시 검색됨` : `${known}개 도시`;
+  const n = $$('.city', $('#cityGridHome') || $('#cityGrid') || document.body).filter(el=>!el.classList.contains('dim')).length;
+  const cc = $('#cityCount'); if(cc) cc.textContent = q ? `${n}개 도시 검색됨` : `${known}개 도시`;
   updateSummary();
 }
 
@@ -1115,44 +1453,61 @@ function updateSummary(){
   const c = baseCity();
   if(!c) return;
   const move = state.mode==='car' ? c.drive : c.train;
-  const cnt = c.days[1].length + (state.nights==='day' ? 0 : (c.days[2]||[]).length);
-  $('#sumMain').textContent = `${c.name} · ${NIGHTS[state.nights]} · ${MODE[state.mode]} · ${PARTY[state.party]}`;
+  const v = VIEW();
+  const cnt = dayList().reduce((s,d)=> s + ((v.days[d]||[]).length), 0);
+  const n = partyN();
+  $('#sumMain').textContent = `${c.name} · ${tripLabel()} · ${MODE[state.mode]} · ${PARTY[state.party]} ${n}명`;
   const bits = [move, `맞춤 장소 ${cnt}곳`];
-  const mn = mustNames().length;
-  if(mn) bits.push(`필수 방문 ${mn}곳`);
-  const tl = tagList().length;
-  if(tl) bits.push(`특수 조건 ${tl}개`);
-  bits.push(`예상 절약 ${won(dealSum(c, state.city))}원`);
+  const mn = mustNames().length; if(mn) bits.push(`필수 ${mn}곳`);
+  const tl = tagList().length; if(tl) bits.push(`조건 ${tl}개`);
+  bits.push(paceOf().label);
+  bits.push(`1인당 약 ${won(budget().per)}원`);
   $('#sumSub').textContent = bits.join(' · ');
+  const pn = $('#peopleNote'); if(pn) pn.textContent = `${n}명 · ${PARTY[state.party]}`;
 }
 
 function segInit(id, key){
-  const box = $('#'+id);
+  const box = $('#'+id); if(!box) return;
   box.addEventListener('click', e=>{
     const b = e.target.closest('button'); if(!b) return;
     state[key] = b.dataset.val;
-    $$('button', box).forEach(x=>x.classList.toggle('on', x===b));
+    if(key==='party') state.people = PARTY_N[state.party] || 2;
+    $$('button', box).forEach(x=> x.classList.toggle('on', x===b));
     if(key==='nights') state.day = 1;
+    invalidateView();
     updateSummary();
+    renderPeople();
+    if(key==='party') toast(`${PARTY[state.party]} · ${state.people}명으로 설정했어요`);
   });
+}
+function renderPeople(){
+  const n = partyN();
+  const out = $('#pCount'); if(out) out.innerHTML = `${n}<em>명</em>`;
+  const mn = $('#pMinus'), pl = $('#pPlus');
+  if(mn) mn.disabled = n <= 1;
+  if(pl) pl.disabled = n >= 20;
+  const hint = $('#peopleHint');
+  if(hint) hint.textContent = state.mode==='car' ? `차량 ${carsN()}대 · 숙소 ${roomsN()}실 기준` : `교통 ${n}인 · 숙소 ${roomsN()}실 기준`;
 }
 
 function syncHomeInputs(){
   const mi = $('#mustInput'); if(mi) mi.value = state.must || '';
-  $$('#tagChips .tagchip').forEach(b=>{
-    const on = tagOn(b.dataset.tag);
-    b.classList.toggle('on', on);
-    b.querySelector('b').textContent = on ? '✓' : '✕';
-  });
-  const di = $('#dateInput');
-  if(di){
-    const today = todayISO();
-    di.min = today; di.max = addDays(today, 14);
-    if(!state.date) state.date = defaultDate();
-    di.value = state.date;
-    const wk = $('#dateWk'); if(wk) wk.textContent = WK[parseISO(state.date).getDay()] + '요일';
-  }
-  [['optNights','nights'],['optMode','mode'],['optParty','party']].forEach(([id,key])=>{
+  $$('#tagChips [data-tag]').forEach(b=> b.classList.toggle('on', tagOn(b.dataset.tag)));
+  const today = todayISO();
+  if(!state.date || state.date < today || daysAhead(state.date) > 14) state.date = defaultDate();
+  if(!state.endDate || state.endDate < state.date) state.endDate = addDays(state.date, 1);
+  if(daysAheadInRange(state.date, state.endDate) > 10) state.endDate = addDays(state.date, 10);
+  const di = $('#dateInput'), ei = $('#endDateInput');
+  if(di){ di.min = today; di.max = addDays(today, 14); di.value = state.date; }
+  if(ei){ ei.min = state.date; ei.max = addDays(state.date, 10); ei.value = state.endDate; }
+  const wk = $('#dateWk'); if(wk) wk.textContent = WK[parseISO(state.date).getDay()];
+  const ew = $('#endWk'); if(ew) ew.textContent = WK[parseISO(state.endDate).getDay()];
+  const pb = $('#periodBadge'); if(pb) pb.textContent = tripLabel();
+  $$('#arriveSlots [data-arrive]').forEach(b=> b.classList.toggle('on', b.dataset.arrive===state.arrive));
+  $$('#departSlots [data-depart]').forEach(b=> b.classList.toggle('on', b.dataset.depart===state.depart));
+  renderPace();
+  renderPeople();
+  [['optMode','mode'],['optParty','party']].forEach(([id,key])=>{
     $$('#'+id+' button').forEach(b=> b.classList.toggle('on', b.dataset.val===state[key]));
   });
 }
@@ -1213,17 +1568,125 @@ function seafoodSwap(p0){
   });
 }
 
+function paceDwell(s, m){
+  if(!s || m === 1) return s;
+  const h = /(\d+)\s*시간(?:\s*(\d+)\s*분)?/.exec(s);
+  const mi = /(\d+)\s*분/.exec(s);
+  let t = h ? (+h[1])*60 + (h[2] ? +h[2] : 0) : (mi ? +mi[1] : 60);
+  t = Math.max(20, Math.round(t * m / 5) * 5);
+  const out = t >= 60 ? `${Math.floor(t/60)}시간${t%60 ? ' ' + (t%60) + '분' : ''}` : `${t}분`;
+  return String(s).replace(/\d+\s*시간(?:\s*\d+\s*분)?|\d+\s*분/, out);
+}
+function foodScore(f){
+  const t = [f.n, f.c, f.d].join(' ');
+  let s = 0;
+  if(tagOn('bakery') && /카페|베이커리|디저트|빵/.test(t)) s += 6;
+  if(tagOn('local') && LOCAL_RE.test(t)) s += 6;
+  if(state.party==='solo'){
+    if(/한식|중식|국밥|분식|시장/.test(t)) s += 3;
+    if(/카페/.test(t)) s += 1;
+  }
+  return s;
+}
+function extraDayStops(c, d, out){
+  const used = new Set();
+  Object.values(out).forEach(list => (list || []).forEach(p => used.add(String(p.n || '').replace(/\s/g, ''))));
+  const cands = [];
+  const push = o => {
+    if(!o || !o.n) return;
+    const key = String(o.n).replace(/\s/g, '');
+    if(used.has(key)) return;
+    used.add(key);
+    cands.push(o);
+  };
+  [1,2].forEach(dd => (c.days[dd] || []).forEach(p => (p.alts || []).forEach(a => push(a))));
+  (c.foods || []).forEach(f => push({ n:f.n, c:f.c, d:f.d, s:'식사 1시간', p:f.p, o:'방문 전 확인' }));
+  const take = re => {
+    const i = cands.findIndex(o => !o.__t && re.test([o.n, o.c, o.d].join(' ')));
+    if(i < 0) return null;
+    cands[i].__t = true;
+    return cands[i];
+  };
+  let picks = [
+    take(/산책|공원|해변|전망|명소|마을|시장|체험|전시/),
+    take(/한식|중식|국밥|분식|구이|식사|맛집|시장|회/),
+    take(/카페|베이커리|디저트|미술관|박물관|전시/),
+    take(/야경|야식|저녁|술|노포|구이|해산물/)
+  ].filter(Boolean);
+  const name = c.name;
+  const generic = [
+    { n:`${name} 동네 산책`, c:'산책 · 자유 일정', d:'정해진 코스 없이 동네를 천천히 걷는 여유 코스예요.', s:'체류 50분' },
+    { n:`${name} 로컬 점심`, c:'한식 · 점심', d:'현지인이 찾는 한 끼. 카카오맵에서 열어 확인하세요.', s:'점심 1시간' },
+    { n:`${name} 카페 한 잔`, c:'카페', d:'동선 중간에 쉬어가는 카페. 1인 8,000원~ 예상.', s:'체류 50분' },
+    { n:`${name} 저녁 · 귀가 준비`, c:'한식 · 저녁', d:'마무리 저녁 식사 후 숙소로 복귀해요.', s:'저녁 1시간 20분' }
+  ];
+  let gi = 0;
+  while(picks.length < 4){ picks.push(generic[gi++ % generic.length]); }
+  const start = 9*60 + 30;
+  return retime(picks.slice(0, 4).map(o => ({
+    n:o.n, c:o.c || '추가 스팟', d:o.d || '여유 있게 들르기 좋은 스팟이에요.',
+    s:o.s || '체류 1시간', m:o.m || '이동 20분', o:o.o || '방문 전 확인',
+    b:(o.b || [['ok','자동 편성']]), p:o.p,
+    a:o.a || `${name} ${o.n}`, mapq:o.mapq || `${name} ${o.n}`,
+    mapLabel:`카카오맵에서 ${o.n} 찾기`, auto:true
+  })), start);
+}
+function applySlots(out){
+  const keys = Object.keys(out).map(Number).sort((a,b)=> a-b);
+  if(!keys.length) return out;
+  const arrive = ARRIVE[state.arrive] || ARRIVE.am;
+  const depart = DEPART[state.depart] || DEPART.pm;
+  const first = keys[0], last = keys[keys.length-1];
+  const startT = minutes(arrive.t);
+  {
+    const list = out[first] || [];
+    let kept = list.filter(p => (minutes(p.t) || 0) >= startT - 30);
+    if(kept.length < 2) kept = list.slice(-2);
+    out[first] = retime(kept, startT);
+  }
+  if(last !== first){
+    const endT = minutes(depart.t);
+    const list = out[last] || [];
+    const kept = [];
+    let cur = minutes((list[0] || {}).t) || (9*60 + 30);
+    list.forEach((p, i) => {
+      const dw = dwell(p);
+      if(i > 0) cur += 20;
+      if(cur + dw <= endT + 1 || !kept.length) kept.push(p);
+      cur += dw;
+    });
+    out[last] = retime(kept, minutes((list[0] || {}).t) || (9*60 + 30));
+  } else {
+    const endT = minutes(depart.t);
+    const list = out[first] || [];
+    const kept = [];
+    let cur = minutes((list[0] || {}).t) || startT;
+    list.forEach((p, i) => {
+      const dw = dwell(p);
+      if(i > 0) cur += 20;
+      if(cur + dw <= endT + 1 || !kept.length) kept.push(p);
+      cur += dw;
+    });
+    out[first] = retime(kept, startT);
+  }
+  return out;
+}
 function buildView(){
   const c = baseCity();
   const v = { name:c.name, region:c.region, tag:c.tag, cover:c.cover, drive:c.drive, train:c.train, intro:c.intro, custom:c.custom, days:{} };
   const out = {};
+  const need = dayList();
   [1,2].forEach(d=>{
-    if(!c.days[d]) return;
+    if(!c.days[d] || need.indexOf(d) < 0) return;
     out[d] = c.days[d].map(p0=>{
       let p = clonePlace(p0);
       if(tagOn('seafood') && SEAFOOD_RE.test(placeText(p0))){
         const a = pickAlt(p0, x=> !SEAFOOD_RE.test(placeText(x)));
         p = a ? Object.assign(clonePlace(p0), a, { swapped:'seafood' }) : seafoodSwap(p0);
+      }
+      if(tagOn('spicy') && SPICY_RE.test(placeText(p0))){
+        const a = pickAlt(p0, x=> !SPICY_RE.test(placeText(x)));
+        if(a) p = Object.assign(clonePlace(p0), a, { swapped:'spicy' });
       }
       if(tagOn('baby') && hasBadge(p0, /아기의자 없음/)){
         const a = pickAlt(p0, x=> hasBadge(x, /아기의자 있음/) || !hasBadge(x, /아기의자 없음/));
@@ -1240,6 +1703,7 @@ function buildView(){
       return p;
     });
   });
+  need.filter(d=> d > 2).forEach(d=>{ out[d] = extraDayStops(c, d, out); });
 
   /* 필수 방문지 → Day 1 편성 */
   const names = mustNames();
@@ -1273,17 +1737,14 @@ function buildView(){
   }
 
   /* 빼기 */
-  let removed = 0;
-  [1,2].forEach(d=>{
+  need.forEach(d=>{
     if(!out[d]) return;
-    const before = out[d].length;
     out[d] = out[d].filter(p=> !state.rm[rmKey(d,p.n)]);
-    removed += before - out[d].length;
   });
 
   /* 직접 추가 */
   const adds = state.add[state.city] || {};
-  [1,2].forEach(d=>{
+  need.forEach(d=>{
     if(!out[d]) return;
     const extra = (adds[d]||[]).filter(a=> !state.rm[rmKey(d,a.n)]).map(a=>({
       n: a.n, c: '직접 추가',
@@ -1301,20 +1762,66 @@ function buildView(){
     }
   });
 
+  /* 여행 페이스 */
+  const pc = paceOf();
+  need.forEach(d=>{
+    if(!out[d]) return;
+    let arr = out[d].map(p=>{ const q = clonePlace(p); q.s = paceDwell(q.s, pc.dwell); return q; });
+    if(pc.keep < arr.length){
+      const keepIdx = new Set();
+      arr.forEach((p,i)=>{ if(p.must) keepIdx.add(i); });
+      for(let i=0;i<arr.length && keepIdx.size<pc.keep;i++) keepIdx.add(i);
+      arr = arr.filter((p,i)=> keepIdx.has(i));
+    }
+    if(pc.extra){
+      const used = new Set(arr.map(p=> String(p.n).replace(/\s/g,'')));
+      const ex = [];
+      arr.slice().forEach(p=> (p.alts||[]).forEach(a=>{
+        if(ex.length >= pc.extra || !a || !a.n) return;
+        const key = String(a.n).replace(/\s/g,'');
+        if(used.has(key)) return;
+        used.add(key);
+        ex.push({ n:a.n, c:a.c||'추가 스팟', d:a.d||'여유가 있어서 한 곳 더 들렀어요.', s:a.s||'체류 50분',
+          m:a.m||'이동 15분', o:a.o||'방문 전 확인', b:(a.b||[['ok','추가 코스']]),
+          a:a.a||`${baseName()} ${a.n}`, mapq:a.mapq||`${baseName()} ${a.n}`,
+          mapLabel:`카카오맵에서 ${a.n} 찾기`, extra:true });
+      }));
+      if(ex.length) arr = arr.slice(0,-1).concat(ex.slice(0, pc.extra), arr.slice(-1));
+    }
+    out[d] = retime(arr, minutes((arr[0]||{}).t) || 570);
+  });
+
+  applySlots(out);
+
   v.days = out;
-  v.foods = c.foods.filter(f=> !(tagOn('seafood') && SEAFOOD_RE.test(f.n+f.c+f.d)));
-  if(tagOn('seafood')){
+  v.foods = (c.foods || []).filter(f=>{
+    const t = f.n + f.c + f.d;
+    if(tagOn('seafood') && SEAFOOD_RE.test(t)) return false;
+    if(tagOn('spicy') && SPICY_RE.test(t)) return false;
+    return true;
+  });
+  if(tagOn('seafood') && v.foods.length < 3){
     const subs = [
       { n:`${c.name} 육류·로컬 맛집`, c:'한식', p:16000, d:'해산물·회 제외 조건에 맞춘 육류·로컬 대체 맛집이에요.', tip:'전화로 해산물 메뉴 여부 확인 권장', warn:false, w:'' },
       { n:`${c.name} 갈비·구이`, c:'한식', p:19000, d:'회·해물 대신 고기 위주로 골랐어요.', tip:'주말 저녁 웨이팅 20분', warn:true, w:'저녁 웨이팅' }
     ];
     let si = 0;
-    while(v.foods.length < Math.max(3, c.foods.length) - 0 && si < subs.length){
-      v.foods.push(subs[si++]);
-    }
+    while(v.foods.length < 3 && si < subs.length) v.foods.push(subs[si++]);
+  }
+  if(tagOn('bakery') || tagOn('local') || state.party==='solo' || tagOn('spicy')){
+    v.foods = v.foods.slice().sort((a,b)=> foodScore(b) - foodScore(a));
   }
   v.deals = c.deals;
-  v.stays = c.stays;
+  v.stays = (c.stays || []).slice();
+  if(state.party==='solo' && v.stays.length){
+    const cheapest = Math.min.apply(null, v.stays.map(s=> s.price));
+    const gp = Math.round(cheapest * 0.32 / 1000) * 1000;
+    v.stays.unshift({
+      kind:'GUESTHOUSE', name:`${c.name} 1인 게스트하우스`, loc:'동선 중심 · 도미토리 1인',
+      price:gp, b:['1인 도미토리','조식 포함'], th:'k', solo:true,
+      ota:[['야놀자', Math.round(gp*1.08/1000)*1000],['여기어때', Math.round(gp*1.16/1000)*1000],['부킹닷컴', Math.round(gp*1.03/1000)*1000]]
+    });
+  }
   return v;
 }
 
@@ -1324,6 +1831,8 @@ function VIEW(){
 }
 function viewKey(){
   return [state.city, state.must, TAGS.filter(t=>tagOn(t.k)).map(t=>t.k).join('+'),
+    state.pace || 'normal', state.party, partyN(), state.arrive || 'am', state.depart || 'pm',
+    state.date, state.endDate,
     Object.keys(state.rm).filter(k=>state.rm[k]).join(','),
     JSON.stringify(state.add[state.city]||{})].join('#');
 }
@@ -1356,7 +1865,9 @@ function budget(){
   const cost = costOf(state.city);
   const n = partyN();
   const v = VIEW();
-  const days = state.nights==='day' ? [1] : [1,2];
+  const days = dayList();
+  const rooms = roomsN();
+  const cars = carsN();
   let meals = 0; const items = [];
   days.forEach(d=> (v.days[d]||[]).forEach((p0,i)=>{
     const p = curPlace(state.city, d, i, p0);
@@ -1364,26 +1875,28 @@ function budget(){
     if(per > 0){ meals += per*n; items.push(p.n); }
   }));
   let transport;
-  if(cost.air) transport = cost.air*n + (state.mode==='car' ? cost.car : cost.train*n);
-  else transport = state.mode==='car' ? cost.car + cost.toll : cost.train*n;
-  const stay = state.nights==='day' ? 0 : (c.stays[stayIdx()] ? c.stays[stayIdx()].price : 0);
+  if(cost.air) transport = cost.air*n + (state.mode==='car' ? cost.car*cars : cost.train*n);
+  else transport = state.mode==='car' ? (cost.car + cost.toll) * cars : cost.train * n;
+  const nights = nightN();
+  const stayNight = (c.stays && c.stays[stayIdx()]) ? c.stays[stayIdx()].price : 0;
+  const stay = nights * stayNight * rooms;
   const discount = dealSum(c, state.city);
   const before = transport + meals + stay;
   const after = Math.max(0, before - discount);
-  return { transport, meals, stay, discount, before, after, per: Math.round(after/n), n, days, items };
+  return { transport, meals, stay, discount, before, after, per: Math.round(after/n), n, days, nights, rooms, cars, stayNight, items };
 }
 
 function renderBudget(flash){
   const b = budget();
   const c = baseCity();
-  $('#bParty').textContent = `${b.n}인 · ${NIGHTS[state.nights]}`;
+  $('#bParty').textContent = `${b.n}명 · ${tripLabel()}`;
   $('#bBefore').textContent = '총 ' + won(b.before) + '원';
   $('#bAfter').innerHTML = won(b.after) + '원<em>할인 -' + won(b.discount) + '</em>';
   $('#bPer').textContent = `1인당 ${won(b.per)}원`;
   const chips = [];
   mustNames().forEach(n=> chips.push(`<span>필수 · ${esc(n)}</span>`));
-  tagList().forEach(t=> chips.push(`<span>${t.label}</span>`));
-  if(!chips.length) chips.push('<span class="gray">조건 없음 · 기본 추천</span>');
+  tagList().forEach(t=> chips.push(`<span>${t.ic||''} ${t.label}</span>`));
+  chips.push(`<span class="gray">${paceOf().label}</span>`);
   $('#condChips').innerHTML = chips.join('');
   $('#custNotice').style.display = (c && c.custom) ? 'block' : 'none';
   if(flash){
@@ -1396,17 +1909,19 @@ function openBudgetSheet(){
   const b = budget();
   const c = baseCity();
   const cost = costOf(state.city);
-  const transLabel = cost.air ? `항공 ${b.n}인 + 렌터카` : (state.mode==='car' ? '자차 유류비·톨비' : `KTX 왕복 ${b.n}인`);
+  const stayName = (c.stays && c.stays[stayIdx()]) ? c.stays[stayIdx()].name : '미선택';
+  const transLabel = cost.air ? `항공 ${b.n}인 + 렌터카 ${b.cars}대`
+    : (state.mode==='car' ? `자차 유류비·톨비 ${b.cars}대` : `KTX 왕복 ${b.n}인`);
   const rows = [
     ['교통비', transLabel, b.transport],
     ['식사·카페·체험', `${b.items.length}개 항목 × ${b.n}인`, b.meals],
-    ['숙소', state.nights==='day' ? '당일치기 · 0원' : (c.stays[stayIdx()] ? c.stays[stayIdx()].name : '미선택'), b.stay],
+    ['숙소', b.nights <= 0 ? '당일치기 · 0원' : `${b.nights}박 × ${b.rooms}실 · ${stayName}`, b.stay],
     ['할인 & 쿠폰', `${dealState(state.city).filter(Boolean).length}개 체크`, -b.discount]
   ];
   openSheet(`
     <div class="handle"></div>
     <h3>예상 여행 경비</h3>
-    <div class="sub">${esc(c.name)} · ${NIGHTS[state.nights]} · ${MODE[state.mode]} · ${b.n}인 기준</div>
+    <div class="sub">${esc(c.name)} · ${tripLabel()} · ${MODE[state.mode]} · ${b.n}명 기준</div>
     <div class="bspect">${rows.map(([k,s,v])=>`
       <div class="brow ${v<0?'minus':''}">
         <span>${k}<br><small>${esc(s)}</small></span>
@@ -1417,7 +1932,7 @@ function openBudgetSheet(){
       <span>최종 예상 경비<small style="display:block;font-size:10.5px;color:#8C9AAD;font-weight:600">총 ${won(b.before)}원 → 할인 후</small></span>
       <b>${won(b.after)}원<em>1인당 ${won(b.per)}원</em></b>
     </div>
-    <p class="note">장소 교체·빼기·추가, 쿠폰 체크, 숙소 선택 때마다 자동으로 다시 계산돼요. 실제 가격은 방문·예약 시점에 달라질 수 있어요.</p>
+    <p class="note">식사·교통은 인원수로, 숙소는 2인 1실·차량은 4인 1대로 계산해요. 장소 교체·빼기·추가, 쿠폰 체크, 숙소 선택 때마다 자동으로 다시 계산돼요.</p>
     <button class="linkbtn" id="sheetClose" type="button">닫기</button>`);
   $('#sheetClose').onclick = closeSheet;
 }
@@ -1426,14 +1941,17 @@ function openBudgetSheet(){
 function renderHero(){
   const c = baseCity();
   const save = dealSum(c, state.city);
+  const n = partyN();
   const chips = [
-    `<span>${NIGHTS[state.nights]}</span>`,
+    `<span>${tripLabel()}</span>`,
     `<span>${MODE[state.mode]}</span>`,
-    `<span>${PARTY[state.party]}</span>`,
+    `<span>${PARTY[state.party]} ${n}명</span>`,
+    `<span>${paceOf().label}</span>`,
     `<span class="mint">절약 ${won(save)}원</span>`
   ];
-  mustNames().forEach(n=> chips.push(`<span class="mustchip">필수 · ${esc(n)}</span>`));
-  tagList().forEach(t=> chips.push(`<span class="mustchip">${t.label}</span>`));
+  mustNames().forEach(nm=> chips.push(`<span class="mustchip">필수 · ${esc(nm)}</span>`));
+  tagList().forEach(t=> chips.push(`<span class="mustchip">${t.ic||''} ${t.label}</span>`));
+  const guest = meName() === '게스트';
 
   $('#hero').innerHTML = `
     <img src="${c.cover}" alt="${esc(c.name)}">
@@ -1441,18 +1959,26 @@ function renderHero(){
     <button class="back" id="btnBack" type="button" aria-label="뒤로">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
+    ${guest ? '<button class="login-badge" id="loginBadge" type="button">👤 게스트 · 로그인</button>' : ''}
     <button class="sharebtn" id="btnShare" type="button">👥 친구 초대</button>
+    <button class="hero-edit" id="btnTweak" type="button">⚙️ 조건 바꾸기</button>
     <div class="hero-in">
       <div class="eyebrow">${esc(c.region)} · ${esc(c.intro)}</div>
       <h1>${esc(c.name)}</h1>
       <div class="chips">${chips.join('')}</div>
     </div>`;
-  $('#btnBack').addEventListener('click', ()=>{
-    $('#screen-result').classList.remove('active');
-    $('#screen-home').classList.add('active');
-    try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(e){}
-    window.scrollTo({top:0,behavior:'instant'});
-  });
+  $('#btnBack').addEventListener('click', goHome);
+  const tw = $('#btnTweak'); if(tw) tw.addEventListener('click', openTweakSheet);
+  let ab = document.getElementById('autoBanner');
+  if(!ab){
+    ab = document.createElement('div');
+    ab.id = 'autoBanner';
+    ab.className = 'autobanner';
+    $('#hero').insertAdjacentElement('afterend', ab);
+  }
+  if(state.autoCity){ ab.textContent = `✨ 위브가 조건에 맞춰 ${baseName()}을(를) 추천했어요`; ab.classList.add('on'); }
+  else { ab.classList.remove('on'); ab.textContent = ''; }
+  const lg = $('#loginBadge'); if(lg) lg.addEventListener('click', ()=> showLogin(true));
   $('#btnShare').addEventListener('click', openShareSheet);
 }
 
@@ -1464,14 +1990,20 @@ function curPlace(cityId, day, i, p){
   return Object.assign({}, p, p.alts[idx-1]);
 }
 function routeNote(){
+  if(state.party==='solo') return ['혼자 여행', '1인 메뉴·카운터석이 되는 곳과 게스트하우스 1인 숙소 기준으로 짰어요.'];
+  if(state.pace==='slow') return ['여유롭게', `하루 3~4곳만 골라 체류 시간을 넉넉히 잡았어요. (${ARRIVE[state.arrive] ? ARRIVE[state.arrive].label : '오전'} 도착 기준)`];
+  if(state.pace==='fast') return ['빡세게', `하루 6곳 이상, 체류는 짧게 쪼개 알차게 짰어요. (마지막 날 ${DEPART[state.depart] ? DEPART[state.depart].label : '오후'} 귀가)`];
   if(tagOn('seafood')) return ['특수 조건', '해산물·회를 빼고 육류·로컬 맛집으로 바꿨어요.'];
   if(tagOn('baby')) return ['아기 동반', '아기의자·유모차가 되는 곳 위주로 다시 짰어요.'];
   if(tagOn('indoor')) return ['실내 위주', '비가 와도 괜찮은 실내 스팟 위주로 바꿨어요.'];
   if(tagOn('nowait')) return ['웨이팅 최소', '대기가 긴 곳을 피해 한산한 시간대 순서로 짰어요.'];
+  if(tagOn('photo')) return ['인생샷 위주', '포토 스팟·야경·전망 위주로 배치하고 도착 시간대를 맞췄어요.'];
+  if(tagOn('bakery')) return ['빵지순례', '카페·베이커리를 앞쪽에 배치해 동선 중간에 들르게 했어요.'];
+  if(tagOn('spicy')) return ['매운맛 패스', '매운 메뉴가 있는 곳은 빼고 순한 메뉴 위주로 골랐어요.'];
+  if(tagOn('local')) return ['노포·로컬', '현지 노포와 시장 골목을 우선으로 배치했어요.'];
   if(state.party==='baby') return ['아기 동반', '유모차 이동이 편한 곳과 수유·기저귀 공간 위주로 짰어요.'];
   if(state.party==='family') return ['가족', '아이와 함께 가기 좋은 체험·무료 코스 위주로 짰어요.'];
-  if(state.mode==='train') return ['기차', '역에서 도보·택시로 이어지는 동선으로 짰어요.'];
-  return ['자차', '주차가 편한 곳 위주로 이동 시간을 계산했어요.'];
+  return ['추천 동선', '영업시간·이동 시간을 반영해 순서를 맞췄어요.'];
 }
 
 function voteOf(key, seed){
@@ -1479,9 +2011,16 @@ function voteOf(key, seed){
   return state.votes[key];
 }
 
+function soloTag(p){
+  if(state.party !== 'solo') return '';
+  const t = [p.n, p.c, p.d].join(' ');
+  if(/카페|베이커리|디저트/.test(t)) return '<span class="bd ok">☕ 1인 카페 OK</span>';
+  if(/한식|중식|국밥|분식|시장|맛집|식사|구이|회/.test(t)) return '<span class="bd ok">🍚 혼밥 OK · 카운터석</span>';
+  return '<span class="bd info">1인 방문 OK</span>';
+}
 function renderRoute(){
   const c = VIEW();
-  const days = state.nights==='day' ? [1] : [1,2];
+  const days = dayList();
   if(!days.includes(state.day)) state.day = 1;
   const [nt, nx] = routeNote();
 
@@ -1493,6 +2032,14 @@ function renderRoute(){
     const badges = (p.b||[])
       .filter(([,t])=> { const bare = t.replace(/^영업\s*/,''); return !(bare && p.o && p.o.startsWith(bare)); })
       .map(([k,t])=>`<span class="bd ${k}">${t}</span>`).join('');
+    const extra = [
+      soloTag(p),
+      (tagOn('photo') && PHOTO_RE.test(placeText(p))) ? '<span class="bd info">📸 인생샷</span>' : '',
+      (tagOn('local') && LOCAL_RE.test(placeText(p))) ? '<span class="bd ok">🍻 노포</span>' : '',
+      (tagOn('bakery') && /카페|베이커리|디저트/.test(placeText(p))) ? '<span class="bd ok">🥖 빵지순례</span>' : '',
+      p.auto ? '<span class="bd info">자동 편성</span>' : '',
+      p.extra ? '<span class="bd ok">추가 코스</span>' : ''
+    ].join('');
     const moveIc = state.mode==='car'||/차|드라이브|도보|숙소/.test(p.m) ? I.route : I.car;
     return `<div class="item" style="animation-delay:${Math.min(i*35,180)}ms">
       <div class="time">${p.t}</div>
@@ -1504,7 +2051,7 @@ function renderRoute(){
         <div class="meta">
           <span>${moveIc}${esc(p.m)}</span><span>${I.clock}${esc(p.s)}</span><span>${I.nav}${esc(p.o)}</span>
         </div>
-        <div class="badges">${badges}${p.swapped?'<span class="bd info">조건 반영</span>':''}</div>
+        <div class="badges">${badges}${extra}${p.swapped?'<span class="bd info">조건 반영</span>':''}</div>
         ${p.mapLabel?`<a class="maplink" href="https://map.kakao.com/?q=${encodeURIComponent(p.mapq||p.n)}" target="_blank" rel="noopener">${I.pin} ${esc(p.mapLabel)}</a>`:''}
         <div class="acts">
           <button type="button" class="map" data-i="${i}">${I.pin} 지도 / 길찾기</button>
@@ -1525,11 +2072,11 @@ function renderRoute(){
     <div id="rainWrap"></div>
     <div class="panehead">
       <div><h2>시간별 루트</h2><p>영업시간·이동 시간을 반영한 하루 동선이에요.</p></div>
-      <span class="daynote">${state.nights==='day'?'당일치기':'1박 2일'}</span>
+      <span class="daynote">${tripLabel()} · ${days.length}일</span>
     </div>
     <div class="days" id="dayWrap">${dayTabs}</div>
     <div class="daymeta">${I.route}<span><b>${nt}</b> 기준 · ${nx}</span></div>
-    <div class="tl">${list}</div>
+    <div class="tl">${list || '<p class="disclaimer">선택한 시간대에는 편성할 장소가 없어요. 도착·귀가 시간을 조금 넓혀 보세요.</p>'}</div>
     <button type="button" class="addbtn" data-day="${state.day}">＋ 이 일정에 장소 직접 추가</button>
     <p class="disclaimer">영업시간은 데모 데이터예요. 방문 전 매장에 확인해 주세요. 회색 뱃지가 붙은 곳은 조건 때문에 바뀐 대체 장소예요.</p>`;
   renderRainBanner();
@@ -1653,7 +2200,9 @@ function shareData(){
   const c = baseCity();
   return {
     c: state.city, cn: c.custom ? c.name : undefined,
-    n: state.nights, m: state.mode, p: state.party, w: state.must || '', dt: state.date,
+    n: nightN(), f: state.pace || 'normal',
+    sd: state.date, ed: state.endDate, as: state.arrive || 'am', ds: state.depart || 'pm',
+    m: state.mode, p: state.party, ppl: partyN(), w: state.must || '',
     t: TAGS.filter(t=>tagOn(t.k)).map(t=>t.k),
     s: state.swap,
     r: Object.keys(state.rm).filter(k=> state.rm[k] && k.startsWith(state.city+'#')),
@@ -1669,9 +2218,11 @@ function shareLink(){
 }
 
 function openShareSheet(){
+  if(!session || session.provider === 'guest'){ showLogin(true); return; }
   const c = baseViewName();
   const st = shareData();
   const link = shareLink();
+  const me = meName();
   openSheet(`
     <div class="handle"></div>
     <h3>👥 친구 초대 · 루트 공유</h3>
@@ -1681,16 +2232,18 @@ function openShareSheet(){
       <button type="button" id="shareCopy">링크 복사</button>
     </div>
     <div class="share-sum">
-      <div class="brow"><span>도시·일정</span><b>${esc(c)} · ${NIGHTS[state.nights]} · ${PARTY[state.party]}</b></div>
+      <div class="brow"><span>도시·일정</span><b>${esc(c)} · ${tripLabel()} · ${PARTY[state.party]} ${partyN()}명</b></div>
+      <div class="brow"><span>페이스</span><b>${esc(paceOf().label)} · ${esc(paceOf().sub)}</b></div>
+      <div class="brow"><span>도착 · 귀가</span><b>${esc((ARRIVE[state.arrive]||ARRIVE.am).label)} 도착 · ${esc((DEPART[state.depart]||DEPART.pm).label)} 귀가</b></div>
       <div class="brow"><span>필수 방문지 <small>${mustNames().length}곳</small></span><b>${mustNames().length?esc(mustNames().join(', ')):'없음'}</b></div>
-      <div class="brow"><span>특수 조건</span><b>${tagList().length?esc(tagList().map(t=>t.label).join(', ')):'없음'}</b></div>
-      <div class="brow"><span>바뀐 루트</span><b>교체 ${Object.keys(state.swap).filter(k=> k.startsWith(state.city) && state.swap[k]).length} · 뺀 곳 ${st.r.length} · 추가 ${Object.values(st.a).reduce((s,x)=>s+x.length,0)}</b></div>
+      <div class="brow"><span>취향 조건</span><b>${tagList().length?esc(tagList().map(t=>t.label).join(', ')):'없음'}</b></div>
+      <div class="brow"><span>바뀜 루트</span><b>교체 ${Object.keys(state.swap).filter(k=> k.startsWith(state.city) && state.swap[k]).length} · 뺀 곳 ${st.r.length} · 추가 ${Object.values(st.a).reduce((s,x)=>s+x.length,0)}</b></div>
       <div class="brow"><span>쿠폰·숙소</span><b>${st.d.filter(Boolean).length}개 체크 · ${esc(baseCity().stays[stayIdx()].name)}</b></div>
-      <div class="brow"><span>예상 경비</span><b>${won(budget().after)}원</b></div>
+      <div class="brow"><span>예상 경비</span><b>${won(budget().after)}원 · 1인당 ${won(budget().per)}원</b></div>
     </div>
     <div style="font-size:11px;font-weight:750;color:#46586F;margin-top:14px">동행자 참여 시뮬레이션</div>
     <div class="who" id="whoSeg">
-      <button type="button" data-who="주혁" class="${state.who==='주혁'?'on':''}">주혁 (나)</button>
+      <button type="button" data-who="${esc(me)}" class="on">${esc(me)} (나)</button>
       <button type="button" data-who="윤진" class="${state.who==='윤진'?'on':''}">윤진 (동행자)</button>
     </div>
     <p class="note" style="margin:8px 0 12px">링크를 카카오톡·메시지에 붙여 보내면 같은 루트가 열려요. 프로토타입이라 실제 단톡방 연동·동시 편집은 링크 기반으로 시뮬레이션돼요.</p>
@@ -1724,10 +2277,15 @@ function applyShare(){
     const d = JSON.parse(b64d(m[1]));
     if(d.cn && !CITIES[d.c]){ state.city = makeCustomCity(d.cn); }
     else if(CITIES[d.c]) state.city = d.c;
-    state.nights = d.n || '1';
     state.mode = d.m || 'car';
-    state.party = d.p || 'couple';
-    if(d.dt) state.date = d.dt;
+    state.party = PARTY_N[d.p] != null ? d.p : (d.p === 'family' ? 'family' : 'couple');
+    state.people = Math.max(1, Math.min(20, Number(d.ppl) || PARTY_N[state.party] || 2));
+    state.pace = PACE_DEF[d.f] ? d.f : 'normal';
+    state.arrive = ARRIVE[d.as] ? d.as : 'am';
+    state.depart = DEPART[d.ds] ? d.ds : 'pm';
+    if(d.sd){ state.date = d.sd; state.endDate = d.ed || addDays(d.sd, Number(d.n)||0); }
+    else if(d.dt){ state.date = d.dt; state.endDate = addDays(d.dt, Number(d.n)||1); }
+    if(!state.endDate || state.endDate < state.date) state.endDate = addDays(state.date, Number(d.n)||1);
     state.must = d.w || '';
     state.tags = {};
     (d.t||[]).forEach(k=> state.tags[k] = true);
@@ -1799,23 +2357,36 @@ function renderFood(){
   const c = VIEW();
   const cats = ['전체','한식','중식','카페'];
   const list = c.foods.filter(f=> state.food==='전체' || f.c===state.food);
+  const notes = [];
+  if(tagOn('seafood')) notes.push('회·해산물 패스: 회·해물 메뉴는 목록에서 뺐어요.');
+  if(tagOn('spicy')) notes.push('매운맛 패스: 매운 메뉴는 뒤로/제외했어요.');
+  if(tagOn('bakery')) notes.push('빵지순례: 베이커리·카페를 위로 올렸어요.');
+  if(tagOn('local')) notes.push('노포·로컬: 노포·시장 골목을 위로 올렸어요.');
+  if(state.party==='solo') notes.push('혼자 여행: 1인 메뉴·카운터석 되는 곳을 먼저 보여드려요.');
   $('#pane-food').innerHTML = `
     <div class="panehead">
       <div><h2>식당 &amp; 카페</h2><p>동선 안에서 검증된 곳만 골랐어요.</p></div>
       <span class="daynote">${c.foods.length}곳</span>
     </div>
-    ${tagOn('seafood')?'<p class="disclaimer" style="margin:8px 0 0;color:#C0562F">해산물·회 제외 조건이 적용되어 회·해물 메뉴는 목록에서 뺐어요.</p>':''}
+    ${notes.length?`<p class="disclaimer" style="margin:8px 0 0;color:#C0562F">${esc(notes.join(' '))}</p>`:''}
     <div class="filters" id="foodFilters">${cats.map(x=>`<button type="button" class="${state.food===x?'on':''}" data-cat="${x}">${x}</button>`).join('')}</div>
-    <div class="food" id="foodList">${list.length? list.map(f=>`
+    <div class="food" id="foodList">${list.length? list.map(f=>{
+      const t = [f.n, f.c, f.d].join(' ');
+      const bd = [
+        state.party==='solo' ? (/카페|베이커리|디저트/.test(t) ? '<span class="bd ok">☕ 1인 카페 OK</span>' : '<span class="bd ok">🍚 혼밥 OK · 1인 메뉴</span>') : '',
+        (tagOn('bakery') && /카페|베이커리|디저트|빵/.test(t)) ? '<span class="bd info">🥖 빵지순례</span>' : '',
+        (tagOn('local') && LOCAL_RE.test(t)) ? '<span class="bd ok">🍻 노포·로컬</span>' : ''
+      ].join('');
+      return `
       <article class="fcard">
         <div class="top">
           <div class="nm">${esc(f.n)}<span class="tag">${esc(f.c)}</span></div>
           <div class="price"><small>1인</small>${won(f.p)}원</div>
         </div>
         <div class="ds">${esc(f.d)}</div>
-        <div class="badges">${f.warn?`<span class="bd warn">${I.clock} ${esc(f.w)}</span>`:`<span class="bd ok">${I.check} 대기 적음</span>`}</div>
+        <div class="badges">${bd}${f.warn?`<span class="bd warn">${I.clock} ${esc(f.w)}</span>`:`<span class="bd ok">${I.check} 대기 적음</span>`}</div>
         <div class="tip ${f.warn?'warn':''}"><b>웨이팅 팁</b> · ${esc(f.tip)}</div>
-      </article>`).join('') : `<p class="disclaimer">해당 카테고리는 아직 없어요. 다른 필터를 눌러 보세요.</p>`}</div>`;
+      </article>`; }).join('') : `<p class="disclaimer">해당 카테고리는 아직 없어요. 다른 필터를 눌러 보세요.</p>`}</div>`;
   $('#foodFilters').addEventListener('click', e=>{
     const b = e.target.closest('button'); if(!b) return;
     state.food = b.dataset.cat; renderFood();
@@ -1887,15 +2458,17 @@ function countUp(el, to, animate){
 function renderStays(){
   const c = baseCity();
   const sel = stayIdx();
+  const b = budget();
+  const nights = nightN();
   $('#pane-stay').innerHTML = `
     <div class="panehead">
-      <div><h2>숙소 추천</h2><p>${state.nights==='day'?'당일치기지만, 참고용으로 골라봤어요.':'동선 중심지에서 고른 숙소예요.'}</p></div>
-      <span class="daynote">1박 기준</span>
+      <div><h2>숙소 추천</h2><p>${nights <= 0 ? '당일치기지만, 참고용으로 골라봤어요.' : (state.party==='solo' ? '1인 게스트하우스부터 비교했어요.' : '동선 중심지에서 고른 숙소예요.')}</p></div>
+      <span class="daynote">${nights <= 0 ? '1박 기준' : `${nights}박 · ${b.rooms}실`}</span>
     </div>
-    ${state.nights==='day'?'<p class="disclaimer" style="margin:6px 0 0">당일치기라 숙소비는 0원으로 계산돼요. 숙소를 선택하면 자동으로 1박 기준 금액이 더해져요.</p>':''}
+    ${nights <= 0 ? '<p class="disclaimer" style="margin:6px 0 0">당일치기라 숙소비는 0원으로 계산돼요. 숙소를 선택하면 자동으로 1박 기준 금액이 더해져요.</p>' : ''}
     <div class="stays" id="stayList">${c.stays.map((s,i)=>`
-      <article class="stay ${i===sel&&state.nights!=='day'?'selp':''}">
-        ${i===sel&&state.nights!=='day'?'<span class="badge-pick">선택됨</span>':(s.best?'<span class="badge-best">동선 최적</span>':'')}
+      <article class="stay ${i===sel&&nights>0?'selp':''}">
+        ${i===sel&&nights>0?'<span class="badge-pick">선택됨</span>':(s.solo?'<span class="badge-best">1인 추천</span>':(s.best?'<span class="badge-best">동선 최적</span>':''))}
         <div class="top">
           <div class="thumb ${s.th}">${s.th==='h'?I.bed:s.th==='k'?I.hanok:I.resort}</div>
           <div class="ti">
@@ -1904,14 +2477,14 @@ function renderStays(){
             <div class="loc">${esc(s.loc)}</div>
           </div>
         </div>
-        <div class="prow"><b>${won(s.price)}원</b><small>/ 1박 · 세금 포함</small></div>
+        <div class="prow"><b>${won(s.price)}원</b><small>/ 1박 · ${b.rooms}실 ${nights>0?`= ${won(s.price*b.rooms*nights)}원`:''}</small></div>
         <div class="bdline">${s.b.map(x=>`<span class="bd ok">${esc(x)}</span>`).join('')}<span class="bd info">무료 취소</span></div>
         <div class="btns">
           <button type="button" class="go" data-i="${i}">${I.cart} 최저가 비교 ${I.arrow}</button>
           <button type="button" class="pick ${i===sel?'on':''}" data-i="${i}">${i===sel?'✓ 선택됨':'이 숙소로 선택'}</button>
         </div>
       </article>`).join('')}</div>
-    <p class="disclaimer">가격은 데모 예시예요. 실제 요금은 날짜·객실에 따라 달라져요.</p>`;
+    <p class="disclaimer">가격은 데모 예시예요. 2인 1실 기준이고 실제 요금은 날짜·객실에 따라 달라져요.</p>`;
   $('#stayList').addEventListener('click', e=>{
     const pickB = e.target.closest('.pick');
     if(pickB){
@@ -1922,8 +2495,8 @@ function renderStays(){
       toast(`‘${c.stays[i].name}’로 선택했어요`);
       return;
     }
-    const b = e.target.closest('.go'); if(!b) return;
-    openStaySheet(c.stays[Number(b.dataset.i)]);
+    const b2 = e.target.closest('.go'); if(!b2) return;
+    openStaySheet(c.stays[Number(b2.dataset.i)]);
   });
 }
 
@@ -1987,16 +2560,38 @@ function toast(msg, act, fn){
 }
 
 /* ---------- TABS ---------- */
+const TAB_ORDER = ['route','food','deal','stay'];
 function switchTab(tab){
+  const prev = state.tab;
+  const dir = TAB_ORDER.indexOf(tab) >= TAB_ORDER.indexOf(prev) ? 'r' : 'l';
   state.tab = tab;
   $$('#tabs .tab').forEach(b=> b.classList.toggle('on', b.dataset.tab===tab));
-  $$('.pane').forEach(p=> p.classList.remove('active'));
-  $('#pane-'+tab).classList.add('active');
+  $$('.pane').forEach(p=> p.classList.remove('active','anim-l','anim-r'));
+  const pane = $('#pane-'+tab);
+  pane.classList.add('active');
+  if(prev && prev !== tab) pane.classList.add('anim-'+dir);
+  else pane.classList.remove('anim-l','anim-r');
   if(tab==='route') renderRoute();
   if(tab==='food') renderFood();
   if(tab==='deal') renderDeals();
   if(tab==='stay') renderStays();
-  window.scrollTo({top:0, behavior:'instant'});
+  moveTabInd();
+  resultScrollTop();
+}
+function moveTabInd(){
+  const ind = $('#tabInd'); if(!ind) return;
+  const on = $('#tabs .tab.on'); if(!on) return;
+  const box = $('#tabs').getBoundingClientRect();
+  const r = on.getBoundingClientRect();
+  if(!box.width || !r.width) return;
+  const w = Math.max(18, r.width * 0.46);
+  ind.style.width = w + 'px';
+  ind.style.transform = `translateX(${r.left - box.left + (r.width - w)/2}px)`;
+}
+function resultScrollTop(){
+  const res = $('#screen-result');
+  if(res) res.scrollTop = 0;
+  window.scrollTo({top:0,behavior:'instant'});
 }
 
 /* ---------- FLOW ---------- */
@@ -2004,11 +2599,22 @@ function enterResult(){
   state.swap = state.swap || {};
   invalidateView();
   renderHero(); renderRoute(); renderFood(); renderDeals(false); renderStays(); renderBudget(false);
-  $('#screen-home').classList.remove('active');
-  $('#screen-result').classList.add('active');
+  const home = $('#screen-home'), res = $('#screen-result');
+  home.classList.add('active','push');
+  document.body.classList.add('app-locked');
+  res.classList.add('active');
   switchTab('route');
   loadWeather();
-  window.scrollTo({top:0, behavior:'instant'});
+  setTimeout(moveTabInd, 40);
+  resultScrollTop();
+}
+function goHome(){
+  const home = $('#screen-home'), res = $('#screen-result');
+  res.classList.remove('active');
+  home.classList.remove('push');
+  document.body.classList.remove('app-locked');
+  try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(e){}
+  window.scrollTo({top:0,behavior:'instant'});
 }
 
 function runPlan(){
@@ -2027,60 +2633,279 @@ function runPlan(){
   }, 800);
 }
 
+const WISH_RULES = [
+  { re:/(회|해산물|생선|물회|회센터|조개)/, tag:'seafood' },
+  { re:/(할머니|할아버지|어르신|부모님|효도|걷|무릎|다리|힘들)/, tag:'nowait', pace:'slow', note:'어르신 동반이라 걷는 구간을 줄이고 여유 페이스로 맞췄어요.' },
+  { re:/(아기|유모차|애기|아이|어린이)/, tag:'baby' },
+  { re:/(비|우천|실내|장마|더워|더위)/, tag:'indoor' },
+  { re:/(매운|맵|얼큰|맵찬)/, tag:'spicy' },
+  { re:/(빵|카페|베이커리|디저트)/, tag:'bakery' },
+  { re:/(노포|로컬|시장|술|야식)/, tag:'local' },
+  { re:/(사진|인생샷|포토|감성)/, tag:'photo' },
+  { re:/(웨이팅|줄이|한산)/, tag:'nowait' }
+];
+function parseWish(text){
+  const s = String(text || '');
+  const out = { tags:{}, pace:null, notes:[], musts:[] };
+  WISH_RULES.forEach(r=>{
+    if(!r.re.test(s)) return;
+    out.tags[r.tag] = true;
+    if(r.pace) out.pace = r.pace;
+    if(r.note && out.notes.indexOf(r.note) < 0) out.notes.push(r.note);
+  });
+  s.split(/[,、]/).map(x=> x.trim()).filter(Boolean).forEach(chunk=>{
+    if(WISH_RULES.some(r=> r.re.test(chunk))) return;
+    const nm = chunk.replace(/(꼭|가고|싶어요|싶어|넣어|주세요|가요|좀|꼭이요)/g, '').replace(/\s+/g, ' ').trim();
+    if(nm.length > 1 && nm.length < 20) out.musts.push(nm);
+  });
+  return out;
+}
+function applyWish(){
+  const el = $('#wishInput'); if(!el) return [];
+  const text = (el.value || '').trim();
+  if(!text) return [];
+  const p = parseWish(text);
+  Object.keys(p.tags).forEach(k=> state.tags[k] = true);
+  if(p.pace) state.pace = p.pace;
+  if(p.musts.length){
+    const cur = mustNames();
+    const add = p.musts.filter(m=> cur.indexOf(m) < 0);
+    if(add.length) state.must = cur.concat(add).join(', ');
+  }
+  invalidateView();
+  syncHomeInputs();
+  updateSummary();
+  return p.notes;
+}
 function planFromHome(){
-  const q = ($('#citySearch').value||'').trim();
+  const notes = applyWish();
+  const si = $('#citySearch');
+  const q = si ? (si.value || '').trim() : '';
   if(q){
     const hit = Object.entries(CITIES).find(([id,c])=> (c.name.includes(q) || q.includes(c.name)) && (!c.custom || id===state.city));
     if(hit){ selectCity(hit[0]); }
     else {
       const id = makeCustomCity(q);
       selectCity(id);
-      toast(`‘${CITIES[id].name}’ 동적 코스를 만들었어요`);
+      toast(`'${CITIES[id].name}' 동적 코스를 만들었어요`);
     }
   }
   if(!baseCity()) return;
+  if(notes && notes.length) setTimeout(()=> toast(notes[0]), 1100);
   runPlan();
+}
+
+/* ---------- SESSION / LOGIN (V3) ---------- */
+const SESSION_KEY = 'weave.session.v1';
+const PROVIDERS = {
+  kakao: { name:'주혁', toast:'카카오 계정(주혁님)으로 시작했어요', res:'카카오' },
+  naver: { name:'주혁', toast:'네이버 계정(주혁님)으로 시작했어요', res:'네이버' },
+  google:{ name:'주혁', toast:'Google 계정(주혁님)으로 시작했어요', res:'Google' },
+  guest: { name:'게스트', toast:'로그인 없이 둘러보기로 시작했어요', res:'게스트' }
+};
+let session = null;
+function readSession(){
+  try{ const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); return (s && s.name) ? s : null; }
+  catch(e){ return null; }
+}
+function writeSession(s){
+  try{ localStorage.setItem(SESSION_KEY, JSON.stringify(s)); }catch(e){}
+}
+function meName(){ return session ? session.name : '게스트'; }
+function renderProfile(){
+  const name = meName();
+  ['#profileBtn','#profileBtnW'].forEach(sel=>{
+    const b = $(sel); if(!b) return;
+    b.textContent = name === '게스트' ? '로그인' : name;
+    b.classList.toggle('guest', name === '게스트');
+    b.setAttribute('aria-label', name === '게스트' ? '로그인' : name + ' 계정 · 프로필');
+  });
+}
+function showLogin(force){
+  const el = $('#login'); if(!el) return;
+  el.classList.add('on');
+  el.setAttribute('aria-hidden', 'false');
+  state.openSheet = null;
+}
+function hideLogin(){
+  const el = $('#login'); if(!el) return;
+  el.classList.remove('on');
+  el.setAttribute('aria-hidden', 'true');
+  const home = $('#screen-home');
+  if(home && !home.classList.contains('push')){
+    home.classList.add('loginReveal');
+    setTimeout(()=> home.classList.remove('loginReveal'), 520);
+  }
+}
+function startSession(prov){
+  const p = PROVIDERS[prov] || PROVIDERS.guest;
+  session = { provider:prov, name:p.name, at:new Date().toISOString() };
+  writeSession(session);
+  state.who = p.name;
+  renderProfile();
+  updateSummary();
+  toast(p.toast);
+  setTimeout(hideLogin, 320);
+}
+function logoutSession(){
+  session = { provider:'guest', name:'게스트', at:new Date().toISOString() };
+  writeSession(session);
+  state.who = '게스트';
+  renderProfile();
+  updateSummary();
+  closeSheet();
+  setTimeout(()=> showLogin(true), 200);
+}
+function openProfile(){
+  if(!session || session.provider === 'guest'){ showLogin(true); return; }
+  const p = PROVIDERS[session.provider] || PROVIDERS.kakao;
+  openSheet(`
+    <div class="handle"></div>
+    <div class="prof">
+      <span class="pf">${esc(session.name.slice(0,1))}</span>
+      <div><div class="pn">${esc(session.name)}</div><div class="pm">${esc(p.res)} 데모 계정으로 로그인됨</div></div>
+    </div>
+    <div class="srow"><span>연결</span><b>${esc(p.res)}</b></div>
+    <div class="srow"><span>동행자 초대 시 표시</span><b>${esc(session.name)} (나)</b></div>
+    <p class="note">정적 프로토타입이에요. 실제 계정 인증·서버 세션이 아니라 이 기기에만 저장되는 데모 로그인입니다.</p>
+    <button class="btn-primary" id="btnRelogin" type="button">다른 계정으로 시작</button>
+    <button class="linkbtn" id="btnLogout" type="button" style="margin-top:8px">로그아웃</button>
+    <button class="linkbtn" id="sheetClose" type="button" style="margin-top:8px">닫기</button>`);
+  $('#sheetClose').onclick = closeSheet;
+  $('#btnLogout').onclick = logoutSession;
+  $('#btnRelogin').onclick = ()=>{ closeSheet(); setTimeout(()=> showLogin(true), 180); };
+}
+
+function renderPace(){
+  const pc = paceOf();
+  $$('#paceBar [data-pace]').forEach(b=> b.classList.toggle('on', b.dataset.pace === (state.pace||'normal')));
+  const f = $('#paceFill'); if(f) f.style.width = pc.bar + '%';
+  const ix = ['slow','normal','fast'].indexOf(state.pace||'normal');
+  $$('#paceDots i').forEach((d,i)=> d.classList.toggle('on', i <= ix));
+}
+
+function bumpPeople(delta){
+  const n = Math.max(1, Math.min(20, partyN() + delta));
+  state.people = n;
+  if(n === 1) state.party = 'solo';
+  else if(state.party === 'solo') state.party = 'couple';
+  if(state.party === 'couple' && n > 2) state.party = 'friends';
+  $$('#optParty [data-val]').forEach(b=> b.classList.toggle('on', b.dataset.val === state.party));
+  invalidateView();
+  renderPeople();
+  updateSummary();
 }
 
 /* ---------- EVENT WIRING ---------- */
 document.addEventListener('DOMContentLoaded', ()=>{
+  session = readSession();
+  if(session) state.who = session.name;
+  renderProfile();
+
+  const arrivedShared = /[#&](r|share)=/.test(location.hash || '');
   const sp = $('#splash');
+  const gate = ()=>{};
   if(sp){
     if(document.documentElement.classList.contains('no-splash')){ sp.remove(); }
     else {
       let gone = false;
-      const hideSplash = ()=>{ if(gone) return; gone = true; sp.classList.add('out'); setTimeout(()=> sp.remove(), 460); };
+      const hideSplash = ()=>{ if(gone) return; gone = true; sp.classList.add('out'); setTimeout(()=> sp.remove(), 460); gate(); };
       sp.addEventListener('click', hideSplash);
       setTimeout(hideSplash, 1200);
     }
   }
+
   renderCities();
   initRouteEvents();
-  segInit('optNights','nights');
   segInit('optMode','mode');
   segInit('optParty','party');
   syncHomeInputs();
 
+  const lg = $('#login');
+  if(lg){
+    lg.addEventListener('click', e=>{
+      const b = e.target.closest('[data-prov]');
+      if(b){ startSession(b.dataset.prov); return; }
+      if(e.target.id === 'loginSkip') startSession('guest');
+    });
+  }
+  ['#profileBtn','#profileBtnW'].forEach(sel=>{
+    const pb = $(sel);
+    if(pb) pb.addEventListener('click', openProfile);
+  });
+
+  $$('#paceBar [data-pace]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      state.pace = b.dataset.pace;
+      state.swap = {};
+      invalidateView();
+      syncHomeInputs();
+      updateSummary();
+      toast(`‘${paceOf().label}’ 페이스로 맞췄어요 · 하루 ${paceOf().sub}`);
+    });
+  });
+
+  const pm = $('#pMinus'), pp = $('#pPlus');
+  if(pm) pm.addEventListener('click', ()=> bumpPeople(-1));
+  if(pp) pp.addEventListener('click', ()=> bumpPeople(1));
+
+  const as = $('#arriveSlots');
+  if(as) as.addEventListener('click', e=>{
+    const b = e.target.closest('[data-arrive]'); if(!b) return;
+    state.arrive = b.dataset.arrive;
+    state.swap = {};
+    invalidateView();
+    syncHomeInputs();
+    updateSummary();
+    toast(`첫날 ${ARRIVE[state.arrive].label} 도착으로 맞췄어요`);
+  });
+  const ds = $('#departSlots');
+  if(ds) ds.addEventListener('click', e=>{
+    const b = e.target.closest('[data-depart]'); if(!b) return;
+    state.depart = b.dataset.depart;
+    state.swap = {};
+    invalidateView();
+    syncHomeInputs();
+    updateSummary();
+    toast(`마지막 날 ${DEPART[state.depart].label} 귀가로 맞췄어요`);
+  });
+
   $('#tagChips').addEventListener('click', e=>{
-    const b = e.target.closest('.tagchip'); if(!b) return;
+    const b = e.target.closest('[data-tag]'); if(!b) return;
     const k = b.dataset.tag;
     state.tags[k] = !state.tags[k];
     state.swap = {};
     invalidateView();
     syncHomeInputs();
     updateSummary();
-    toast(state.tags[k] ? `‘${TAGS.find(t=>t.k===k).label}’ 조건을 켰어요` : '조건을 껐어요');
+    const t = TAGS.find(x=>x.k===k);
+    toast(state.tags[k] ? `‘${t.label}’ 조건을 켰어요` : '조건을 껐어요');
   });
 
-  const dateIn = $('#dateInput');
-  if(dateIn) dateIn.addEventListener('change', e=>{
-    state.date = e.target.value || defaultDate();
-    const wk = $('#dateWk'); if(wk) wk.textContent = WK[parseISO(state.date).getDay()] + '요일';
+  const di = $('#dateInput');
+  if(di) di.addEventListener('change', e=>{
+    let v = e.target.value || defaultDate();
+    if(v < todayISO()) v = todayISO();
+    state.date = v;
+    if(state.endDate < state.date) state.endDate = state.date;
     invalidateView();
-    toast(`${prettyDate(state.date)} 출발로 설정했어요`);
+    syncHomeInputs();
+    updateSummary();
+    toast(`${prettyDate(state.date)} ~ ${prettyDate(state.endDate)} · ${tripLabel()}`);
+  });
+  const ei = $('#endDateInput');
+  if(ei) ei.addEventListener('change', e=>{
+    let v = e.target.value || state.date;
+    if(v < state.date) v = state.date;
+    state.endDate = v;
+    invalidateView();
+    syncHomeInputs();
+    updateSummary();
+    toast(`${tripLabel()} 일정으로 맞췄어요`);
   });
 
-  $('#mustInput').addEventListener('input', e=>{
+  const miEl = $('#mustInput');
+  if(miEl) miEl.addEventListener('input', e=>{
     state.must = e.target.value;
     invalidateView();
     updateSummary();
@@ -2090,6 +2915,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const b = e.target.closest('.city'); if(!b) return;
     const si2 = $('#citySearch'); if(si2.value){ si2.value = ''; renderCities(); }
     selectCity(b.dataset.city);
+    state.autoCity = false; state.cityAuto = false;
+    if(typeof goStep === 'function' && wizStep === 1) goStep(2, 'r');
     toast(`${CITIES[state.city].name}으로 선택했어요`);
   });
 
@@ -2108,13 +2935,253 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const b = e.target.closest('.tab'); if(!b) return;
     switchTab(b.dataset.tab);
   });
+  window.addEventListener('resize', ()=> moveTabInd());
 
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+  document.addEventListener('keydown', e=>{
+    if(e.key!=='Escape') return;
+    closeSheet();
+  });
 
   if(applyShare()){
     enterResult();
     setTimeout(()=> toast('동행자가 공유한 루트를 불러왔어요'), 400);
+  } else {
+    updateSummary();
   }
+});
+
+/* ================= V3_EXPLORE: 탐색 홈 · 4단계 위저드 · 빠른 수정 ================= */
+let wizStep = 1;
+function showView(which){
+  const ex = $('#exploreView'), wz = $('#wizView');
+  if(!ex || !wz) return;
+  if(which === 'explore'){
+    ex.hidden = false; wz.hidden = true;
+    ex.classList.remove('slideout');
+    ex.classList.add('slidein');
+    setTimeout(()=> ex.classList.remove('slidein'), 360);
+  } else {
+    ex.hidden = true; wz.hidden = false;
+  }
+}
+function openWizard(step){
+  showView('wizard');
+  wizStep = 0;
+  goStep(step || 1, 'r');
+}
+function closeToExplore(){
+  showView('explore');
+}
+function goStep(n, force){
+  n = Math.max(1, Math.min(4, n));
+  const dir = force || (n >= wizStep ? 'r' : 'l');
+  wizStep = n;
+  $$('#wizView .wstep').forEach(s=>{
+    const on = Number(s.dataset.step) === n;
+    s.classList.remove('on','s-r','s-l');
+    if(on){ s.classList.add('on'); s.classList.add('s-'+dir); }
+  });
+  const num = $('#wizNum'); if(num) num.textContent = n + '/4';
+  const bar = $('#wizBar'); if(bar) bar.style.width = (n/4*100) + '%';
+  const back = $('#wizBack'); if(back) back.style.visibility = 'visible';
+  const nx = $('#wizNext'); if(nx) nx.style.display = n < 4 ? 'flex' : 'none';
+  const go = $('#ctaPlan'); if(go) go.style.display = n === 4 ? 'flex' : 'none';
+  const wz = $('#wizView'); if(wz) wz.scrollTop = 0;
+  window.scrollTo({top:0,behavior:'instant'});
+  syncHomeInputs();
+}
+function cityFitScore(id, c){
+  const t = state.tags || {};
+  const text = JSON.stringify({ d:c.days, f:c.foods, s:c.stays, i:c.intro }).replace(/"/g,' ');
+  let s = 0;
+  if(t.seafood){ const bad = (text.match(/(회센터|횟집|물회|해산물|조개|꽃게)/g)||[]).length; const good = (text.match(/(한식|구이|국밥|갈비)/g)||[]).length; s += good * 2 - bad * 3; }
+  if(t.indoor){ s += ((text.match(/(박물관|미술관|실내|전시|아쿠아)/g)||[]).length) * 2; }
+  if(t.bakery){ s += ((text.match(/(카페|베이커리|디저트)/g)||[]).length) * 2; }
+  if(t.photo){ s += ((text.match(/(야경|전망|포토|해변|마을)/g)||[]).length) * 2; }
+  if(t.local){ s += ((text.match(/(노포|시장|국밥|분식)/g)||[]).length) * 2; }
+  if(t.baby){ s += ((text.match(/아기의자 있음/g)||[]).length) * 3 - ((text.match(/아기의자 없음/g)||[]).length) * 2; }
+  if(state.pace === 'fast') s += ((c.days[1]||[]).length + (c.days[2]||[]).length) * 0.6;
+  if(state.pace === 'slow') s -= ((c.days[1]||[]).length) * 0.3;
+  if(state.party === 'solo') s += 1;
+  s += cityHint(c).length * 0;
+  return s;
+}
+function pickCityForYou(){
+  let best = state.city, score = -1e9;
+  Object.entries(CITIES).forEach(([id,c])=>{
+    if(c.custom) return;
+    const s = cityFitScore(id, c) + Math.random() * 0.4;
+    if(s > score){ score = s; best = id; }
+  });
+  return best;
+}
+function openTweakSheet(){
+  const c = baseCity();
+  const order = Object.entries(CITIES).filter(([id,x])=> !x.custom);
+  openSheet(`
+    <div class="handle"></div>
+    <h3>⚙️ 조건 바꾸고 다시 엮기</h3>
+    <div class="sub">도시·일정·인원·취향을 한 번에 바꾸면 동선과 경비가 바로 다시 계산돼요.</div>
+    <div class="tweak-grid">
+      <div class="tw-f wide"><label>도시</label>
+        <select id="twCity">${order.map(([id,x])=>`<option value="${id}" ${id===state.city?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+      </div>
+      <div class="tw-f"><label>출발일</label><input id="twStart" type="date" value="${state.date}"></div>
+      <div class="tw-f"><label>도착일</label><input id="twEnd" type="date" value="${state.endDate}"></div>
+      <div class="tw-f"><label>인원</label>
+        <div class="tw-stepper"><button type="button" id="twMinus">−</button><output id="twCount">${partyN()}명</output><button type="button" id="twPlus">+</button></div>
+      </div>
+      <div class="tw-f"><label>페이스</label><b style="font-size:12.5px;color:#0E1B2E">${esc(paceOf().label)}</b></div>
+    </div>
+    <div class="tw-row" id="twPace">
+      <button type="button" class="tw-chip ${state.pace==='slow'?'on':''}" data-pace="slow">🐢 여유롭게</button>
+      <button type="button" class="tw-chip ${state.pace==='normal'?'on':''}" data-pace="normal">⚖️ 적당히</button>
+      <button type="button" class="tw-chip ${state.pace==='fast'?'on':''}" data-pace="fast">🔥 빡세게</button>
+    </div>
+    <div class="tw-row" id="twTags">
+      ${TAGS.map(t=>`<button type="button" class="tw-chip ${tagOn(t.k)?'on':''}" data-tag="${t.k}">${t.ic||''} ${t.label}</button>`).join('')}
+    </div>
+    <button class="btn-primary" id="twApply" type="button" style="margin-top:14px">다시 엮기</button>
+    <button class="linkbtn" id="sheetClose" type="button" style="margin-top:8px">닫기</button>`);
+  $('#sheetClose').onclick = closeSheet;
+  const setPeople = (n)=>{
+    state.people = Math.max(1, Math.min(20, n));
+    if(state.people === 1) state.party = 'solo';
+    else if(state.party === 'solo') state.party = 'couple';
+    $('#twCount').textContent = state.people + '명';
+  };
+  $('#twMinus').onclick = ()=> setPeople(partyN() - 1);
+  $('#twPlus').onclick = ()=> setPeople(partyN() + 1);
+  $('#twPace').addEventListener('click', e=>{
+    const b = e.target.closest('[data-pace]'); if(!b) return;
+    $$('#twPace .tw-chip').forEach(x=> x.classList.toggle('on', x===b));
+    state.pace = b.dataset.pace;
+  });
+  $('#twTags').addEventListener('click', e=>{
+    const b = e.target.closest('[data-tag]'); if(!b) return;
+    state.tags[b.dataset.tag] = !state.tags[b.dataset.tag];
+    b.classList.toggle('on', !!state.tags[b.dataset.tag]);
+  });
+  $('#twApply').onclick = ()=>{
+    const city = $('#twCity').value;
+    if(city && CITIES[city]) state.city = city;
+    const sd = $('#twStart').value, ed = $('#twEnd').value;
+    if(sd) state.date = sd;
+    if(ed && ed >= state.date) state.endDate = ed;
+    if(!state.endDate || state.endDate < state.date) state.endDate = state.date;
+    state.autoCity = false;
+    state.swap = {}; state.day = 1;
+    invalidateView();
+    syncHomeInputs();
+    updateSummary();
+    closeSheet();
+    runPlan();
+    setTimeout(()=> toast('바뀐 조건으로 다시 엮었어요'), 1000);
+  };
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const start = $('#startWizard');
+  if(start) start.addEventListener('click', ()=> openWizard(1));
+  const back = $('#wizBack');
+  if(back) back.addEventListener('click', ()=>{
+    if(wizStep <= 1) closeToExplore();
+    else goStep(wizStep - 1);
+  });
+  const nxt = $('#wizNext');
+  if(nxt) nxt.addEventListener('click', ()=> goStep(wizStep + 1));
+
+  const su = $('#surpriseBtn');
+  if(su) su.addEventListener('click', ()=>{
+    state.autoCity = true;
+    state.cityAuto = true;
+    goStep(2);
+    toast('좋아요, 동행·날짜·취향만 알려주시면 위브가 도시를 골라드릴게요');
+  });
+
+  const gridHome = $('#cityGridHome');
+  if(gridHome) gridHome.addEventListener('click', e=>{
+    const b = e.target.closest('.city'); if(!b) return;
+    state.autoCity = false;
+    state.cityAuto = false;
+    selectCity(b.dataset.city);
+    openWizard(2);
+    toast(`${CITIES[state.city].name}으로 선택했어요 · 누구랑 가시나요?`);
+  });
+
+  const sh = $('#citySearchHome');
+  if(sh) sh.addEventListener('input', ()=> renderCities(sh.value));
+  if(sh) sh.addEventListener('keydown', e=>{
+    if(e.key !== 'Enter') return;
+    e.preventDefault();
+    const q = (sh.value||'').trim();
+    if(!q) return;
+    const hit = Object.entries(CITIES).find(([id,c])=> c.name.includes(q) || q.includes(c.name));
+    if(hit) selectCity(hit[0]);
+    else { const id = makeCustomCity(q); selectCity(id); }
+    openWizard(2);
+  });
+
+  const qc = $('#quickChips');
+  if(qc) qc.addEventListener('click', e=>{
+    const b = e.target.closest('[data-quick]'); if(!b) return;
+    if(b.dataset.quick === 'baby'){
+      state.tags.baby = !state.tags.baby;
+      b.classList.toggle('on', !!state.tags.baby);
+      toast(state.tags.baby ? '아기·유모차 조건을 켰어요' : '아기·유모차 조건을 껐어요');
+    } else {
+      const on = state.pace !== 'slow';
+      state.pace = on ? 'slow' : 'normal';
+      state.tags.nowait = on;
+      b.classList.toggle('on', on);
+      invalidateView(); updateSummary(); renderPace();
+      toast(on ? '어르신 동반: 걷는 구간 줄이고 여유 페이스로 맞췄어요' : '동선 완화를 껐어요');
+    }
+  });
+
+  const wc = $('#wishChips');
+  if(wc) wc.addEventListener('click', e=>{
+    const b = e.target.closest('[data-wish]'); if(!b) return;
+    const ta = $('#wishInput'); if(!ta) return;
+    const cur = ta.value.trim();
+    const add = b.dataset.wish;
+    ta.value = cur ? (cur.indexOf(add) >= 0 ? cur : cur + ', ' + add) : add;
+    b.classList.add('on');
+    const p = parseWish(ta.value);
+    Object.keys(p.tags).forEach(k=> state.tags[k] = true);
+    if(p.pace) state.pace = p.pace;
+    invalidateView(); syncHomeInputs(); updateSummary();
+  });
+
+  const saveCity = ()=>{
+    const w = $('#wishInput');
+    if(w && w.value.trim()){
+      const p = parseWish(w.value);
+      Object.keys(p.tags).forEach(k=> state.tags[k] = true);
+      if(p.pace) state.pace = p.pace;
+      if(p.musts.length){
+        const cur = mustNames();
+        const ad = p.musts.filter(m=> cur.indexOf(m) < 0);
+        if(ad.length) state.must = cur.concat(ad).join(', ');
+      }
+      invalidateView();
+    }
+    if(state.cityAuto){
+      const id = pickCityForYou();
+      state.city = id;
+      state.cityAuto = false;
+      state.autoCity = true;
+      state.swap = {};
+      invalidateView();
+      syncHomeInputs();
+      updateSummary();
+    }
+  };
+  const cta = $('#ctaPlan');
+  if(cta) cta.addEventListener('click', saveCity, true);
+
+  showView('explore');
+  goStep(1, 'r');
 });
 
 </script>

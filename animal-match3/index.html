@@ -734,7 +734,7 @@ html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;t
 .logo b{font-size:22px;color:#fff9e8;text-shadow:1.5px 0 0 #c98a2a,-1.5px 0 0 #c98a2a,0 1.5px 0 #c98a2a,0 -1.5px 0 #c98a2a,1.5px 1.5px 0 #c98a2a,-1.5px -1.5px 0 #c98a2a,0 3px 0 #a86e18,0 5px 7px rgba(120,80,20,.3)}
 
 /* ---- 우측 조각 액자형 미션 카드 ---- */
-.buildBubble{position:absolute;right:8px;top:96px;z-index:5;width:208px;padding:8px 8px 7px;border-radius:22px;
+.buildBubble{position:absolute;right:8px;top:104px;z-index:5;width:208px;padding:8px 8px 7px;border-radius:22px;
   background:linear-gradient(180deg,#fffdf5 0%,#fff7e4 46%,#ffeed0 100%);
   border:2.5px solid #efd198;
   box-shadow:0 0 0 3px #fffdf5,0 7px 0 rgba(206,163,92,.6),0 13px 22px rgba(70,45,15,.28),
@@ -3689,9 +3689,10 @@ window.addEventListener('load', async () => {
     void pet.offsetWidth;
     pet.classList.add('wave');
     setTimeout(() => pet.classList.remove('wave'), 1300);
-    if (map.ok) {
-      const bx = px(FN.x) - 190, by = py(FN.yTop) + 40;
-      for (let i = 0; i < 3; i++) glints.push({ x: bx + rnd(-40, 40), y: by + rnd(-24, 24), r: rnd(2, 4), life: 1, ph: 0 });
+    const r = pet.getBoundingClientRect();
+    if (r.width) {
+      const bx = r.left + r.width * .17, by = r.top + r.height * .30;
+      for (let i = 0; i < 4; i++) glints.push({ x: bx + rnd(-26, 26), y: by + rnd(-26, 26), r: rnd(2, 4.5), life: 1, ph: 0 });
     }
   }
   setInterval(greet, 7600);

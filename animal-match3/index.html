@@ -116,8 +116,8 @@ body{overscroll-behavior:none;touch-action:manipulation}
 /* ---------- game top ---------- */
 .gTop{position:relative;z-index:4;padding:calc(env(safe-area-inset-top) + 8px) 8px 4px;display:flex;gap:6px;align-items:stretch}
 .gTop:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.55) 0%,rgba(255,255,255,.2) 70%,rgba(255,255,255,0) 100%)}
-.mvBox{position:relative;z-index:1;width:80px;border-radius:18px;background:linear-gradient(#ff9db8,#f0577f);border:3px solid #fff;box-shadow:0 5px 0 #b62f52,0 8px 12px rgba(0,0,0,.2);padding:4px 4px 2px;text-align:center}
-.mvBox .cap{font-size:11px;color:#fff;text-shadow:0 2px 0 rgba(150,20,60,.6)}
+.mvBox{position:relative;z-index:1;width:78px;border-radius:18px;background:linear-gradient(#ff9db8,#f0577f);border:3px solid #fff;box-shadow:0 5px 0 #b62f52,0 8px 12px rgba(0,0,0,.2);padding:4px 4px 2px;text-align:center}
+.mvBox .cap{font-size:11px;line-height:12px;padding-top:3px;color:#fff;text-shadow:1px 0 0 rgba(150,20,60,.55),-1px 0 0 rgba(150,20,60,.55),0 1px 0 rgba(150,20,60,.55),0 -1px 0 rgba(150,20,60,.55)}
 .mvBox .num{font-size:30px;line-height:32px;margin-top:1px;color:#fff;text-shadow:1.5px 0 0 #ffc2d1,-1.5px 0 0 #ffc2d1,0 1.5px 0 #ffc2d1,0 -1.5px 0 #ffc2d1,1.5px 1.5px 0 #ffc2d1,-1.5px -1.5px 0 #ffc2d1,1.5px -1.5px 0 #ffc2d1,-1.5px 1.5px 0 #ffc2d1,0 3px 0 #a8274a}
 .mvBox .tip{display:none}
 .goalBox{position:relative;z-index:1;flex:1;border-radius:22px;background:linear-gradient(#fffdf3,#ffedc8);border:3px solid #fff;box-shadow:0 5px 0 #c69455,0 8px 12px rgba(0,0,0,.18);padding:5px 7px 6px}
@@ -129,9 +129,9 @@ body{overscroll-behavior:none;touch-action:manipulation}
 .goal.done b{color:#2f9a27;background:#e8ffe0;border-color:#8ed36a}
 .goal .tick{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:#3fc93c;border:2px solid #fff;color:#fff;font-size:12px;line-height:15px;text-align:center;opacity:0;transform:scale(.4);transition:.25s}
 .goal.done .tick{opacity:1;transform:scale(1)}
-.scorePill{position:relative;z-index:1;width:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.scorePill{position:relative;z-index:1;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .scorePill .sc{width:100%;border-radius:12px;background:linear-gradient(#fffdf3,#ffe6b4);border:3px solid #fff;box-shadow:0 4px 0 #c69455;font-size:13px;text-align:center;color:#7a4a1e;padding:1px 0}
-.scorePill .str{border-radius:12px;background:linear-gradient(#ffd0e0,#ff85ae);border:3px solid #fff;box-shadow:0 4px 0 #c93c6e;font-size:13px;color:#fff;text-align:center;text-shadow:1px 0 0 #c93c6e,-1px 0 0 #c93c6e,0 1px 0 #c93c6e,0 -1px 0 #c93c6e,0 2px 0 rgba(150,20,60,.35);padding:1px 2px;white-space:nowrap}
+.scorePill .str{border-radius:12px;background:linear-gradient(#ffd0e0,#ff85ae);border:3px solid #fff;box-shadow:0 4px 0 #c93c6e;font-size:12px;color:#fff;text-align:center;text-shadow:1px 0 0 #c93c6e,-1px 0 0 #c93c6e,0 1px 0 #c93c6e,0 -1px 0 #c93c6e,0 2px 0 rgba(150,20,60,.35);padding:1px 2px;white-space:nowrap}
 
 /* ---------- board ---------- */
 .gameBg{position:absolute;inset:0;z-index:0;overflow:hidden}

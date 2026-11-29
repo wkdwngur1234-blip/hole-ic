@@ -347,10 +347,47 @@
   .rainbanner{display:flex;align-items:center;gap:7px;width:100%;margin:12px 0 0;border:1px solid #CFE2F5;background:#EFF6FD;color:#2C5578;border-radius:14px;padding:12px 13px;font-size:11.8px;font-weight:700;text-align:left;line-height:1.5;letter-spacing:-.01em}
   .rainbanner b{flex:none;margin-left:auto;color:#fff;background:#2F80C4;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800}
 
+  @media (max-width:392px){
+    .budget{padding:0 16px}
+    .budget .bk b{font-size:10.5px}
+    .budget .bk small{font-size:9.5px}
+    .budget .bv b{font-size:15.5px}
+    .budget .bv b em{font-size:10px}
+    .budget .bper{font-size:9px;padding:4px 6px}
+    .budget .bv s{font-size:9.8px}
+  }
+
+  /* splash */
+  .splash{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:linear-gradient(158deg,#0E1B2E 0%,#14294A 52%,#0A1526 100%);transition:opacity .42s ease, visibility .42s;overflow:hidden}
+  .splash.out{opacity:0;visibility:hidden;pointer-events:none}
+  .splash:before{content:'';position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-90px;background:radial-gradient(circle,rgba(255,106,85,.42),transparent 68%);filter:blur(2px)}
+  .splash:after{content:'';position:absolute;left:-90px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(18,190,157,.24),transparent 70%)}
+  .splash-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;animation:sIn .78s cubic-bezier(.22,.9,.26,1) both}
+  @keyframes sIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .splash-logo{width:62px;height:62px;border-radius:20px;background:linear-gradient(140deg,#FF6A55,#FF9778);display:grid;place-items:center;box-shadow:0 14px 34px rgba(255,106,85,.38)}
+  .splash-logo i{width:26px;height:26px;border-radius:9px;background:#fff;opacity:.94;position:relative;display:block}
+  .splash-logo i:after{content:'';position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:#FF6A55}
+  .splash h1{margin:20px 0 0;font-size:32px;font-weight:800;letter-spacing:-.05em;color:#fff}
+  .splash .en{margin-top:6px;font-size:9.5px;font-weight:800;letter-spacing:.38em;color:#FF9C86}
+  .splash p{margin:22px 0 0;text-align:center;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.62);letter-spacing:-.01em;font-weight:600}
+  .splash .tap{position:absolute;bottom:calc(38px + env(safe-area-inset-bottom));font-size:10px;color:rgba(255,255,255,.32);letter-spacing:.02em}
+  html.no-splash .splash{display:none}
+
 </style>
 </head>
 <body>
 <div id="app">
+  <div class="splash" id="splash" role="status" aria-label="위브 시작 화면">
+    <div class="splash-in">
+      <span class="splash-logo"><i></i></span>
+      <h1>위브</h1>
+      <div class="en">WEAVE</div>
+      <p>동선 · 맛집 · 할인 · 숙소까지<br>한 번에 엮다</p>
+    </div>
+    <span class="tap">화면을 누르면 바로 시작해요</span>
+  </div>
+  <script>if(/[#&](r|share)=/.test(location.hash))document.documentElement.classList.add('no-splash');</script>
+
 
   <!-- ================= HOME ================= -->
   <section class="screen active" id="screen-home">
@@ -465,7 +502,7 @@
         <div class="weather" id="weatherBar" aria-live="polite"></div>
     <div class="budget" id="budget">
       <button class="row" id="budgetOpen" type="button" aria-label="예상 여행 경비 자세히 보기">
-        <span class="bk"><b>예상 여행 경비</b><small id="bParty">2인 · 1박 2일 · 자차</small></span>
+        <span class="bk"><b>예상 경비</b><small id="bParty">2인 · 1박 2일 · 자차</small></span>
         <span class="bv"><s id="bBefore">총 —</s><b id="bAfter">—</b></span>
         <span class="bper" id="bPer">1인당 —</span>
         <span class="chev">›</span>
@@ -1461,7 +1498,7 @@ function renderRoute(){
       <div class="time">${p.t}</div>
       <div class="rail"><span class="ln"></span><span class="dt"></span></div>
       <div class="card" data-i="${i}" data-key="${esc(key)}">
-        <span class="cat">${esc(p.c)}${p.must?'<span class="mustbd">★ 필수 방문</span>':''}${p.added?'<span class="mustbd" style="background:linear-gradient(135deg,#12BE9D,#5FD9C4)">＋ 직접 추가</span>':''}</span>
+        <span class="cat">${esc(p.c)}${p.must?'<span class="mustbd">★ 필수 방문</span>':''}</span>
         <div class="nm">${esc(p.n)}</div>
         <div class="ds">${esc(p.d)}</div>
         <div class="meta">
@@ -2007,6 +2044,16 @@ function planFromHome(){
 
 /* ---------- EVENT WIRING ---------- */
 document.addEventListener('DOMContentLoaded', ()=>{
+  const sp = $('#splash');
+  if(sp){
+    if(document.documentElement.classList.contains('no-splash')){ sp.remove(); }
+    else {
+      let gone = false;
+      const hideSplash = ()=>{ if(gone) return; gone = true; sp.classList.add('out'); setTimeout(()=> sp.remove(), 460); };
+      sp.addEventListener('click', hideSplash);
+      setTimeout(hideSplash, 1200);
+    }
+  }
   renderCities();
   initRouteEvents();
   segInit('optNights','nights');

@@ -2350,6 +2350,7 @@ function renderRoute(){
     <p class="disclaimer">영업시간은 데모 데이터예요. 방문 전 매장에 확인해 주세요. 회색 뱃지가 붙은 곳은 조건 때문에 바뀐 대체 장소예요.</p>`;
   renderRainBanner();
   renderBudget(false);
+  if(typeof renderChecklist === 'function') renderChecklist();
 }
 
 function initRouteEvents(){

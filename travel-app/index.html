@@ -559,6 +559,58 @@
   .wiz-body{padding-bottom:140px}
   .toast{bottom:96px}
 
+  /* Day 선택 시트 (내 일정에 담기) */
+  .dp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 4px}
+  .dp{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 12px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-family:inherit;text-align:left;transition:.16s;box-shadow:0 1px 2px rgba(14,27,46,.03)}
+  .dp b{font-size:12.5px;font-weight:850;color:var(--navy);letter-spacing:-.03em;padding-right:44px}
+  .dp small{font-size:10.5px;font-weight:700;color:var(--muted-2);letter-spacing:-.01em}
+  .dp em{position:absolute;right:9px;top:9px;font-style:normal;font-size:9.5px;font-weight:850;color:#2F62C4;background:#EFF5FF;border-radius:999px;padding:3px 7px;letter-spacing:-.02em}
+  .dp.cur{border-color:var(--navy);background:linear-gradient(150deg,#F7FAFF,#FFF3F0)}
+  .dp.has{opacity:.6;background:var(--soft);border-color:#E9EDF3}
+  .dp.has em{color:#1E8F5E;background:#E7F6EE}
+  .dp:active{transform:scale(.985)}
+  /* 일정표 이미지 */
+  .imgbtn{width:100%;margin-top:8px;border:1.5px solid #D9E6F7;background:#F5F9FF;border-radius:12px;padding:11px 12px;font-family:inherit;font-size:12.5px;font-weight:800;color:#2F62C4;letter-spacing:-.02em;transition:.16s;display:flex;align-items:center;justify-content:center;gap:6px}
+  .imgbtn:active{transform:scale(.985);background:#EAF3FF}
+  .itinprev{display:block;width:100%;height:auto;max-height:46vh;object-fit:contain;object-position:top;margin-top:10px;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 22px rgba(14,27,46,.08);background:#fff}
+  .rainbanner.on{background:#EEF6FD;border-color:#CFE2F5}
+  .rainundo{flex:none;margin-left:auto;border:1.5px solid #BFD6FF;background:#fff;color:#2F62C4;border-radius:10px;padding:7px 10px;font-family:inherit;font-size:11px;font-weight:850;letter-spacing:-.02em;transition:.16s}
+  .rainundo:active{transform:scale(.97);background:#EAF3FF}
+  /* 여행 준비 체크리스트 */
+  .chkcard{margin:10px 20px 0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(14,27,46,.03)}
+  .chkcard.open{box-shadow:0 8px 22px rgba(14,27,46,.07)}
+  .chk-head{width:100%;display:flex;align-items:center;gap:7px;padding:12px 14px;border:0;background:#fff;font-family:inherit;text-align:left}
+  .chk-emoji{font-size:13px}
+  .chk-ttl{font-size:12.5px;font-weight:850;color:var(--navy);letter-spacing:-.03em}
+  .chk-cnt{font-size:11px;font-weight:800;color:var(--muted-2);margin-left:auto;font-variant-numeric:tabular-nums}
+  .chk-cnt b{color:var(--coral)}
+  .chk-chev{font-size:14px;color:#B6C1D0;font-weight:800;transition:.2s;transform:rotate(90deg)}
+  .chkcard.open .chk-chev{transform:rotate(-90deg)}
+  .chk-body{display:none;padding:0 12px 12px}
+  .chkcard.open .chk-body{display:block}
+  .chk-bar{height:5px;border-radius:99px;background:#EEF2F8;overflow:hidden;margin:2px 2px 10px}
+  .chk-bar i{display:block;height:5px;border-radius:99px;background:linear-gradient(90deg,#6EC5A8,#F3B04B,#FF6A55);transition:width .3s}
+  .chk-sec{font-size:10.5px;font-weight:850;color:#41566F;letter-spacing:-.02em;margin:10px 2px 6px}
+  .chk-sec small{font-weight:700;color:#A6B2C2;margin-left:4px}
+  .chk-list{display:flex;flex-direction:column;gap:5px}
+  .chk-item{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:11px;padding:9px 10px;cursor:pointer;transition:.14s}
+  .chk-item:active{transform:scale(.99)}
+  .ck-box{width:17px;height:17px;border-radius:6px;border:1.6px solid #C7D3E2;background:#fff;display:grid;place-items:center;font-size:10px;font-weight:900;color:#fff;flex:none}
+  .chk-item.done .ck-box{background:#2E9E6B;border-color:#2E9E6B}
+  .ck-lb{font-size:11.5px;font-weight:750;color:#2A3A50;letter-spacing:-.02em;line-height:1.35}
+  .chk-item.done .ck-lb{color:#9AA7B8;text-decoration:line-through}
+  .ck-done{font-size:8.5px;font-weight:900;color:#2E9E6B;background:#E7F6EE;border-radius:999px;padding:2px 6px;margin-left:auto;letter-spacing:.02em}
+  .ck-del{font-size:11px;color:#B6C1D0;font-weight:800;margin-left:auto;padding:2px 4px}
+  .chk-add{display:flex;gap:6px;margin-top:10px}
+  .chk-add input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--navy);background:#fff;outline:none}
+  .chk-add input::placeholder{color:#A6B2C2;font-weight:600}
+  .chk-add button{border:0;border-radius:10px;background:var(--navy);color:#fff;font-family:inherit;font-size:11.5px;font-weight:850;padding:8px 12px}
+  /* 위저드 이전/홈 네비 */
+  .wz-prev{flex:none;height:56px;padding:0 14px;white-space:nowrap;border:1.5px solid #DCE4EF;border-radius:16px;background:#fff;color:#41566F;font-size:13.5px;font-weight:800;letter-spacing:-.02em;font-family:inherit;display:none;align-items:center;justify-content:center;transition:.14s}
+  .wz-prev:active{transform:scale(.98);background:#F5F8FC}
+  .wz-home{flex:none;height:26px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--navy-2);font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:3px;white-space:nowrap}
+  .wz-home:active{transform:scale(.96);background:#EEF3FA}
+
 </style>
 </head>
 <body>
@@ -622,6 +674,7 @@
         <button class="wz-back" id="wizBack" type="button" aria-label="이전 단계">‹</button>
         <div class="wiz-prog"><i id="wizBar"></i></div>
         <span class="wiz-num" id="wizNum">1/4</span>
+        <button class="wz-home" id="wizHome" type="button" aria-label="홈으로">🏠 홈</button>
         <button class="avatar" id="profileBtnW" type="button" aria-label="프로필">로그인</button>
       </header>
 
@@ -706,8 +759,9 @@
 
           <div class="wishbox">
             <div class="wish-h">혹시 따로 챙겨야 할 게 있나요?</div>
-            <textarea id="wishInput" rows="2" placeholder="예) 회를 못 먹어요, 할아버지랑 가요, 이성당 꼭 넣고 싶어요" aria-label="자유 요청"></textarea>
+            <textarea id="wishInput" rows="2" placeholder="여기에 편하게 적어주세요 (예: 강아지랑 가요, 아침은 국밥, 회 못 먹어요)" aria-label="자유 요청"></textarea>
             <div class="wchips" id="wishChips">
+              <button type="button" class="wchip" data-wish="아침은 여행지에서 먹고 싶어요">"아침은 여행지에서 먹고 싶어요"</button>
               <button type="button" class="wchip" data-wish="회를 못 먹어요">"회를 못 먹어요"</button>
               <button type="button" class="wchip" data-wish="할아버지·할머니랑 가요">"할아버지·할머니랑 가요"</button>
               <button type="button" class="wchip" data-wish="이성당 꼭 가고 싶어요">"이성당 꼭 가고 싶어요"</button>
@@ -719,6 +773,7 @@
 
       <div class="wiz-foot">
         <div class="wiz-btns">
+          <button class="wz-prev" id="wizPrev" type="button">‹ 이전</button>
           <button class="wz-next" id="wizNext" type="button">다음</button>
           <button class="wz-go" id="ctaPlan" type="button">✨ 10초 만에 내 코스 엮기</button>
         </div>
@@ -1180,6 +1235,7 @@ const I = {
 /* ---------- Weave v2 helpers ---------- */
 /* V3_TRIP: 날짜 범위·인원·페이스 모델 */
 const TAGS = [
+  {k:'breakfast', label:'아침 식사 포함', ic:'🌅', g:'food'},
   {k:'seafood', label:'회·해산물 패스', ic:'🐟', g:'food'},
   {k:'spicy',   label:'매운맛 패스', ic:'🌶️', g:'food'},
   {k:'bakery',  label:'카페·빵지순례', ic:'🥖', g:'food'},
@@ -1187,7 +1243,10 @@ const TAGS = [
   {k:'baby',    label:'아기의자·유모차', ic:'👶', g:'easy'},
   {k:'indoor',  label:'비와도 실내', ic:'☔', g:'easy'},
   {k:'nowait',  label:'웨이팅 최소', ic:'🤫', g:'easy'},
-  {k:'photo',   label:'인생샷 위주', ic:'📸', g:'easy'}
+  {k:'photo',   label:'인생샷 위주', ic:'📸', g:'easy'},
+  {k:'pet',     label:'반려견 동반', ic:'🐶', g:'easy'},
+  {k:'vegan',   label:'채식·비건', ic:'🥗', g:'food'},
+  {k:'budget',  label:'가성비 우선', ic:'💸', g:'food'}
 ];
 const PARTY_N = { solo:1, couple:2, friends:3, baby:3, family:4 };
 const PACE_DEF = {
@@ -1318,12 +1377,33 @@ function renderWeatherBar(){
   }
   el.innerHTML = html;
   renderRainBanner();
+  if(typeof renderChecklist === 'function') renderChecklist();
 }
 function renderRainBanner(){
   const w = $('#rainWrap'); if(!w) return;
-  w.innerHTML = (weatherWet() && !tagOn('indoor'))
+  const wet = weatherWet();
+  if(tagOn('indoor')){
+    w.innerHTML = `<div class="rainbanner on">☔ 실내 위주로 바꿨어요<button type="button" class="rainundo" id="rainUndo">↩️ 원래 일정으로 되돌리기</button></div>`;
+    return;
+  }
+  w.innerHTML = wet
     ? `<button type="button" class="rainbanner" id="rainGo">☔ 비·눈 예보가 있어요 — 실내 위주 코스로 전환할까요?<b>전환</b></button>`
     : '';
+}
+function undoRain(){
+  if(state.rainPrev){
+    state.tags = Object.assign({}, state.rainPrev.tags);
+    state.swap = Object.assign({}, state.rainPrev.swap || {});
+    state.rainPrev = null;
+  } else {
+    state.tags.indoor = false;
+  }
+  invalidateView();
+  syncHomeInputs();
+  renderHero();
+  renderRoute();
+  renderBudget(false);
+  toast('원래 일정으로 되돌렸어요');
 }
 function weatherWet(){
   const w = state.wf;
@@ -1621,6 +1701,108 @@ function applySlots(out){
   }
   return out;
 }
+
+/* ---------- BREAKFAST (아침 식사 포함 조건) ---------- */
+const BREAKFAST = {
+  gunsan: {
+    n:'이성당', c:'베이커리 · 아침', d:'1945년부터 이어온 군산 대표 빵집. 단팥빵·야채빵에 커피 한 잔으로 아침을 시작해요.',
+    o:'08:00–22:00', p:7000, a:'중앙로',
+    alt:{ n:'풍년제과', c:'베이커리 · 아침', d:'군산의 또 다른 노포 제과점. 갓 구운 빵과 초코파이가 아침 대용으로 좋아요.', o:'08:30–22:00', p:6500, a:'백릉로' }
+  },
+  gangneung: {
+    n:'동화가든', c:'한식 · 짬뽕순두부', d:'짬뽕순두부로 이름난 강릉 아침 식당. 얼큰한 국물에 순두부를 풀어 먹어요.',
+    o:'08:00–20:00', p:13000, a:'초당동',
+    alt:{ n:'초당할머니순두부', c:'한식 · 순두부', d:'강릉 순두부의 대표집. 맑은 순두부와 짬뽕순두부를 함께 시켜요.', o:'07:00–20:00', p:12000, a:'초당순두부길' }
+  },
+  gyeongju: {
+    n:'황남해장국', c:'한식 · 해장국', d:'황리단길 골목의 아침 해장국집. 진한 국물에 밥을 말아 속을 풀어요.',
+    o:'07:00–21:00', p:10000, a:'황남동',
+    alt:{ n:'황남시장 국밥집', c:'한식 · 국밥', d:'황남시장 골목의 아침 국밥집. 현지인 아침 식사로 인기예요.', o:'07:00–15:00', p:9000, a:'황남시장' }
+  },
+  yeosu: {
+    n:'서시장 국밥집', c:'한식 · 국밥', d:'서시장 골목의 아침 국밥집. 국물과 밥으로 든든하게 하루를 열어요.',
+    o:'07:00–15:00', p:9000, a:'서시장',
+    alt:{ n:'중앙동 해장국', c:'한식 · 해장국', d:'중앙동 해장국 골목. 콩나물·선지 해장국으로 아침 속을 데워요.', o:'06:00–14:00', p:9000, a:'중앙동' }
+  },
+  busan: {
+    n:'본전돼지국밥', c:'한식 · 돼지국밥', d:'부산 동구의 노포 돼지국밥. 맑은 국물에 수육을 얹어 아침부터 든든해요.',
+    o:'08:00–22:00', p:10000, a:'초량',
+    alt:{ n:'송정3대국밥', c:'한식 · 돼지국밥', d:'서면의 24시간 국밥집. 이른 아침에도 같은 맛으로 한 그릇 나와요.', o:'24시간', p:10000, a:'서면' }
+  },
+  jeju: {
+    n:'올레국수', c:'한식 · 고기국수', d:'제주 고기국수 한 그릇으로 아침 시작. 진한 돼지 육수에 두툼한 면이에요.',
+    o:'08:00–21:00', p:10000, a:'삼무로',
+    alt:{ n:'은희네해장국', c:'한식 · 해장국', d:'제주 해장국의 대표격. 뼈 해장국으로 아침 속을 데워요.', o:'06:00–22:00', p:11000, a:'성산' }
+  }
+};
+function breakfastSpot(city){
+  const id = Object.keys(CITIES).find(k=> CITIES[k] === city);
+  const b = BREAKFAST[id];
+  if(b) return b;
+  const nm = (city && city.name) ? city.name : '여행지';
+  return { n:`${nm} 조식 국밥집`, c:'한식 · 아침', d:'숙소 근처 아침 국밥·해장국집이에요. 방문 전 카카오맵에서 영업 여부를 확인해 주세요.', o:'방문 전 확인', p:9000, a:'시내' };
+}
+function bfBadges(price){
+  return [['ok','아침 영업'], ['ok','아침 식사'], ['info', `1인 ${won(price)}원~`]];
+}
+function insertBreakfast(out){
+  if(!tagOn('breakfast')) return out;
+  const city = baseCity(); if(!city) return out;
+  const spot = breakfastSpot(city);
+  const norm = s => String(s || '').replace(/\s/g, '');
+  const overlaps = (a, b)=>{ a = norm(a); b = norm(b); return !!a && !!b && (a.includes(b) || b.includes(a)); };
+  const used = [];
+  dayList().forEach(d=>{
+    const list = out[d];
+    if(!list || !list.length) return;
+    if(d === 1 && (state.arrive || 'am') !== 'am') return;
+    /* 일정에 같은 집이 이미 있으면 그 스톱을 아침 자리로 앞당김 */
+    const hit = list.find(p=> overlaps(p.n, spot.n));
+    const rest = hit ? list.filter(p=> p !== hit) : list;
+    let pick = hit;
+    if(!pick){
+      pick = used.some(u=> overlaps(u, spot.n)) ? spot.alt : spot;
+      if(!pick) return;
+      if(used.some(u=> overlaps(u, pick.n))) return;
+      if(state.rm[rmKey(d, pick.n)]) return;
+      if(list.some(p=> norm(p.n) === norm(pick.n))) return;
+    } else if(state.rm[rmKey(d, hit.n)]) return;
+
+    const start = d === 1 ? minutes('09:00') : minutes('08:30');
+    const early = [], later = [];
+    rest.forEach(p=>{
+      const t = minutes(p.t);
+      ((t == null ? 600 : t) < start ? early : later).push(p);
+    });
+    let cur = start;
+    if(early.length){
+      const last = early[early.length - 1];
+      cur = Math.max(start, (minutes(last.t) || start) + dwell(last));
+    }
+    const price = Number(pick.p) || Number(spot.p) || 9000;
+    const bf = Object.assign({}, pick, {
+      s:'아침 50분',
+      m: d === 1 ? '도착지 → 차 15분' : '숙소 → 차 10분',
+      o: pick.o || spot.o,
+      p: price, b: bfBadges(price),
+      a: pick.a || `${city.name} ${spot.a}`,
+      mapq: pick.mapq || `${city.name} ${pick.n}`,
+      mapLabel: `카카오맵에서 ${pick.n} 찾기`,
+      bf:true, t: hm(cur)
+    });
+    const alts = (!hit && spot.alt) ? [Object.assign({}, spot.alt, { p: Number(spot.alt.p) || 9000 })] : (pick.alts || []);
+    bf.alts = alts.map(a=> Object.assign({}, a, { p: Number(a.p) || price, b: bfBadges(Number(a.p) || price) }));
+    used.push(pick.n);
+
+    let next = cur + dwell(bf) + 20;
+    const shifted = later.map(p=>{
+      const q = Object.assign({}, p);
+      q.t = hm(next); next += dwell(q) + 20; return q;
+    });
+    out[d] = early.concat([bf], shifted);
+  });
+  return out;
+}
 function buildView(){
   const c = baseCity();
   const v = { name:c.name, region:c.region, tag:c.tag, cover:c.cover, drive:c.drive, train:c.train, intro:c.intro, custom:c.custom, days:{} };
@@ -1742,6 +1924,7 @@ function buildView(){
   });
 
   applySlots(out);
+  insertBreakfast(out);
 
   v.days = out;
   v.foods = (c.foods || []).filter(f=>{
@@ -1887,6 +2070,136 @@ function openBudgetSheet(){
   $('#sheetClose').onclick = closeSheet;
 }
 
+/* ---------- CHECKLIST (여행 준비) ---------- */
+const CHECK_KEY = 'weave.checklist.v1';
+let checkOpen = false;
+function checkData(){
+  try{
+    const d = JSON.parse(localStorage.getItem(CHECK_KEY) || 'null');
+    if(d && typeof d === 'object') return { done: d.done || {}, custom: d.custom || {} };
+  }catch(e){}
+  return { done:{}, custom:{} };
+}
+function checkWrite(d){
+  try{ localStorage.setItem(CHECK_KEY, JSON.stringify(d)); }catch(e){}
+}
+function checkItems(){
+  const c = baseCity(); if(!c) return { book:[], pack:[] };
+  const b = budget();
+  const st = (c.stays && c.stays[stayIdx()]) ? c.stays[stayIdx()] : null;
+  const cost = costOf(state.city);
+  const w = state.wf;
+  const wKnown = w && w.key === wkey() && !w.fallback;
+  const book = [];
+  book.push({ id:'stay', label:`🏨 ${st ? st.name : '숙소'} 예약` });
+  if(cost.air) book.push({ id:'car', label:`🚗 렌터카 ${b.cars}대 예약 · 반납 시간 확인` });
+  else if(state.mode === 'car') book.push({ id:'car', label:'🚗 차량 주유·주차 확인' });
+  else book.push({ id:'train', label:`🚆 KTX 왕복 ${b.n}인 예매` });
+  book.push({ id:'pass', label:`🎫 ${c.name} 지역 패스·상품권 미리 발급` });
+  book.push({ id:'coupon', label:'💳 쿠폰·카드 할인 적용 확인' });
+
+  const pack = [];
+  if(weatherWet() || tagOn('indoor')) pack.push({ id:'rain', label:'☔ 우산·우비 챙기기' });
+  if(wKnown && w.tmax != null){
+    if(w.tmax <= 5) pack.push({ id:'coat', label:'🧥 두꺼운 외투·핫팩' });
+    else if(w.tmax >= 27) pack.push({ id:'cool', label:'🧴 선크림·모자·부채' });
+    else pack.push({ id:'coat', label:'🧥 얇은 겉옷 (일교차 대비)' });
+  } else {
+    pack.push({ id:'coat', label:'🧥 겉옷·우산 확인 (출발 전 날씨)' });
+  }
+  if(tagOn('baby')) pack.push({ id:'baby', label:'👶 유모차·기저귀·아기용품' });
+  if(state.pace === 'slow' && tagOn('nowait')) pack.push({ id:'elder', label:'👟 편한 신발·상비약' });
+  pack.push({ id:'basic', label:'🔋 보조배터리·충전기·신분증' });
+  return { book, pack };
+}
+function checkCustomList(){
+  const d = checkData();
+  return (d.custom[state.city] || []).slice();
+}
+function renderChecklist(){
+  const host = $('#budget'); if(!host) return;
+  let card = $('#checkCard');
+  if(!card){
+    card = document.createElement('section');
+    card.id = 'checkCard';
+    card.className = 'chkcard';
+    host.insertAdjacentElement('afterend', card);
+  }
+  const d = checkData();
+  const items = checkItems();
+  const custom = checkCustomList();
+  const all = items.book.concat(items.pack, custom.map(x=> ({ id:'c-' + x.id, label: x.label, custom:true })));
+  const doneN = all.filter(it=> d.done[state.city + '#' + it.id]).length;
+  const row = it=>{
+    const on = !!d.done[state.city + '#' + it.id];
+    return `<div class="chk-item ${on?'done':''}" data-ck="${esc(it.id)}" role="button" tabindex="0">
+      <span class="ck-box">${on ? '✓' : ''}</span>
+      <span class="ck-lb">${esc(it.label)}</span>
+      ${on ? '<b class="ck-done">DONE</b>' : ''}
+      ${it.custom ? `<span class="ck-del" data-del="${esc(it.id)}" role="button" aria-label="삭제">✕</span>` : ''}
+    </div>`;
+  };
+  card.className = 'chkcard' + (checkOpen ? ' open' : '');
+  card.innerHTML = `
+    <button class="chk-head" id="chkHead" type="button" aria-expanded="${checkOpen}">
+      <span class="chk-emoji">✅</span>
+      <span class="chk-ttl">여행 준비 체크</span>
+      <span class="chk-cnt"><b>${doneN}</b>/${all.length} Done</span>
+      <span class="chk-chev">›</span>
+    </button>
+    <div class="chk-body">
+      <div class="chk-bar"><i style="width:${all.length ? Math.round(doneN / all.length * 100) : 0}%"></i></div>
+      <div class="chk-sec">📌 예약 · 할 일</div>
+      <div class="chk-list">${items.book.map(row).join('')}</div>
+      <div class="chk-sec">🎒 챙길 짐 <small>날씨·동행 맞춤</small></div>
+      <div class="chk-list">${items.pack.map(row).join('')}</div>
+      ${custom.length ? `<div class="chk-sec">✏️ 내가 추가한 할 일</div><div class="chk-list">${custom.map(x=> row({ id:'c-' + x.id, label:x.label, custom:true })).join('')}</div>` : ''}
+      <div class="chk-add">
+        <input id="chkInput" type="text" placeholder="+ 할 일 추가 (예: 렌터카 반납 시간 확인)" aria-label="할 일 추가">
+        <button type="button" id="chkAddBtn">추가</button>
+      </div>
+    </div>`;
+  const head = $('#chkHead');
+  if(head) head.onclick = ()=>{ checkOpen = !checkOpen; renderChecklist(); };
+  if(!card.dataset.bound){
+    card.dataset.bound = '1';
+    card.addEventListener('click', e=>{
+      const del = e.target.closest('[data-del]');
+      if(del){
+        e.stopPropagation();
+        const id = del.dataset.del.replace(/^c-/, '');
+        const dt = checkData();
+        dt.custom[state.city] = (dt.custom[state.city] || []).filter(x=> x.id !== id);
+        checkWrite(dt);
+        renderChecklist();
+        toast('할 일을 지웠어요');
+        return;
+      }
+      const it = e.target.closest('[data-ck]');
+      if(!it) return;
+      const key = state.city + '#' + it.dataset.ck;
+      const dt = checkData();
+      dt.done[key] = !dt.done[key];
+      checkWrite(dt);
+      renderChecklist();
+    });
+  }
+  const add = ()=>{
+    const inp = $('#chkInput'); if(!inp) return;
+    const v = (inp.value || '').trim();
+    if(!v) return;
+    const dt = checkData();
+    if(!dt.custom[state.city]) dt.custom[state.city] = [];
+    dt.custom[state.city].push({ id: 'x' + Date.now().toString(36), label: v });
+    checkWrite(dt);
+    renderChecklist();
+    toast(`‘${v}’ 할 일을 추가했어요`);
+  };
+  const ab = $('#chkAddBtn'); if(ab) ab.onclick = add;
+  const inp = $('#chkInput');
+  if(inp) inp.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); add(); } });
+}
+
 /* ---------- HERO ---------- */
 function renderHero(){
   const c = baseCity();
@@ -1951,6 +2264,10 @@ function routeNote(){
   if(tagOn('bakery')) return ['빵지순례', '카페·베이커리를 앞쪽에 배치해 동선 중간에 들르게 했어요.'];
   if(tagOn('spicy')) return ['매운맛 패스', '매운 메뉴가 있는 곳은 빼고 순한 메뉴 위주로 골랐어요.'];
   if(tagOn('local')) return ['노포·로컬', '현지 노포와 시장 골목을 우선으로 배치했어요.'];
+  if(tagOn('pet')) return ['🐶 반려견 동반', '반려견과 함께 갈 수 있는 야외·산책 위주로 짜고, 실내 전시는 뒤로 뺐어요.'];
+  if(tagOn('vegan')) return ['🥗 채식·비건', '채식·비건 메뉴가 있는 곳 위주로 골랐어요.'];
+  if(tagOn('budget')) return ['💸 가성비', '무료·저가 스팟을 앞쪽에 배치해 지출을 줄였어요.'];
+  if(tagOn('breakfast')) return ['🌅 아침 포함', '매일 08:30(첫날 오전 도착은 09:00) 현지 조식 맛집을 첫 일정으로 넣고, 뒤 일정 시간을 자연스럽게 밀었어요.'];
   if(state.party==='baby') return ['아기 동반', '유모차 이동이 편한 곳과 수유·기저귀 공간 위주로 짰어요.'];
   if(state.party==='family') return ['가족', '아이와 함께 가기 좋은 체험·무료 코스 위주로 짰어요.'];
   return ['추천 동선', '영업시간·이동 시간을 반영해 순서를 맞췄어요.'];
@@ -1988,6 +2305,7 @@ function renderRoute(){
       (tagOn('local') && LOCAL_RE.test(placeText(p))) ? '<span class="bd ok">🍻 노포</span>' : '',
       (tagOn('bakery') && /카페|베이커리|디저트/.test(placeText(p))) ? '<span class="bd ok">🥖 빵지순례</span>' : '',
       p.auto ? '<span class="bd info">자동 편성</span>' : '',
+      p.bf ? '<span class="bd ok">🌅 아침 식사</span>' : '',
       p.extra ? '<span class="bd ok">추가 코스</span>' : ''
     ].join('');
     const moveIc = state.mode==='car'||/차|드라이브|도보|숙소/.test(p.m) ? I.route : I.car;
@@ -2028,6 +2346,7 @@ function renderRoute(){
     <div class="daymeta">${I.route}<span><b>${nt}</b> 기준 · ${nx}</span></div>
     <div class="tl">${list || '<p class="disclaimer">선택한 시간대에는 편성할 장소가 없어요. 도착·귀가 시간을 조금 넓혀 보세요.</p>'}</div>
     <button type="button" class="addbtn" data-day="${state.day}">＋ 이 일정에 장소 직접 추가</button>
+    <button type="button" class="imgbtn" id="itinImage">📸 일정표 이미지로 공유</button>
     <p class="disclaimer">영업시간은 데모 데이터예요. 방문 전 매장에 확인해 주세요. 회색 뱃지가 붙은 곳은 조건 때문에 바뀐 대체 장소예요.</p>`;
   renderRainBanner();
   renderBudget(false);
@@ -2041,18 +2360,24 @@ function initRouteEvents(){
 
     const rain = e.target.closest('#rainGo');
     if(rain){
+      state.rainPrev = { tags: Object.assign({}, state.tags), swap: Object.assign({}, state.swap) };
       state.tags.indoor = true;
       state.swap = {};
       invalidateView();
       syncHomeInputs();
       renderHero();
       renderRoute();
-      toast('실내 위주 코스로 바꿨어요');
+      toast('실내 위주 코스로 바꿨어요', '되돌리기', undoRain);
       return;
     }
 
+    const rainUndo = e.target.closest('#rainUndo');
+    if(rainUndo){ undoRain(); return; }
+
     const addBtn = e.target.closest('.addbtn');
     if(addBtn){ openAddSheet(Number(addBtn.dataset.day)); return; }
+
+    if(e.target.closest('#itinImage')){ openItineraryImage(); return; }
 
     const voteBtn = e.target.closest('.vote');
     if(voteBtn){
@@ -2197,6 +2522,7 @@ function openShareSheet(){
       <button type="button" data-who="윤진" class="${state.who==='윤진'?'on':''}">윤진 (동행자)</button>
     </div>
     <p class="note" style="margin:8px 0 12px">링크를 카카오톡·메시지에 붙여 보내면 같은 루트가 열려요. 프로토타입이라 실제 단톡방 연동·동시 편집은 링크 기반으로 시뮬레이션돼요.</p>
+    <button class="btn-primary" id="shareImg" type="button" style="margin-bottom:8px">📸 일정표 이미지로 공유</button>
     <button class="btn-primary" id="shareCopy2" type="button">공유 링크 복사하기</button>
     <button class="linkbtn" id="sheetClose" type="button" style="margin-top:8px">닫기</button>`);
   $('#sheetClose').onclick = closeSheet;
@@ -2211,12 +2537,186 @@ function openShareSheet(){
   };
   $('#shareCopy').onclick = copy;
   $('#shareCopy2').onclick = copy;
+  const si = $('#shareImg');
+  if(si) si.onclick = ()=>{ closeSheet(); setTimeout(openItineraryImage, 160); };
   $('#whoSeg').addEventListener('click', e=>{
     const b = e.target.closest('button'); if(!b) return;
     state.who = b.dataset.who;
     $$('#whoSeg button').forEach(x=> x.classList.toggle('on', x===b));
     toast(`지금 ${state.who}님 시점으로 보고 있어요`);
   });
+}
+
+/* ---------- ITINERARY IMAGE (canvas → PNG) ---------- */
+const ITIN_FONT = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",system-ui,-apple-system,sans-serif';
+let itinCanvas = null;
+function itinRound(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x+r, y); g.arcTo(x+w, y, x+w, y+h, r); g.arcTo(x+w, y+h, x, y+h, r);
+  g.arcTo(x, y+h, x, y, r); g.arcTo(x, y, x+w, y, r); g.closePath();
+}
+function itinClip(g, text, maxW){
+  let t = String(text == null ? '' : text);
+  if(g.measureText(t).width <= maxW) return t;
+  while(t.length > 1 && g.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+function drawItineraryCanvas(){
+  const city = baseCity();
+  const b = budget();
+  const days = dayList();
+  const v = VIEW();
+  const W = 1080, PAD = 72, HERO = 400;
+  const base = state.date || defaultDate();
+  const endD = state.endDate || addDays(base, Math.max(0, nightN()));
+  const raw = document.createElement('canvas');
+  raw.width = W; raw.height = 5400;
+  const g = raw.getContext('2d');
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, raw.height);
+
+  const bg = g.createLinearGradient(0, 0, W, HERO);
+  bg.addColorStop(0, '#0E1B2E'); bg.addColorStop(1, '#2C5873');
+  g.fillStyle = bg; g.fillRect(0, 0, W, HERO);
+  g.fillStyle = 'rgba(255,106,85,.92)'; g.beginPath(); g.arc(W - 132, 92, 78, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(255,106,85,.2)'; g.beginPath(); g.arc(W + 30, HERO - 20, 150, 0, Math.PI * 2); g.fill();
+
+  g.fillStyle = '#FFFFFF'; g.font = `800 50px ${ITIN_FONT}`; g.fillText('위브', PAD, 116);
+  g.fillStyle = 'rgba(255,255,255,.6)'; g.font = `700 24px ${ITIN_FONT}`; g.fillText('WEAVE', PAD + 92, 116);
+  g.fillStyle = '#FFFFFF'; g.font = `900 96px ${ITIN_FONT}`;
+  g.fillText(itinClip(g, city.name, W - PAD * 2), PAD, 258);
+  g.fillStyle = 'rgba(255,255,255,.8)'; g.font = `600 31px ${ITIN_FONT}`;
+  const sub = `${tripLabel()} · ${prettyDate(base)} ~ ${prettyDate(endD)} · ${PARTY[state.party]} ${b.n}명 · ${MODE[state.mode]}`;
+  g.fillText(itinClip(g, sub, W - PAD * 2), PAD, 322);
+
+  let y = HERO + 54;
+  g.fillStyle = '#F5F8FC'; itinRound(g, PAD, y, W - PAD * 2, 132, 26); g.fill();
+  g.fillStyle = '#8C9AAD'; g.font = `800 25px ${ITIN_FONT}`; g.fillText('예상 경비', PAD + 36, y + 50);
+  g.fillStyle = '#0E1B2E'; g.font = `900 52px ${ITIN_FONT}`; g.fillText(won(b.after) + '원', PAD + 36, y + 108);
+  g.textAlign = 'right';
+  g.fillStyle = '#41566F'; g.font = `800 29px ${ITIN_FONT}`; g.fillText('1인당 ' + won(b.per) + '원', W - PAD - 36, y + 78);
+  g.fillStyle = '#8C9AAD'; g.font = `700 22px ${ITIN_FONT}`; g.fillText(`할인 ${won(b.discount)}원 반영`, W - PAD - 36, y + 112);
+  g.textAlign = 'left';
+  y += 168;
+
+  const chips = [];
+  mustNames().forEach(n=> chips.push('필수 · ' + n));
+  tagList().forEach(t=> chips.push((t.ic ? t.ic + ' ' : '') + t.label));
+  if(chips.length){
+    let cx = PAD;
+    chips.slice(0, 8).forEach(txt=>{
+      g.font = `800 25px ${ITIN_FONT}`;
+      const cw = Math.min(g.measureText(txt).width + 40, W - PAD * 2);
+      if(cx + cw > W - PAD){ if(cx > PAD){ cx = PAD; y += 58; } }
+      g.fillStyle = '#EFF5FF'; itinRound(g, cx, y, cw, 44, 22); g.fill();
+      g.fillStyle = '#2F62C4'; g.fillText(itinClip(g, txt, cw - 36), cx + 18, y + 30);
+      cx += cw + 10;
+    });
+    y += 74;
+  }
+
+  days.forEach(d=>{
+    const list = (v.days[d] || []).map((p0, i)=> curPlace(state.city, d, i, p0));
+    g.fillStyle = '#FF6A55'; g.font = `900 29px ${ITIN_FONT}`; g.fillText('DAY ' + d, PAD, y + 22);
+    g.fillStyle = '#0E1B2E'; g.font = `800 29px ${ITIN_FONT}`; g.fillText(prettyDate(addDays(base, d - 1)), PAD + 104, y + 22);
+    g.textAlign = 'right'; g.fillStyle = '#8C9AAD'; g.font = `700 23px ${ITIN_FONT}`;
+    g.fillText(`${list.length}곳`, W - PAD, y + 22); g.textAlign = 'left';
+    y += 50;
+    g.strokeStyle = '#E9EDF3'; g.lineWidth = 2; g.beginPath(); g.moveTo(PAD, y); g.lineTo(W - PAD, y); g.stroke();
+    y += 36;
+    const shown = list.slice(0, 6);
+    shown.forEach(p=>{
+      g.fillStyle = '#2F62C4'; g.font = `800 30px ${ITIN_FONT}`; g.fillText(p.t, PAD, y);
+      g.fillStyle = '#0E1B2E'; g.font = `800 33px ${ITIN_FONT}`;
+      g.fillText(itinClip(g, p.n, W - PAD * 2 - 150 - 230), PAD + 140, y);
+      g.textAlign = 'right'; g.fillStyle = '#8C9AAD'; g.font = `600 23px ${ITIN_FONT}`;
+      g.fillText(itinClip(g, p.c || '', 230), W - PAD, y); g.textAlign = 'left';
+      y += 52;
+    });
+    if(list.length > shown.length){
+      g.fillStyle = '#8C9AAD'; g.font = `700 23px ${ITIN_FONT}`;
+      g.fillText(`+ ${list.length - shown.length}곳 더`, PAD + 140, y); y += 40;
+    }
+    y += 30;
+  });
+
+  y += 6;
+  g.strokeStyle = '#E9EDF3'; g.lineWidth = 2; g.beginPath(); g.moveTo(PAD, y); g.lineTo(W - PAD, y); g.stroke();
+  y += 52;
+  g.fillStyle = '#0E1B2E'; g.font = `900 30px ${ITIN_FONT}`; g.fillText('weave', PAD, y);
+  g.fillStyle = '#8C9AAD'; g.font = `600 23px ${ITIN_FONT}`; g.fillText('동선·맛집·할인·숙소까지 한 번에', PAD + 122, y);
+  g.textAlign = 'right'; g.fillText('weave.app · ' + prettyDate(todayISO()) + ' 기준', W - PAD, y); g.textAlign = 'left';
+  y += 44;
+
+  const H = Math.min(raw.height, Math.ceil(y + 40));
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const cg = cv.getContext('2d');
+  cg.fillStyle = '#FFFFFF'; cg.fillRect(0, 0, W, H);
+  cg.drawImage(raw, 0, 0, W, H, 0, 0, W, H);
+  return cv;
+}
+function itinFileName(){ return `위브_${baseName()}_일정표.png`; }
+function openItineraryImage(){
+  const city = baseCity();
+  let cv;
+  try{ cv = drawItineraryCanvas(); }
+  catch(e){ toast('일정표 이미지를 만들지 못했어요'); return; }
+  itinCanvas = cv;
+  const url = cv.toDataURL('image/png');
+  const fname = itinFileName();
+  state.openSheet = 'itin';
+  openSheet(`
+    <div class="handle"></div>
+    <h3>📸 일정표 이미지</h3>
+    <div class="sub">${esc(city.name)} · ${tripLabel()} · ${partyN()}명 — 카톡에 바로 붙여 보낼 수 있어요.</div>
+    <img class="itinprev" src="${url}" alt="위브 일정표 미리보기">
+    <button class="btn-primary" id="itinShare" type="button" style="margin-top:12px">📤 카톡·앱으로 공유하기</button>
+    <a class="linkbtn" id="itinSave" download="${fname}" href="${url}" style="margin-top:8px;display:flex;align-items:center;justify-content:center">📥 이미지 저장 (PNG)</a>
+    <p class="note">공유가 막힌 브라우저에서는 이미지가 저장되고 링크가 복사돼요. 카톡 대화창에 붙여넣으면 그대로 전송됩니다.</p>
+    <button class="linkbtn" id="sheetClose" type="button" style="margin-top:8px">닫기</button>`);
+  const sh = $('#itinShare'); if(sh) sh.onclick = shareItineraryImage;
+  const sv = $('#itinSave'); if(sv) sv.onclick = ()=> toast('이미지를 저장했어요 · 카톡에 붙여넣기');
+}
+function dataUrlToBlob(url){
+  const parts = String(url).split(',');
+  const mime = (parts[0].match(/:(.*?);/) || [null, 'image/png'])[1];
+  const bin = atob(parts[1] || '');
+  const u8 = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return new Blob([u8], { type: mime });
+}
+async function shareItineraryImage(){
+  let cv = itinCanvas;
+  if(!cv || !cv.width){ cv = drawItineraryCanvas(); itinCanvas = cv; }
+  const fname = itinFileName();
+  const title = `위브 · ${baseName()} 여행 일정표`;
+  const text = `${baseName()} ${tripLabel()} · ${partyN()}명 일정이에요`;
+  const dataUrl = cv.toDataURL('image/png');
+  try{
+    const blob = dataUrlToBlob(dataUrl);
+    if(blob && navigator.canShare && navigator.share){
+      const file = new File([blob], fname, { type:'image/png' });
+      if(navigator.canShare({ files:[file] })){
+        await navigator.share({ files:[file], title, text });
+        toast('공유 창을 열었어요');
+        return;
+      }
+    }
+  }catch(e){
+    if(e && e.name === 'AbortError') return;
+  }
+  const a = document.createElement('a');
+  a.href = dataUrl; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  let copied = false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(location.href.split('#')[0]);
+      copied = true;
+    }
+  }catch(e){}
+  toast(copied ? '이미지 저장 + 링크 복사했어요 · 카톡에 붙여넣기' : '이미지를 저장했어요 · 카톡에 붙여넣기');
 }
 function baseViewName(){ return baseCity().name; }
 
@@ -2344,21 +2844,55 @@ function renderFood(){
   });
 }
 
-/* 맛집 → 타임라인 바로 담기 */
-function addFoodToRoute(n, p){
-  const name = String(n || '').trim();
-  if(!name) return;
-  const day = dayList().includes(state.day) ? state.day : 1;
+/* 맛집 → 타임라인 담기 (Day 선택) */
+function tripDayDate(d){
+  const base = state.date || defaultDate();
+  return prettyDate(addDays(base, d - 1));
+}
+function foodDayHas(name, d){
+  return (((state.add[state.city] || {})[d]) || []).some(a=> a.n === name);
+}
+function commitFoodToDay(name, p, day){
   if(!state.add[state.city]) state.add[state.city] = {};
   if(!state.add[state.city][day]) state.add[state.city][day] = [];
   const arr = state.add[state.city][day];
   if(arr.some(a=> a.n === name)){
+    closeSheet();
     toast(`‘${name}’은 이미 Day ${day}에 담겨 있어요`, '일정 보기', ()=> switchTab('route'));
     return;
   }
   arr.push({ n: name, t:'', p: Number(p) || 0 });
   invalidateView();
-  toast(`‘${name}’을 Day ${day} 타임라인에 담았어요`, '일정 보기', ()=> switchTab('route'));
+  closeSheet();
+  toast(`‘${name}’을(를) Day ${day}(${tripDayDate(day)}) 타임라인에 담았어요`, '일정 보기', ()=> switchTab('route'));
+}
+function openFoodDaySheet(name, p){
+  const days = dayList();
+  const cur = days.includes(state.day) ? state.day : 1;
+  const rows = days.map(d=>{
+    const has = foodDayHas(name, d);
+    return `<button type="button" class="dp ${d===cur?'cur':''} ${has?'has':''}" data-fday="${d}" ${has?'disabled':''}>
+      <b>Day ${d}</b><small>${tripDayDate(d)}${d===cur?' · 지금 보던 날':''}</small><em>${has?'✓ 담김':'담기'}</em></button>`;
+  }).join('');
+  openSheet(`
+    <div class="handle"></div>
+    <h3>어느 날에 담을까요?</h3>
+    <div class="sub">‘${esc(name)}’을(를) 넣을 Day를 골라주세요. 담으면 그날 동선에 맞춰 시간을 잡아 넣어요.</div>
+    <div class="dp-grid">${rows}</div>
+    <p class="note">이미 담은 날은 ✓ 담김으로 표시돼요. 같은 곳을 다른 Day에 또 담을 수는 없어요.</p>`);
+  const grid = document.querySelector('#sheet .dp-grid');
+  if(grid) grid.addEventListener('click', e=>{
+    const b = e.target.closest('[data-fday]');
+    if(!b || b.disabled) return;
+    commitFoodToDay(name, p, Number(b.dataset.fday));
+  });
+}
+function addFoodToRoute(n, p){
+  const name = String(n || '').trim();
+  if(!name) return;
+  const days = dayList();
+  if(days.length <= 1){ commitFoodToDay(name, p, 1); return; }
+  openFoodDaySheet(name, p);
 }
 
 /* ---------- DEALS ---------- */
@@ -2566,7 +3100,7 @@ function resultScrollTop(){
 function enterResult(){
   state.swap = state.swap || {};
   invalidateView();
-  renderHero(); renderRoute(); renderFood(); renderDeals(false); renderStays(); renderBudget(false);
+  renderHero(); renderRoute(); renderFood(); renderDeals(false); renderStays(); renderBudget(false); renderChecklist();
   const home = $('#screen-home'), res = $('#screen-result');
   home.classList.add('active','push');
   document.body.classList.add('app-locked');
@@ -2586,6 +3120,7 @@ function goHome(){
 }
 
 function runPlan(){
+  state.rainPrev = null;
   const overlay = $('#loading');
   const steps = ['동선을 최적화하는 중…','영업시간·브레이크타임 확인 중…','할인 조합을 계산하는 중…'];
   overlay.classList.add('on');
@@ -2601,30 +3136,40 @@ function runPlan(){
   }, 800);
 }
 
+const BREAKFAST_RE = /(아침|조식|모닝|브런치|해장(?!국|집|탕|칼국))/;
+const WISH_GENERIC_RE = /(아침|조식|점심|저녁|야식|브런치|모닝|해장|식사|여행지|숙소|숙박|호텔|리조트|게스트하우스|먹고|먹겠|먹을|먹자|먹어|마시고|마실|자고|자겠|출발|도착|귀가|이동|일정|코스|동선|여행|하루|매일|첫날|마지막|근처|주변|있으면|싶어|좋겠|괜찮|가능|하고|가서|그리고|함께|같이|추천|챙기|챙겨|생각)/;
 const WISH_RULES = [
+  { re: BREAKFAST_RE, tag:'breakfast', note:'아침 식사(현지 조식 맛집)를 매일 첫 일정으로 넣었어요.' },
   { re:/(회|해산물|생선|물회|회센터|조개)/, tag:'seafood' },
   { re:/(할머니|할아버지|어르신|부모님|효도|걷|무릎|다리|힘들)/, tag:'nowait', pace:'slow', note:'어르신 동반이라 걷는 구간을 줄이고 여유 페이스로 맞췄어요.' },
   { re:/(아기|유모차|애기|아이|어린이)/, tag:'baby' },
-  { re:/(비|우천|실내|장마|더워|더위)/, tag:'indoor' },
+  { re:/(비\s*오|비가\s*오|비\s*와|비왔|우천|실내|장마|더워|더위|비\s*예보)/, tag:'indoor' },
   { re:/(매운|맵|얼큰|맵찬)/, tag:'spicy' },
   { re:/(빵|카페|베이커리|디저트)/, tag:'bakery' },
   { re:/(노포|로컬|시장|술|야식)/, tag:'local' },
   { re:/(사진|인생샷|포토|감성)/, tag:'photo' },
+  { re:/(강아지|반려견|애견|반려동물|댕댕이|반려묘|고양이)/, tag:'pet', note:'반려견·반려동물과 함께 갈 수 있는 야외·산책 위주로 짰어요.' },
+  { re:/(채식|비건|베지테리언|베지|고기 안|고기를 안|육식 안)/, tag:'vegan', note:'채식·비건 메뉴가 있는 곳 위주로 골랐어요.' },
+  { re:/(가성비|저렴|싸게|알뜰|절약|가벼운 지출|학생)/, tag:'budget', note:'가성비 위주로 무료·저가 스팟을 앞쪽에 배치했어요.' },
   { re:/(웨이팅|줄이|한산)/, tag:'nowait' }
 ];
 function parseWish(text){
   const s = String(text || '');
-  const out = { tags:{}, pace:null, notes:[], musts:[] };
+  const out = { tags:{}, pace:null, notes:[], musts:[], breakfast:false };
   WISH_RULES.forEach(r=>{
     if(!r.re.test(s)) return;
     out.tags[r.tag] = true;
     if(r.pace) out.pace = r.pace;
     if(r.note && out.notes.indexOf(r.note) < 0) out.notes.push(r.note);
   });
+  out.breakfast = !!out.tags.breakfast;
   s.split(/[,、]/).map(x=> x.trim()).filter(Boolean).forEach(chunk=>{
     if(WISH_RULES.some(r=> r.re.test(chunk))) return;
     const nm = chunk.replace(/(꼭|가고|싶어요|싶어|넣어|주세요|가요|좀|꼭이요)/g, '').replace(/\s+/g, ' ').trim();
-    if(nm.length > 1 && nm.length < 20) out.musts.push(nm);
+    if(nm.length <= 1 || nm.length >= 20) return;
+    if(WISH_GENERIC_RE.test(nm)) return;
+    if(!/[가-힣A-Za-z0-9]/.test(nm)) return;
+    out.musts.push(nm);
   });
   return out;
 }
@@ -2957,11 +3502,53 @@ function goStep(n, force){
   const num = $('#wizNum'); if(num) num.textContent = n + '/4';
   const bar = $('#wizBar'); if(bar) bar.style.width = (n/4*100) + '%';
   const back = $('#wizBack'); if(back) back.style.visibility = 'visible';
+  const pv = $('#wizPrev'); if(pv) pv.style.display = n > 1 ? 'flex' : 'none';
   const nx = $('#wizNext'); if(nx) nx.style.display = n < 4 ? 'flex' : 'none';
   const go = $('#ctaPlan'); if(go) go.style.display = n === 4 ? 'flex' : 'none';
   const wz = $('#wizView'); if(wz) wz.scrollTop = 0;
   window.scrollTo({top:0,behavior:'instant'});
   syncHomeInputs();
+}
+function resetWizardFlow(){
+  state.must = '';
+  state.tags = {};
+  state.swap = {};
+  state.pick = {};
+  state.rm = {};
+  state.add = {};
+  state.votes = {};
+  state.people = 2;
+  state.party = 'couple';
+  state.mode = 'car';
+  state.pace = 'normal';
+  state.arrive = 'am';
+  state.depart = 'pm';
+  state.date = '';
+  state.endDate = '';
+  state.city = 'gunsan';
+  state.autoCity = false;
+  state.cityAuto = false;
+  state.rainPrev = null;
+  const w = $('#wishInput'); if(w) w.value = '';
+  const cs = $('#citySearch'); if(cs) cs.value = '';
+  const ch = $('#citySearchHome'); if(ch) ch.value = '';
+  $$('#wishChips .wchip').forEach(b=> b.classList.remove('on'));
+  invalidateView();
+  syncHomeInputs();
+  updateSummary();
+}
+function leaveWizardToHome(force){
+  const step = wizStep || 1;
+  if(step <= 1 || force){ resetWizardFlow(); closeToExplore(); toast('홈으로 돌아왔어요'); return; }
+  openSheet(`
+    <div class="handle"></div>
+    <h3>🏠 홈으로 나가시겠어요?</h3>
+    <div class="sub">지금까지 고르고 적은 여행 조건(도시·인원·날짜·취향)이 초기화돼요.</div>
+    <button class="btn-primary" id="stayWiz" type="button">계속 만들기</button>
+    <button class="linkbtn" id="goHomeWiz" type="button" style="margin-top:8px;color:#C0562F">홈으로 나가기</button>`);
+  const stay = $('#stayWiz'); if(stay) stay.onclick = closeSheet;
+  const go = $('#goHomeWiz');
+  if(go) go.onclick = ()=>{ closeSheet(); resetWizardFlow(); closeToExplore(); toast('조건을 초기화하고 홈으로 돌아왔어요'); };
 }
 function cityFitScore(id, c){
   const t = state.tags || {};
@@ -3072,6 +3659,13 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
   const nxt = $('#wizNext');
   if(nxt) nxt.addEventListener('click', ()=> goStep(wizStep + 1));
+  const prv = $('#wizPrev');
+  if(prv) prv.addEventListener('click', ()=>{
+    if(wizStep <= 1) leaveWizardToHome();
+    else goStep(wizStep - 1);
+  });
+  const hm = $('#wizHome');
+  if(hm) hm.addEventListener('click', ()=> leaveWizardToHome());
 
   const su = $('#surpriseBtn');
   if(su) su.addEventListener('click', ()=>{
@@ -3125,13 +3719,22 @@ document.addEventListener('DOMContentLoaded', ()=>{
   if(wc) wc.addEventListener('click', e=>{
     const b = e.target.closest('[data-wish]'); if(!b) return;
     const ta = $('#wishInput'); if(!ta) return;
-    const cur = ta.value.trim();
     const add = b.dataset.wish;
-    ta.value = cur ? (cur.indexOf(add) >= 0 ? cur : cur + ', ' + add) : add;
-    b.classList.add('on');
-    const p = parseWish(ta.value);
-    Object.keys(p.tags).forEach(k=> state.tags[k] = true);
-    if(p.pace) state.pace = p.pace;
+    const before = parseWish(add);
+    let cur = ta.value.trim();
+    if(cur.indexOf(add) >= 0){
+      cur = cur.split(add).join('')
+        .replace(/\s*,\s*(?=,)/g, '').replace(/^[\s,]+|[\s,]+$/g, '').replace(/,\s*$/g, '').trim();
+      b.classList.remove('on');
+    } else {
+      cur = cur ? cur + ', ' + add : add;
+      b.classList.add('on');
+    }
+    ta.value = cur;
+    const after = parseWish(cur);
+    Object.keys(after.tags).forEach(k=> state.tags[k] = true);
+    Object.keys(before.tags).forEach(k=>{ if(!after.tags[k]) state.tags[k] = false; });
+    if(before.pace && !after.pace && state.pace === before.pace) state.pace = 'normal';
     invalidateView(); syncHomeInputs(); updateSummary();
   });
 

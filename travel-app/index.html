@@ -2994,13 +2994,19 @@ function openTweakSheet(){
   openSheet(`
     <div class="handle"></div>
     <h3>⚙️ 조건 바꾸고 다시 엮기</h3>
-    <div class="sub">도시·일정·인원·취향을 한 번에 바꾸면 동선과 경비가 바로 다시 계산돼요.</div>
+    <div class="sub">도시·일정·인원·시간대·취향을 한 번에 바꾸면 동선과 경비가 바로 다시 계산돼요.</div>
     <div class="tweak-grid">
       <div class="tw-f wide"><label>도시</label>
         <select id="twCity">${order.map(([id,x])=>`<option value="${id}" ${id===state.city?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
       </div>
       <div class="tw-f"><label>출발일</label><input id="twStart" type="date" value="${state.date}"></div>
       <div class="tw-f"><label>도착일</label><input id="twEnd" type="date" value="${state.endDate}"></div>
+      <div class="tw-f"><label>첫날 도착</label>
+        <select id="twArrive">${Object.keys(ARRIVE).map(k=>`<option value="${k}" ${(state.arrive||'am')===k?'selected':''}>${ARRIVE[k].label} ${ARRIVE[k].t}</option>`).join('')}</select>
+      </div>
+      <div class="tw-f"><label>마지막 날 귀가</label>
+        <select id="twDepart">${Object.keys(DEPART).map(k=>`<option value="${k}" ${(state.depart||'pm')===k?'selected':''}>${DEPART[k].label} ${DEPART[k].t}</option>`).join('')}</select>
+      </div>
       <div class="tw-f"><label>인원</label>
         <div class="tw-stepper"><button type="button" id="twMinus">−</button><output id="twCount">${partyN()}명</output><button type="button" id="twPlus">+</button></div>
       </div>
@@ -3042,6 +3048,9 @@ function openTweakSheet(){
     if(sd) state.date = sd;
     if(ed && ed >= state.date) state.endDate = ed;
     if(!state.endDate || state.endDate < state.date) state.endDate = state.date;
+    const ta = $('#twArrive'), td = $('#twDepart');
+    if(ta && ta.value) state.arrive = ta.value;
+    if(td && td.value) state.depart = td.value;
     state.autoCity = false;
     state.swap = {}; state.day = 1;
     invalidateView();

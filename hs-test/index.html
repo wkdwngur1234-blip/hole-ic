@@ -577,6 +577,7 @@ function renderAll(){ renderMana(); renderHp(); renderHand(); renderFoeHand(); u
 /* ================= minions ================= */
 function addMinion(side,key,slotIdx,anim){
   var c=CARD[key];
+  if(!c || c.spell) return null;
   var m={id:++S.uid, side:side, key:key, atk:c.atk, hp:c.hp, maxHp:c.hp,
          taunt:!!c.taunt, canAttack:true, el:null, dead:false};
   var el=document.createElement('div');
@@ -841,6 +842,7 @@ async function summonFromHand(idx,slotIdx){
   if(S.busy||S.over||S.turn!=='my'||S.mode) return;
   var key=S.my.hand[idx]; if(!key) return;
   var c=CARD[key];
+  if(c.spell){ startSpell(idx); return; }
   if(S.my.mana<c.cost){ toast('마나가 부족해요'); Sound.hit(.25); return; }
   var slots=$$('#myField .slot');
   var free=slots.map(function(s,i){ return s.firstChild?-1:i; }).filter(function(i){ return i>=0; });
